@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "contrast-failure",
+      "line": 20,
+      "explanation": "ServiceRow renders inside a Surface with tone=\"tinted\" (line 45), but its note text uses --color-text-secondary, which is only allowed on color.surface.default; use color.text.primary instead."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 1877,
+    "cost_usd": 0.0027442000000000005
+  }
+}

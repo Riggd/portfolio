@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "off-scale-spacing",
+      "line": 32,
+      "explanation": "Margin '10px 0' uses 10px, which is not on the spacing scale (4, 8, 12, 16, 24, 32, 48); use a space.* token."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 2404,
+    "cost_usd": 0.012026599999999998
+  }
+}

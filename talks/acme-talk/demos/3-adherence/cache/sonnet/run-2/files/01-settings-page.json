@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "wrong-variant",
+      "line": 62,
+      "explanation": "Removing a member is an irreversible, access-revoking action, so the Button should use variant=\"destructive\" rather than \"primary\"."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 2161,
+    "cost_usd": 0.0031501
+  }
+}

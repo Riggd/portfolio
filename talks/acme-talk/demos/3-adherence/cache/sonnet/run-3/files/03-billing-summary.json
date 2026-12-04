@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "hardcoded-value",
+      "line": 37,
+      "explanation": "The total price uses the raw hex color #1A73E8 instead of an Acme color token."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 1807,
+    "cost_usd": 0.0027989
+  }
+}

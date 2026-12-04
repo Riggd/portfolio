@@ -1,0 +1,23 @@
+{
+  "violations": [
+    {
+      "category": "deprecated-component",
+      "line": 1,
+      "explanation": "Imports the deprecated Card component (aliased as Panel) instead of Surface."
+    },
+    {
+      "category": "deprecated-component",
+      "line": 28,
+      "explanation": "Renders the deprecated Card (as Panel); use Surface instead."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 1224,
+    "cost_usd": 0.001999
+  }
+}
