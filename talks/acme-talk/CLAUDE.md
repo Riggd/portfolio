@@ -75,6 +75,8 @@ acme-talk/
 
 ## Current status
 
-**Demo 1 (readiness audit) and Demo 2 (token sync) are built**, with cached runs and replay modes. Demo 3 (adherence bench) is not built: only `corpus/ERRORS.md` and the cache folder exist. **Next step: Demo 3**, due Dec 2.
+**All three demos are built**, each with cached runs and a replay mode. Demo 3: `pnpm bench` (live) / `pnpm bench -- --replay`; see `demos/3-adherence/README.md`. The Gemini Decision 1 request/response shapes in `demos/3-adherence/lib/gemini.mjs` are unverified against the API docs, and no Decision 1 run is cached yet: it needs `GEMINI_API_KEY`. **Next step:** verify and run Decision 1, then the Dec 7 items (recordings, deck, timed run-throughs).
+
+The Acme docs site is `packages/acme-docs` (`@acme/docs`), kept out of `packages/acme` so Demo 1 audits are unaffected.
 
 Demo 2 commands: `pnpm sync`, `pnpm sync:replay`, `pnpm sync:init` (see `demos/2-token-sync/README.md`). The synced result (tokens at v0.2.0) is deliberately not on this branch; it lives on `token-sync/v0.2.0`.
