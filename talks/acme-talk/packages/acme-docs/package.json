@@ -1,0 +1,26 @@
+{
+  "name": "@acme/docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Acme DS documentation site. Separate from @acme/ds so Demo 1 (ODSB) audits are unaffected.",
+  "scripts": {
+    "dev": "pnpm --filter @acme/ds run tokens && vite",
+    "build": "pnpm --filter @acme/ds run tokens && tsc --noEmit && vite build",
+    "typecheck": "pnpm --filter @acme/ds run tokens && tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@acme/ds": "workspace:*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  }
+}
