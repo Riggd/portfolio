@@ -22,8 +22,8 @@ export default function (eleventyConfig) {
     // Passthrough copy
     eleventyConfig.addPassthroughCopy("src/assets");
 
-    // Live-demo static pages (talks/acme-talk). Playground is a committed Vite build
-    // (regenerate: pnpm --dir talks/acme-talk/packages/acme run build:playground, copy dist/playground).
+    // Live-demo static pages (talks/acme-talk). playground/ holds the committed Acme DS docs site build
+    // (regenerate: pnpm --dir talks/acme-talk --filter @acme/docs build, copy packages/acme-docs/dist/* into it).
     eleventyConfig.addPassthroughCopy("src/talks/acme-talk/playground");
     eleventyConfig.addPassthroughCopy({
         "talks/acme-talk/demos/1-readiness/cache/runs/20261118-062703-context-compare": "talks/acme-talk/demo-1/report",
