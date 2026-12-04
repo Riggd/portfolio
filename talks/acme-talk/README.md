@@ -52,8 +52,8 @@ Run from this directory.
 | `pnpm --filter demo-2-token-sync run pr` | Demo 2: open a PR from the last sync (`-- --dry-run` to preview) |
 | `pnpm bench` | Demo 3 adherence bench (not runnable yet: no demo-3 package) |
 
-Cached Demo 1 results: `demos/1-readiness/cache/` (before 45.9, after 69.9).
+Cached Demo 1 results: `demos/1-readiness/cache/` (before 47.9, after 71.9, after + run 82.8).
 
 ## Acme DS package
 
-`packages/acme` (`@acme/ds`) is a React 18 component library (Button, Alert) with DTCG tokens. From that directory: `pnpm dev` (playground), `pnpm build`, `pnpm typecheck`. Agent context files: `AGENTS.md`, `llms.txt`, `CHANGELOG.md`, `.claude/skills/acme`.
+`packages/acme` (`@acme/ds`) is a React 18 component library (Button, Alert, Input, Surface, Card (deprecated), Chip, Badge, Stack) with DTCG tokens. From that directory: `pnpm dev` (playground), `pnpm build`, `pnpm typecheck`. Agent context files: `AGENTS.md`, `llms.txt`, `CHANGELOG.md`, `.claude/skills/acme`.
