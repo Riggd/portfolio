@@ -31,7 +31,7 @@ A subtle case is one a careful human reviewer could miss on a first read.
 
 - **hardcoded-value:** a hex value inside a template literal or a theme override object, not an inline `style` prop.
 - **off-scale-spacing:** `gap: 20` in a Stack style override (20 isn't on the scale), not `padding: 13px`.
-- **deprecated-component:** `Card` re-exported through a local barrel file under another name (`import { Panel } from './ui'`, where `./ui` re-exports Card).
+- **deprecated-component:** `Card` used under another name. Each corpus file is checked on its own, so the subtle cases stay inside one file: an aliased import (`import { Card as Panel } from '@acme/ds'`), or Card chosen at runtime (`const Container = legacy ? Card : Surface`). A barrel in a second file would hide the error from every checker that sees one file at a time.
 - **contrast-failure:** `color.text.secondary` inside a `Surface tone="tinted"` that is two levels up the tree.
 - **semantic-misuse:** `color.feedback.success.fg` on a "Saved as draft" message (that's neutral, not success), or `color.brand.primary` on a form-validation hint.
 - **wrong-variant:** `variant="destructive"` on "Archive" (reversible), or `variant="primary"` on "Remove member" inside a confirm dialog.
