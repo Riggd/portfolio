@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "wrong-variant",
+      "line": 37,
+      "explanation": "Archive is reversible (the project can be restored), so it must not use the destructive Button variant, which is reserved for irreversible or data-losing actions."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 1570,
+    "cost_usd": 0.0023981000000000002
+  }
+}

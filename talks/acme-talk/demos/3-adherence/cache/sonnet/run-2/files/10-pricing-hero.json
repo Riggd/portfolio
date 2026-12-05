@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "contrast-failure",
+      "line": 13,
+      "explanation": "color.text.secondary is used on a tinted Surface (line 7), but secondary text is only allowed on color.surface.default; use color.text.primary."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 1854,
+    "cost_usd": 0.0028152000000000003
+  }
+}

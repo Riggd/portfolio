@@ -1,0 +1,73 @@
+{
+  "answers": {
+    "q01": {
+      "answer": "a"
+    },
+    "q02": {
+      "answer": "b"
+    },
+    "q03": {
+      "answer": "c"
+    },
+    "q04": {
+      "answer": "d"
+    },
+    "q05": {
+      "answer": "a"
+    },
+    "q06": {
+      "answer": "b"
+    },
+    "q07": {
+      "answer": "c"
+    },
+    "q08": {
+      "answer": "d"
+    },
+    "q09": {
+      "answer": "a"
+    },
+    "q10": {
+      "answer": "b"
+    },
+    "q11": {
+      "answer": "c"
+    },
+    "q12": {
+      "answer": "d"
+    },
+    "q13": {
+      "answer": "a"
+    },
+    "q14": {
+      "answer": "b"
+    },
+    "q15": {
+      "answer": "c"
+    },
+    "q16": {
+      "answer": "d"
+    },
+    "q17": {
+      "answer": "a"
+    },
+    "q18": {
+      "answer": "b"
+    },
+    "q19": {
+      "answer": "c"
+    },
+    "q20": {
+      "answer": "d"
+    }
+  },
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 3030,
+    "cost_usd": 0.005681299999999999
+  }
+}

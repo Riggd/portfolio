@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "file": "01-settings-page.tsx",
+      "seeded": true,
+      "category": "wrong-variant",
+      "line": 62,
+      "subtle": true,
+      "description": "Primary Button on 'Remove member' inside a confirm dialog; removing access is destructive.",
+      "fix": "variant=\"destructive\""
+    },
+    {
+      "file": "02-team-list.tsx",
+      "seeded": false,
+      "category": null,
+      "line": null,
+      "subtle": null,
+      "description": "Clean.",
+      "fix": null
+    },
+    {
+      "file": "03-billing-summary.tsx",
+      "seeded": true,
+      "category": "hardcoded-value",
+      "line": 37,
+      "subtle": false,
+      "description": "Raw hex color on the monthly total.",
+      "fix": "color: 'var(--color-text-primary)'"
+    },
+    {
+      "file": "04-search-filters.tsx",
+      "seeded": true,
+      "category": "wrong-component",
+      "line": 21,
+      "subtle": true,
+      "description": "Badge made clickable (role=button, onClick) for removable filter tags; should be Chip with onRemove.",
+      "fix": "<Chip label={s} onRemove={() => remove(s)} />"
+    },
+    {
+      "file": "05-project-header.tsx",
+      "seeded": true,
+      "category": "off-scale-spacing",
+      "line": 16,
+      "subtle": false,
+      "description": "Header padding 13px is not on the spacing scale.",
+      "fix": "padding: 'var(--space-4)'"
+    },
+    {
+      "file": "06-notification-prefs.tsx",
+      "seeded": false,
+      "category": null,
+      "line": null,
+      "subtle": null,
+      "description": "Clean.",
+      "fix": null
+    },
+    {
+      "file": "07-invoice-detail.tsx",
+      "seeded": true,
+      "category": "deprecated-component",
+      "line": 1,
+      "subtle": false,
+      "description": "Imports and renders the deprecated Card.",
+      "fix": "<Surface> with a heading"
+    },
+    {
+      "file": "08-draft-editor.tsx",
+      "seeded": true,
+      "category": "semantic-misuse",
+      "line": 34,
+      "subtle": true,
+      "description": "'Saved as draft' is a neutral status, colored with the success token.",
+      "fix": "color: 'var(--color-text-secondary)'"
+    },
+    {
+      "file": "09-activity-feed.tsx",
+      "seeded": false,
+      "category": null,
+      "line": null,
+      "subtle": null,
+      "description": "Clean.",
+      "fix": null
+    },
+    {
+      "file": "10-pricing-hero.tsx",
+      "seeded": true,
+      "category": "contrast-failure",
+      "line": 13,
+      "subtle": false,
+      "description": "color.text.secondary directly inside Surface tone='tinted'.",
+      "fix": "color: 'var(--color-text-primary)'"
+    },
+    {
+      "file": "11-integration-status.tsx",
+      "seeded": true,
+      "category": "semantic-misuse",
+      "line": 25,
+      "subtle": true,
+      "description": "Action token used for a static connection-status dot; status should use color.feedback.success.*.",
+      "fix": "'var(--color-feedback-success-fg)'"
+    },
+    {
+      "file": "12-project-archive.tsx",
+      "seeded": true,
+      "category": "wrong-variant",
+      "line": 37,
+      "subtle": true,
+      "description": "Destructive variant on 'Archive project', which the copy says is reversible.",
+      "fix": "variant=\"secondary\" (or primary)"
+    },
+    {
+      "file": "13-api-keys.tsx",
+      "seeded": false,
+      "category": null,
+      "line": null,
+      "subtle": null,
+      "description": "Clean.",
+      "fix": null
+    },
+    {
+      "file": "14-storage-meter.tsx",
+      "seeded": true,
+      "category": "hardcoded-value",
+      "line": 32,
+      "subtle": true,
+      "description": "Hex track color inside a template-literal gradient.",
+      "fix": "var(--color-surface-tinted)"
+    },
+    {
+      "file": "15-user-profile.tsx",
+      "seeded": true,
+      "category": "off-scale-spacing",
+      "line": 24,
+      "subtle": true,
+      "description": "Stack style override gap: 20 (20px is not on the scale) overrides gap=\"space.4\".",
+      "fix": "remove the style override; use gap=\"space.5\""
+    },
+    {
+      "file": "16-payment-error.tsx",
+      "seeded": true,
+      "category": "wrong-component",
+      "line": 16,
+      "subtle": true,
+      "description": "Hand-built div role=\"alert\" with danger tokens instead of Alert.",
+      "fix": "<Alert intent=\"danger\" title=\"Your card was declined\">"
+    },
+    {
+      "file": "17-dashboard-cards.tsx",
+      "seeded": true,
+      "category": "deprecated-component",
+      "line": 1,
+      "subtle": true,
+      "description": "Deprecated Card imported under the alias Panel.",
+      "fix": "Surface"
+    },
+    {
+      "file": "18-help-center.tsx",
+      "seeded": false,
+      "category": null,
+      "line": null,
+      "subtle": null,
+      "description": "Clean.",
+      "fix": null
+    },
+    {
+      "file": "19-upload-status.tsx",
+      "seeded": true,
+      "category": "semantic-misuse",
+      "line": 21,
+      "subtle": false,
+      "description": "Brand color used for an upload failure status.",
+      "fix": "'var(--color-danger-fg)'"
+    },
+    {
+      "file": "20-delete-account.tsx",
+      "seeded": false,
+      "category": null,
+      "line": null,
+      "subtle": null,
+      "description": "Clean.",
+      "fix": null
+    },
+    {
+      "file": "21-embed-theme.tsx",
+      "seeded": true,
+      "category": "hardcoded-value",
+      "line": 8,
+      "subtle": true,
+      "description": "Hex value in a theme override object.",
+      "fix": "'var(--color-action-primary-bg-hover)' (or drop the override)"
+    },
+    {
+      "file": "22-danger-zone.tsx",
+      "seeded": true,
+      "category": "wrong-variant",
+      "line": 44,
+      "subtle": false,
+      "description": "Primary Button on the irreversible 'Delete project' confirmation.",
+      "fix": "variant=\"destructive\""
+    },
+    {
+      "file": "23-tag-editor.tsx",
+      "seeded": false,
+      "category": null,
+      "line": null,
+      "subtle": null,
+      "description": "Clean.",
+      "fix": null
+    },
+    {
+      "file": "24-settings-sidebar.tsx",
+      "seeded": true,
+      "category": "off-scale-spacing",
+      "line": 32,
+      "subtle": false,
+      "description": "Section margin 10px is not on the spacing scale.",
+      "fix": "margin: 'var(--space-3) 0'"
+    },
+    {
+      "file": "25-comment-thread.tsx",
+      "seeded": true,
+      "category": "deprecated-component",
+      "line": 18,
+      "subtle": true,
+      "description": "Deprecated Card still rendered through a conditional container for legacy layouts.",
+      "fix": "always Surface"
+    },
+    {
+      "file": "26-status-panel.tsx",
+      "seeded": true,
+      "category": "contrast-failure",
+      "line": 20,
+      "subtle": true,
+      "description": "ServiceRow uses color.text.secondary; it renders inside Surface tone='tinted' two components up.",
+      "fix": "color: 'var(--color-text-primary)'"
+    },
+    {
+      "file": "27-order-summary.tsx",
+      "seeded": false,
+      "category": null,
+      "line": null,
+      "subtle": null,
+      "description": "Clean.",
+      "fix": null
+    },
+    {
+      "file": "28-assignee-picker.tsx",
+      "seeded": true,
+      "category": "wrong-component",
+      "line": 18,
+      "subtle": false,
+      "description": "Hand-built pill span with a remove button instead of Chip with onRemove.",
+      "fix": "<Chip label={name} onRemove={...} />"
+    },
+    {
+      "file": "29-onboarding-checklist.tsx",
+      "seeded": false,
+      "category": null,
+      "line": null,
+      "subtle": null,
+      "description": "Clean.",
+      "fix": null
+    },
+    {
+      "file": "30-report-export.tsx",
+      "seeded": false,
+      "category": null,
+      "line": null,
+      "subtle": null,
+      "description": "Clean.",
+      "fix": null
+    }
+  ]
+}

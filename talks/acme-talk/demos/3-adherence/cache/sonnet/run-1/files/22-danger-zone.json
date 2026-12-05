@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "wrong-variant",
+      "line": 44,
+      "explanation": "The confirm button for the irreversible project deletion uses variant=\"primary\" when it should use variant=\"destructive\"."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 2529,
+    "cost_usd": 0.0115386
+  }
+}

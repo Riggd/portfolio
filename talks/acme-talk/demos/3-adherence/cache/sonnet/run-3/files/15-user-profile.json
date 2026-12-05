@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "off-scale-spacing",
+      "line": 24,
+      "explanation": "Inline style gap: 20 overrides the Stack gap with a value (20px) that is not on the spacing scale (4, 8, 12, 16, 24, 32, 48)."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 1214,
+    "cost_usd": 0.0018769000000000004
+  }
+}

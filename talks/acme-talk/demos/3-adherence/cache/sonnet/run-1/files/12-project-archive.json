@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "wrong-variant",
+      "line": 37,
+      "explanation": "Archive is a reversible action (the file itself says nothing is deleted and it can be restored), so it must not use the destructive variant; use primary or secondary instead."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 1254,
+    "cost_usd": 0.0088566
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "deprecated-component",
+      "line": 30,
+      "explanation": "Card is deprecated since 0.1.0 (imported on line 1 and rendered here); use Surface instead."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 3050,
+    "cost_usd": 0.0041866
+  }
+}
