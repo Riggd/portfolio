@@ -35,6 +35,17 @@ if (flag('init')) {
   process.exit(0);
 }
 
+if (!flag('no-apply')) {
+  const dirty = spawnSync(
+    'git',
+    ['status', '--porcelain', '--', 'packages/acme/tokens', 'packages/acme/package.json', 'packages/acme/CHANGELOG.md', 'packages/acme/src', 'demos/2-token-sync/sync-state.json'],
+    { cwd: ROOT, encoding: 'utf8' },
+  );
+  if (dirty.status === 0 && dirty.stdout.trim()) {
+    fail(`Sync-target files have uncommitted changes. Commit or stash them first (or pass --no-apply):\n${dirty.stdout.trimEnd()}`);
+  }
+}
+
 // A relative --figma path is tried against the current directory first, then the demo folder.
 const figmaArg = opt('figma', 'figma/export.json');
 const figmaPath = [path.resolve(figmaArg), path.resolve(DEMO_DIR, figmaArg)].find((p) => fs.existsSync(p));
@@ -48,6 +59,12 @@ const ignored = ignoredVariables(exported);
 if (ignored.length) console.log(`   ignoring ${ignored.length} Figma variable${ignored.length === 1 ? '' : 's'} outside color, space and radius (e.g. ${ignored.slice(0, 3).join(', ')})`);
 const base = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : repo.tokens;
 
+const clearStaleOut = () => {
+  for (const f of ['classification.json', 'touched.json', 'CHANGELOG.md', 'pr-body.md']) {
+    fs.rmSync(P('out', f), { force: true });
+  }
+};
+
 fs.mkdirSync(P('out'), { recursive: true });
 
 // 1. Deterministic diff.
@@ -55,7 +72,7 @@ const diff = diffTokens({ base, code: repo.tokens, figma });
 writeJson(P('out/diff.json'), diff);
 const s = diff.summary;
 log(`1. diff: +${s.added} added, -${s.removed} removed, ~${s.changed} changed, ${s.drift} drift (${diff.groupRenames.length} group rename candidate${diff.groupRenames.length === 1 ? '' : 's'})`);
-if (!s.added && !s.removed && !s.changed && !s.drift) { log('Figma and code are in sync. Nothing to do.'); process.exit(0); }
+if (!s.added && !s.removed && !s.changed && !s.drift) { clearStaleOut(); log('Figma and code are in sync. Nothing to do.'); process.exit(0); }
 
 // 2. Judgment calls: live claude -p run, or replay of a cached run.
 const diffHash = crypto.createHash('sha256').update(diffFingerprint(diff)).digest('hex').slice(0, 12);
@@ -87,7 +104,7 @@ if (flag('no-apply')) { log('--no-apply: repo untouched.'); process.exit(0); }
 // 3. Write into the repo. Any failure after this point (a thrown error, stale references, a failed build)
 // rolls every touched file back, so the repo and sync-state.json never disagree.
 const snap = snapshot();
-const rollback = (why) => { restore(snap); fail(`${why}\nRolled back: tokens, references, version and changelog are as before; sync-state.json was not touched.`); };
+const rollback = (why) => { restore(snap); clearStaleOut(); fail(`${why}\nRolled back: tokens, references, version and changelog are as before; sync-state.json was not touched.`); };
 const renames = confirmedRenames(classification);
 let touched;
 try {

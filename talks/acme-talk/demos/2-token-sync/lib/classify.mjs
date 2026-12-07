@@ -6,10 +6,10 @@ const MODEL = process.env.TOKEN_SYNC_MODEL || 'sonnet';
 const TIMEOUT_MS = Number(process.env.TOKEN_SYNC_TIMEOUT_MS) || 180_000;
 const HINT = 'Re-run with --replay to use the cached classification.';
 
-// Headless Claude Code run with the token-sync skill. Read-only tools, no session saved.
+// Headless Claude Code run with the classify-token-diff skill. Read-only tools, no session saved.
 export function classifyLive(diff) {
   const prompt = [
-    'Use the token-sync skill. Classify this token diff and write the release notes.',
+    'Use the classify-token-diff skill. Classify this token diff and write the release notes.',
     'Return only the JSON that matches the schema.',
     '',
     '```json',
