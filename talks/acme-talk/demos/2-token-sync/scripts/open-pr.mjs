@@ -12,14 +12,16 @@ for (const a of args.filter((x) => x.startsWith('--') && x !== '--')) if (!['--d
 const dry = args.includes('--dry-run');
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).trim();
 const current = git('rev-parse', '--abbrev-ref', 'HEAD');
+const hasExplicitBase = args.includes('--base');
 let base = current;
-if (args.includes('--base')) {
+if (hasExplicitBase) {
   base = args[args.indexOf('--base') + 1];
   if (!base || base.startsWith('--')) fail('--base needs a branch name');
 }
 const out = (f) => `${DEMO_DIR}/out/${f}`;
 if (!fs.existsSync(out('classification.json')) || !fs.existsSync(out('touched.json'))) fail('Nothing to ship. Run `pnpm sync` first (a --no-apply run does not count).');
-if (base === 'HEAD') fail('Detached HEAD. Check out the branch you ran the sync on, or pass --base.');
+if (!hasExplicitBase && base === 'HEAD') base = 'main';
+if (base === 'HEAD') fail('Detached HEAD. Pass --base <branch>.');
 
 const { classification } = JSON.parse(fs.readFileSync(out('classification.json'), 'utf8'));
 const files = JSON.parse(fs.readFileSync(out('touched.json'), 'utf8'));
@@ -34,18 +36,33 @@ const body = [
   '## Classification', '', table, '',
   ...classification.changes.map((c) => `- **${c.id}**: ${c.rationale}`), '',
   '## Release notes', '', fs.readFileSync(out('CHANGELOG.md'), 'utf8'), '',
-  '_Classified by `claude -p` with the token-sync skill. Diff, build and file writes are scripted. Review before merging._',
+  '_Classified by `claude -p` with the classify-token-diff skill. Diff, build and file writes are scripted. Review before merging._',
 ].join('\n');
 
 if (dry) { console.log(`base:   ${base}\nbranch: ${branch}\ntitle:  ${title}\nstages: ${files.join(', ')}\n\n${body}`); process.exit(0); }
 
-// The base must exist on the remote, or the PR cannot be opened against it.
-try { git('ls-remote', '--exit-code', '--heads', 'origin', base); } catch { fail(`Branch ${base} is not on origin. Push it first, or pass --base.`); }
+const isOnOrigin = (branchName) => {
+  try { git('ls-remote', '--exit-code', '--heads', 'origin', branchName); return true; } catch { return false; }
+};
+
+// Check gh auth and remote base before creating or pushing a branch.
+try { execFileSync('gh', ['auth', 'status'], { cwd: ROOT, stdio: 'ignore' }); } catch { fail('gh is not authenticated. Run `gh auth login` first.'); }
+if (!hasExplicitBase && !isOnOrigin(base) && base !== 'main' && isOnOrigin('main')) base = 'main';
+if (!isOnOrigin(base)) fail(`Branch ${base} is not on origin. Push it first, or pass --base.`);
 // Stage only what the sync wrote. Other uncommitted work in the tree stays out of the PR.
-git('checkout', '-b', branch);
-git('add', '--', ...files);
-git('commit', '-m', title);
-git('push', '-u', 'origin', branch);
 const bodyFile = out('pr-body.md');
 fs.writeFileSync(bodyFile, body);
-execFileSync('gh', ['pr', 'create', '--base', base, '--head', branch, '--title', title, '--body-file', bodyFile], { cwd: ROOT, stdio: 'inherit' });
+git('checkout', '-b', branch);
+try {
+  git('add', '--', ...files);
+  git('commit', '-m', title);
+  git('push', '-u', 'origin', branch);
+  try {
+    execFileSync('gh', ['pr', 'create', '--base', base, '--head', branch, '--title', title, '--body-file', bodyFile], { cwd: ROOT, stdio: 'inherit' });
+  } catch (e) {
+    console.error(`\ngh pr create failed, but branch ${branch} is committed and pushed. Retry with:\n  gh pr create --base ${base} --head ${branch} --title ${JSON.stringify(title)} --body-file ${bodyFile}`);
+    process.exit(e.status || 1);
+  }
+} finally {
+  if (git('rev-parse', '--abbrev-ref', 'HEAD') !== current) git('checkout', current);
+}

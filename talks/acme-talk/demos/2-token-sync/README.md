@@ -41,7 +41,7 @@ Starting state must stay as committed: `color.danger`, `space.3` = 12, no `color
 |---|---|---|
 | Normalize the Figma export to DTCG-shaped tokens | `lib/tokens.mjs` | no |
 | Three-way diff (last sync, code, Figma), rename candidates, usage counts | `lib/diff.mjs` | no |
-| Classify changes, write changelog and migration notes | `lib/classify.mjs`, `.claude/skills/token-sync/SKILL.md` | yes |
+| Classify changes, write changelog and migration notes | `lib/classify.mjs`, `.claude/skills/classify-token-diff/SKILL.md` | yes |
 | Write tokens, propagate confirmed renames, bump version, update `CHANGELOG.md` | `lib/apply.mjs` | no |
 | Build | `pnpm --filter @acme/ds tokens` | no |
 

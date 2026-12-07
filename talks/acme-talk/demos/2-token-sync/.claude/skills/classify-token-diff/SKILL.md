@@ -1,5 +1,5 @@
 ---
-name: token-sync
+name: classify-token-diff
 description: Classify a Figma-to-code design token diff for Acme DS and write the release notes. Use when given a token diff (diff.json) from the token sync pipeline.
 ---
 
