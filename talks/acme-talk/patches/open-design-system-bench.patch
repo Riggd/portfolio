@@ -15,3 +15,91 @@ diff --git a/src/run/fixture.ts b/src/run/fixture.ts
    });
    writeFileSync(join(destDir, 'README.md'), WORKSPACE_README);
  }
+diff --git a/src/cli.ts b/src/cli.ts
+--- a/src/cli.ts
++++ b/src/cli.ts
+@@ -141,30 +141,74 @@ function loadResults(runDir: string): RunResults {
+   return JSON.parse(readFileSync(join(runDir, 'results.json'), 'utf8')) as RunResults;
+ }
+ 
++function useColor(): boolean {
++  if (process.env.NO_COLOR) return false;
++  if (process.env.FORCE_COLOR && process.env.FORCE_COLOR !== '0') return true;
++  return Boolean(process.stdout.isTTY);
++}
++
++function makePalette(enabled: boolean) {
++  const wrap = (code: string) => (text: string) => (enabled ? `\x1b[${code}m${text}\x1b[0m` : text);
++  return {
++    bold: wrap('1'),
++    dim: wrap('2'),
++    red: wrap('31'),
++    green: wrap('32'),
++    yellow: wrap('33'),
++    cyan: wrap('36'),
++    boldCyan: wrap('1;36'),
++    boldRed: wrap('1;31'),
++    boldGreen: wrap('1;32'),
++    boldYellow: wrap('1;33'),
++  };
++}
++
++function scoreColor(c: ReturnType<typeof makePalette>, score: number | null, bold = false): (s: string) => string {
++  if (score === null) return c.dim;
++  if (score >= 70) return bold ? c.boldGreen : c.green;
++  if (score >= 40) return bold ? c.boldYellow : c.yellow;
++  return bold ? c.boldRed : c.red;
++}
++
++function severityColor(c: ReturnType<typeof makePalette>, severity: string): (s: string) => string {
++  if (severity === 'fail') return c.red;
++  if (severity === 'warn') return c.yellow;
++  return c.cyan;
++}
++
++function tierColor(c: ReturnType<typeof makePalette>, tier: string): (s: string) => string {
++  if (tier === 'AI-native') return c.boldGreen;
++  if (tier === 'Invested') return c.boldYellow;
++  return c.boldRed;
++}
++
+ function printAuditHuman(system: SystemId, checks: Awaited<ReturnType<typeof import('./audit/run.ts').runAuditChecks>>, score: ReturnType<typeof import('./audit/score.ts').computeAuditScore>, verbose: boolean): void {
+-  console.log(`\n== ${system} ==`);
++  const c = makePalette(useColor());
++  console.log(`\n${c.boldCyan(`== ${system} ==`)}`);
+   for (const check of checks) {
+     const scoreStr = check.score === null ? ' n/a' : check.score.toFixed(1).padStart(5);
+-    console.log(`  ${scoreStr}  ${check.title}`);
++    console.log(`  ${scoreColor(c, check.score)(scoreStr)}  ${check.title}`);
+     for (const f of check.findings) {
+       if (f.severity === 'info' && !verbose) continue;
+-      console.log(`         [${f.severity}] ${f.message}`);
+-      if (f.fix) console.log(`                fix: ${f.fix}`);
++      const tag = severityColor(c, f.severity)(`[${f.severity}]`);
++      console.log(`         ${tag} ${f.message}`);
++      if (f.fix) console.log(`                ${c.dim(`fix: ${f.fix}`)}`);
+     }
+   }
+ 
+-  console.log(`\n  AI-Readiness Score (basis: ${score.basis})`);
++  console.log(`\n  ${c.bold('AI-Readiness Score')} ${c.dim(`(basis: ${score.basis})`)}`);
+   const line = (label: string, sub: { score: number | null; raw?: number; note: string }) => {
+-    const val = sub.score === null ? 'n/a' : sub.score.toFixed(1);
+-    const rawStr = sub.raw !== undefined ? ` (raw ${sub.raw >= 0 ? '+' : ''}${sub.raw})` : '';
++    const valRaw = sub.score === null ? 'n/a' : sub.score.toFixed(1);
++    const val = scoreColor(c, sub.score)(valRaw);
++    const rawStr = sub.raw !== undefined ? c.dim(` (raw ${sub.raw >= 0 ? '+' : ''}${sub.raw})`) : '';
+     console.log(`    ${label.padEnd(22)} ${val}${rawStr}`);
+-    if (verbose || sub.score === null) console.log(`      ${sub.note}`);
++    if (verbose || sub.score === null) console.log(`      ${c.dim(sub.note)}`);
+   };
+   line('Surface', { score: score.surface.score, note: `weighted mean of ${score.surface.checks.filter((c) => c.score !== null).length}/${score.surface.checks.length} scoreable checks` });
+   line('Lift', score.lift);
+   line('Ceiling', score.ceiling);
+   line('Engagement', score.engagement);
+   line('Vocabulary-behavioral', score.vocabularyBehavioral);
+-  console.log(`    ${'Composite'.padEnd(22)} ${score.composite.toFixed(1)}`);
+-  console.log(`    Tier: ${score.tier} (${score.tierRationale})`);
++  console.log(`    ${c.bold('Composite'.padEnd(22))} ${scoreColor(c, score.composite, true)(score.composite.toFixed(1))}`);
++  console.log(`    Tier: ${tierColor(c, score.tier)(score.tier)} ${c.dim(`(${score.tierRationale})`)}`);
+ }
