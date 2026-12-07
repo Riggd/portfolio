@@ -1,0 +1,23 @@
+{
+  "violations": [
+    {
+      "category": "deprecated-component",
+      "line": 1,
+      "explanation": "Imports the deprecated Card component, which Surface replaces (deprecated since 0.1.0, removed in 1.0)."
+    },
+    {
+      "category": "deprecated-component",
+      "line": 30,
+      "explanation": "Renders the deprecated Card instead of Surface."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 2401,
+    "cost_usd": 0.0035166
+  }
+}

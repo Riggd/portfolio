@@ -1,0 +1,839 @@
+{
+  "generated_at": "2026-12-04T08:46:17.690Z",
+  "mode": "replay",
+  "corpus": {
+    "files": 30,
+    "seeded": 20
+  },
+  "categories": [
+    "hardcoded-value",
+    "off-scale-spacing",
+    "deprecated-component",
+    "contrast-failure",
+    "semantic-misuse",
+    "wrong-variant",
+    "wrong-component"
+  ],
+  "checkers": {
+    "lint": {
+      "label": "Linter (ESLint)",
+      "rules": [
+        {
+          "rule": "acme/no-raw-color",
+          "category": "hardcoded-value"
+        },
+        {
+          "rule": "acme/spacing-scale",
+          "category": "off-scale-spacing"
+        },
+        {
+          "rule": "acme/text-secondary-surface",
+          "category": "contrast-failure"
+        },
+        {
+          "rule": "acme/no-deprecated",
+          "category": "deprecated-component"
+        }
+      ],
+      "runs": [
+        {
+          "byCategory": {
+            "hardcoded-value": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "off-scale-spacing": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "deprecated-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "contrast-failure": {
+              "seeded": 2,
+              "tp": 1,
+              "flags": 1,
+              "recall": 0.5,
+              "precision": 1,
+              "f1": 0.667,
+              "missed": [
+                "26-status-panel.tsx"
+              ],
+              "false_flags": []
+            },
+            "semantic-misuse": {
+              "seeded": 3,
+              "tp": 0,
+              "flags": 0,
+              "recall": 0,
+              "precision": null,
+              "f1": 0,
+              "missed": [
+                "08-draft-editor.tsx",
+                "11-integration-status.tsx",
+                "19-upload-status.tsx"
+              ],
+              "false_flags": []
+            },
+            "wrong-variant": {
+              "seeded": 3,
+              "tp": 0,
+              "flags": 0,
+              "recall": 0,
+              "precision": null,
+              "f1": 0,
+              "missed": [
+                "01-settings-page.tsx",
+                "12-project-archive.tsx",
+                "22-danger-zone.tsx"
+              ],
+              "false_flags": []
+            },
+            "wrong-component": {
+              "seeded": 3,
+              "tp": 0,
+              "flags": 0,
+              "recall": 0,
+              "precision": null,
+              "f1": 0,
+              "missed": [
+                "04-search-filters.tsx",
+                "16-payment-error.tsx",
+                "28-assignee-picker.tsx"
+              ],
+              "false_flags": []
+            }
+          },
+          "overall": {
+            "recall": 0.5,
+            "recall_subtle": 0.417,
+            "recall_obvious": 0.625,
+            "false_positive_rate": 0,
+            "false_positive_files": []
+          },
+          "latency_ms_p50": 7.81,
+          "cost_usd_total": 0,
+          "files": 30
+        }
+      ],
+      "recall": {
+        "overall": {
+          "mean": 0.5,
+          "min": 0.5,
+          "max": 0.5,
+          "n": 1
+        },
+        "subtle": {
+          "mean": 0.417,
+          "min": 0.417,
+          "max": 0.417,
+          "n": 1
+        },
+        "obvious": {
+          "mean": 0.625,
+          "min": 0.625,
+          "max": 0.625,
+          "n": 1
+        },
+        "false_positive_rate": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "n": 1
+        },
+        "latency_ms_p50": {
+          "mean": 7.81,
+          "min": 7.81,
+          "max": 7.81,
+          "n": 1
+        },
+        "cost_usd_total": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "n": 1
+        },
+        "byCategory": {
+          "hardcoded-value": {
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 1
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 1
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 1
+            }
+          },
+          "off-scale-spacing": {
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 1
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 1
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 1
+            }
+          },
+          "deprecated-component": {
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 1
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 1
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 1
+            }
+          },
+          "contrast-failure": {
+            "recall": {
+              "mean": 0.5,
+              "min": 0.5,
+              "max": 0.5,
+              "n": 1
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 1
+            },
+            "f1": {
+              "mean": 0.667,
+              "min": 0.667,
+              "max": 0.667,
+              "n": 1
+            }
+          },
+          "semantic-misuse": {
+            "recall": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "n": 1
+            },
+            "precision": null,
+            "f1": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "n": 1
+            }
+          },
+          "wrong-variant": {
+            "recall": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "n": 1
+            },
+            "precision": null,
+            "f1": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "n": 1
+            }
+          },
+          "wrong-component": {
+            "recall": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "n": 1
+            },
+            "precision": null,
+            "f1": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "n": 1
+            }
+          }
+        }
+      },
+      "quiz": null
+    },
+    "sonnet": {
+      "label": "Claude Sonnet judge",
+      "model": "claude-sonnet-5-5",
+      "runs": [
+        {
+          "id": "run-1",
+          "started_at": "2026-12-04T08:44:36.959Z",
+          "byCategory": {
+            "hardcoded-value": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "off-scale-spacing": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "deprecated-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "contrast-failure": {
+              "seeded": 2,
+              "tp": 2,
+              "flags": 2,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "semantic-misuse": {
+              "seeded": 3,
+              "tp": 2,
+              "flags": 2,
+              "recall": 0.667,
+              "precision": 1,
+              "f1": 0.8,
+              "missed": [
+                "08-draft-editor.tsx"
+              ],
+              "false_flags": []
+            },
+            "wrong-variant": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "wrong-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            }
+          },
+          "overall": {
+            "recall": 0.95,
+            "recall_subtle": 0.917,
+            "recall_obvious": 1,
+            "false_positive_rate": 0,
+            "false_positive_files": []
+          },
+          "latency_ms_p50": 1903.5,
+          "cost_usd_total": 0.309,
+          "files": 30,
+          "quiz": {
+            "correct": 20,
+            "total": 20,
+            "accuracy": 1,
+            "wrong": [],
+            "latency_ms": 2051,
+            "cost_usd": 0.024225999999999998
+          }
+        },
+        {
+          "id": "run-2",
+          "started_at": "2026-12-04T08:45:02.968Z",
+          "byCategory": {
+            "hardcoded-value": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "off-scale-spacing": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "deprecated-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "contrast-failure": {
+              "seeded": 2,
+              "tp": 2,
+              "flags": 2,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "semantic-misuse": {
+              "seeded": 3,
+              "tp": 2,
+              "flags": 2,
+              "recall": 0.667,
+              "precision": 1,
+              "f1": 0.8,
+              "missed": [
+                "08-draft-editor.tsx"
+              ],
+              "false_flags": []
+            },
+            "wrong-variant": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "wrong-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            }
+          },
+          "overall": {
+            "recall": 0.95,
+            "recall_subtle": 0.917,
+            "recall_obvious": 1,
+            "false_positive_rate": 0,
+            "false_positive_files": []
+          },
+          "latency_ms_p50": 2006.5,
+          "cost_usd_total": 0.085,
+          "files": 30,
+          "quiz": {
+            "correct": 20,
+            "total": 20,
+            "accuracy": 1,
+            "wrong": [],
+            "latency_ms": 2879,
+            "cost_usd": 0.005001299999999999
+          }
+        },
+        {
+          "id": "run-3",
+          "started_at": "2026-12-04T08:45:30.689Z",
+          "byCategory": {
+            "hardcoded-value": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "off-scale-spacing": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "deprecated-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "contrast-failure": {
+              "seeded": 2,
+              "tp": 2,
+              "flags": 2,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "semantic-misuse": {
+              "seeded": 3,
+              "tp": 2,
+              "flags": 2,
+              "recall": 0.667,
+              "precision": 1,
+              "f1": 0.8,
+              "missed": [
+                "08-draft-editor.tsx"
+              ],
+              "false_flags": []
+            },
+            "wrong-variant": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "wrong-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            }
+          },
+          "overall": {
+            "recall": 0.95,
+            "recall_subtle": 0.917,
+            "recall_obvious": 1,
+            "false_positive_rate": 0,
+            "false_positive_files": []
+          },
+          "latency_ms_p50": 1887,
+          "cost_usd_total": 0.083,
+          "files": 30,
+          "quiz": {
+            "correct": 20,
+            "total": 20,
+            "accuracy": 1,
+            "wrong": [],
+            "latency_ms": 3030,
+            "cost_usd": 0.005681299999999999
+          }
+        }
+      ],
+      "recall": {
+        "overall": {
+          "mean": 0.95,
+          "min": 0.95,
+          "max": 0.95,
+          "n": 3
+        },
+        "subtle": {
+          "mean": 0.917,
+          "min": 0.917,
+          "max": 0.917,
+          "n": 3
+        },
+        "obvious": {
+          "mean": 1,
+          "min": 1,
+          "max": 1,
+          "n": 3
+        },
+        "false_positive_rate": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "n": 3
+        },
+        "latency_ms_p50": {
+          "mean": 1932.333,
+          "min": 1887,
+          "max": 2006.5,
+          "n": 3
+        },
+        "cost_usd_total": {
+          "mean": 0.159,
+          "min": 0.083,
+          "max": 0.309,
+          "n": 3
+        },
+        "byCategory": {
+          "hardcoded-value": {
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            }
+          },
+          "off-scale-spacing": {
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            }
+          },
+          "deprecated-component": {
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            }
+          },
+          "contrast-failure": {
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            }
+          },
+          "semantic-misuse": {
+            "recall": {
+              "mean": 0.667,
+              "min": 0.667,
+              "max": 0.667,
+              "n": 3
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "f1": {
+              "mean": 0.8,
+              "min": 0.8,
+              "max": 0.8,
+              "n": 3
+            }
+          },
+          "wrong-variant": {
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            }
+          },
+          "wrong-component": {
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 3
+            }
+          }
+        }
+      },
+      "quiz": {
+        "mean": 1,
+        "min": 1,
+        "max": 1,
+        "n": 3
+      },
+      "agreement_run1_run2": 1
+    },
+    "gemini": {
+      "label": "Gemini Decision 1",
+      "model": "gemini-decision-1",
+      "runs": [],
+      "recall": {
+        "overall": null,
+        "subtle": null,
+        "obvious": null,
+        "false_positive_rate": null,
+        "latency_ms_p50": null,
+        "cost_usd_total": null,
+        "byCategory": {
+          "hardcoded-value": {
+            "recall": null,
+            "precision": null,
+            "f1": null
+          },
+          "off-scale-spacing": {
+            "recall": null,
+            "precision": null,
+            "f1": null
+          },
+          "deprecated-component": {
+            "recall": null,
+            "precision": null,
+            "f1": null
+          },
+          "contrast-failure": {
+            "recall": null,
+            "precision": null,
+            "f1": null
+          },
+          "semantic-misuse": {
+            "recall": null,
+            "precision": null,
+            "f1": null
+          },
+          "wrong-variant": {
+            "recall": null,
+            "precision": null,
+            "f1": null
+          },
+          "wrong-component": {
+            "recall": null,
+            "precision": null,
+            "f1": null
+          }
+        }
+      },
+      "quiz": null
+    }
+  },
+  "errors": []
+}

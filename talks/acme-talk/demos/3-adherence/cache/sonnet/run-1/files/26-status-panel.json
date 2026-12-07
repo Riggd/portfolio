@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "contrast-failure",
+      "line": 20,
+      "explanation": "ServiceRow renders its note text in color.text.secondary, but it is only displayed inside the Surface tone=\"tinted\" (line 45), where color.text.primary must be used."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 2035,
+    "cost_usd": 0.0106406
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "deprecated-component",
+      "line": 1,
+      "explanation": "Card is deprecated (use Surface) and is imported here under the alias Panel, then rendered as <Panel> on line 28."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 2732,
+    "cost_usd": 0.003659
+  }
+}

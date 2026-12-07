@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "semantic-misuse",
+      "line": 25,
+      "explanation": "The status dot uses the interactive token color-action-primary-bg as static decoration to show connected state, when action tokens are for controls and success status should use color.feedback.success.*."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 2795,
+    "cost_usd": 0.0037958
+  }
+}

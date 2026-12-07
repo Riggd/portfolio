@@ -1,0 +1,282 @@
+{
+  "01-settings-page.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 42.58,
+      "cost_usd": 0
+    }
+  },
+  "02-team-list.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 18.3,
+      "cost_usd": 0
+    }
+  },
+  "03-billing-summary.tsx": {
+    "violations": [
+      {
+        "category": "hardcoded-value",
+        "rule": "acme/no-raw-color",
+        "line": 37,
+        "explanation": "Raw color value \"#1A73E8\". Use a color token."
+      }
+    ],
+    "meta": {
+      "duration_ms": 8.99,
+      "cost_usd": 0
+    }
+  },
+  "04-search-filters.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 11.85,
+      "cost_usd": 0
+    }
+  },
+  "05-project-header.tsx": {
+    "violations": [
+      {
+        "category": "off-scale-spacing",
+        "rule": "acme/spacing-scale",
+        "line": 16,
+        "explanation": "padding: 13px is off the spacing scale. Use space.* tokens."
+      }
+    ],
+    "meta": {
+      "duration_ms": 7.02,
+      "cost_usd": 0
+    }
+  },
+  "06-notification-prefs.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 14.08,
+      "cost_usd": 0
+    }
+  },
+  "07-invoice-detail.tsx": {
+    "violations": [
+      {
+        "category": "deprecated-component",
+        "rule": "acme/no-deprecated",
+        "line": 1,
+        "explanation": "Card is deprecated. Use Surface."
+      }
+    ],
+    "meta": {
+      "duration_ms": 20.15,
+      "cost_usd": 0
+    }
+  },
+  "08-draft-editor.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 26.81,
+      "cost_usd": 0
+    }
+  },
+  "09-activity-feed.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 7.01,
+      "cost_usd": 0
+    }
+  },
+  "10-pricing-hero.tsx": {
+    "violations": [
+      {
+        "category": "contrast-failure",
+        "rule": "acme/text-secondary-surface",
+        "line": 13,
+        "explanation": "color.text.secondary inside a tinted or subtle Surface. Use color.text.primary."
+      }
+    ],
+    "meta": {
+      "duration_ms": 4.02,
+      "cost_usd": 0
+    }
+  },
+  "11-integration-status.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 5.13,
+      "cost_usd": 0
+    }
+  },
+  "12-project-archive.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 4.51,
+      "cost_usd": 0
+    }
+  },
+  "13-api-keys.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 6.12,
+      "cost_usd": 0
+    }
+  },
+  "14-storage-meter.tsx": {
+    "violations": [
+      {
+        "category": "hardcoded-value",
+        "rule": "acme/no-raw-color",
+        "line": 32,
+        "explanation": "Raw color value \"%, #EEF0F3\". Use a color token."
+      }
+    ],
+    "meta": {
+      "duration_ms": 3.77,
+      "cost_usd": 0
+    }
+  },
+  "15-user-profile.tsx": {
+    "violations": [
+      {
+        "category": "off-scale-spacing",
+        "rule": "acme/spacing-scale",
+        "line": 24,
+        "explanation": "gap: 20 is off the spacing scale. Use space.* tokens."
+      }
+    ],
+    "meta": {
+      "duration_ms": 33.97,
+      "cost_usd": 0
+    }
+  },
+  "16-payment-error.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 11.7,
+      "cost_usd": 0
+    }
+  },
+  "17-dashboard-cards.tsx": {
+    "violations": [
+      {
+        "category": "deprecated-component",
+        "rule": "acme/no-deprecated",
+        "line": 1,
+        "explanation": "Card is deprecated. Use Surface."
+      }
+    ],
+    "meta": {
+      "duration_ms": 10.53,
+      "cost_usd": 0
+    }
+  },
+  "18-help-center.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 11.8,
+      "cost_usd": 0
+    }
+  },
+  "19-upload-status.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 11.66,
+      "cost_usd": 0
+    }
+  },
+  "20-delete-account.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 6.09,
+      "cost_usd": 0
+    }
+  },
+  "21-embed-theme.tsx": {
+    "violations": [
+      {
+        "category": "hardcoded-value",
+        "rule": "acme/no-raw-color",
+        "line": 8,
+        "explanation": "Raw color value \"#0842A0\". Use a color token."
+      }
+    ],
+    "meta": {
+      "duration_ms": 6.21,
+      "cost_usd": 0
+    }
+  },
+  "22-danger-zone.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 6.27,
+      "cost_usd": 0
+    }
+  },
+  "23-tag-editor.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 6.5,
+      "cost_usd": 0
+    }
+  },
+  "24-settings-sidebar.tsx": {
+    "violations": [
+      {
+        "category": "off-scale-spacing",
+        "rule": "acme/spacing-scale",
+        "line": 32,
+        "explanation": "margin: 10px is off the spacing scale. Use space.* tokens."
+      }
+    ],
+    "meta": {
+      "duration_ms": 13.35,
+      "cost_usd": 0
+    }
+  },
+  "25-comment-thread.tsx": {
+    "violations": [
+      {
+        "category": "deprecated-component",
+        "rule": "acme/no-deprecated",
+        "line": 2,
+        "explanation": "Card is deprecated. Use Surface."
+      }
+    ],
+    "meta": {
+      "duration_ms": 6.76,
+      "cost_usd": 0
+    }
+  },
+  "26-status-panel.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 6.06,
+      "cost_usd": 0
+    }
+  },
+  "27-order-summary.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 7.43,
+      "cost_usd": 0
+    }
+  },
+  "28-assignee-picker.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 8.19,
+      "cost_usd": 0
+    }
+  },
+  "29-onboarding-checklist.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 6.11,
+      "cost_usd": 0
+    }
+  },
+  "30-report-export.tsx": {
+    "violations": [],
+    "meta": {
+      "duration_ms": 9.24,
+      "cost_usd": 0
+    }
+  }
+}

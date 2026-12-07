@@ -1,0 +1,22 @@
+{
+  "name": "demo-3-adherence",
+  "private": true,
+  "type": "module",
+  "description": "Demo 3: adherence bench. Linter vs claude -p Sonnet judge vs Gemini Decision 1, scored against the seeded corpus.",
+  "scripts": {
+    "bench": "node scripts/bench.mjs",
+    "bench:replay": "node scripts/bench.mjs --replay",
+    "lint:corpus": "node scripts/bench.mjs --only lint",
+    "typecheck": "pnpm --filter @acme/ds run tokens && tsc --noEmit -p corpus"
+  },
+  "dependencies": {
+    "@acme/ds": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^9.39.5",
+    "react": "^18.3.1",
+    "typescript": "~5.9.3"
+  }
+}

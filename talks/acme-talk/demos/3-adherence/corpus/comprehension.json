@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "q01",
+      "question": "Which token is the background of a destructive Button?",
+      "options": {
+        "a": "color.action.destructive.bg",
+        "b": "color.danger.bg",
+        "c": "color.brand.primary",
+        "d": "color.feedback.warning.bg"
+      },
+      "answer": "a",
+      "explanation": "Destructive Buttons are interactive controls, so they use color.action.destructive.*; color.danger.* is for error and failure states."
+    },
+    {
+      "id": "q02",
+      "question": "An 'Archive project' action is reversible. Which Button variant must it NOT use?",
+      "options": {
+        "a": "primary",
+        "b": "destructive",
+        "c": "ghost",
+        "d": "secondary"
+      },
+      "answer": "b",
+      "explanation": "Destructive is reserved for irreversible or data-losing actions; Archive is reversible."
+    },
+    {
+      "id": "q03",
+      "question": "Which component replaces Card?",
+      "options": {
+        "a": "Stack",
+        "b": "Alert",
+        "c": "Surface",
+        "d": "Badge"
+      },
+      "answer": "c",
+      "explanation": "Card is deprecated since 0.1.0; Surface replaces it."
+    },
+    {
+      "id": "q04",
+      "question": "Which of these spacing values is NOT on the Acme scale?",
+      "options": {
+        "a": "12px",
+        "b": "24px",
+        "c": "48px",
+        "d": "20px"
+      },
+      "answer": "d",
+      "explanation": "The scale is 0, 4, 8, 12, 16, 24, 32, 48 px."
+    },
+    {
+      "id": "q05",
+      "question": "On a Surface with tone='tinted', which text token should body text use?",
+      "options": {
+        "a": "color.text.primary",
+        "b": "color.text.secondary",
+        "c": "color.text.disabled",
+        "d": "color.text.link"
+      },
+      "answer": "a",
+      "explanation": "color.text.secondary is only for text on color.surface.default; on tinted or subtle use color.text.primary."
+    },
+    {
+      "id": "q06",
+      "question": "A user picks several filters that they can remove one by one. Which component?",
+      "options": {
+        "a": "Badge",
+        "b": "Chip with onRemove",
+        "c": "Button with variant='ghost'",
+        "d": "Alert"
+      },
+      "answer": "b",
+      "explanation": "Chip is for removable or selectable items; Badge is read-only."
+    },
+    {
+      "id": "q07",
+      "question": "Which Alert intents exist?",
+      "options": {
+        "a": "info, error, success",
+        "b": "success, warning, danger, info",
+        "c": "success, warning, danger",
+        "d": "primary, secondary, danger"
+      },
+      "answer": "c",
+      "explanation": "Alert intent is success | warning | danger. There is no info intent."
+    },
+    {
+      "id": "q08",
+      "question": "Where may color.brand.* be used?",
+      "options": {
+        "a": "Error messages that need attention",
+        "b": "Primary action buttons",
+        "c": "Form validation hints",
+        "d": "Hero highlights and marketing callouts"
+      },
+      "answer": "d",
+      "explanation": "Brand tokens are for brand moments only, never errors, status, validation or actions."
+    },
+    {
+      "id": "q09",
+      "question": "How should a field-level validation error on an Input be shown?",
+      "options": {
+        "a": "The Input's error prop",
+        "b": "A separate <p> colored with color.danger.fg",
+        "c": "An Alert with intent='warning' above the form",
+        "d": "A Badge next to the label"
+      },
+      "answer": "a",
+      "explanation": "Errors go through Input's error prop, which uses color.danger.* and sets aria-invalid."
+    },
+    {
+      "id": "q10",
+      "question": "How many primary Buttons may a single dialog have?",
+      "options": {
+        "a": "None",
+        "b": "At most one",
+        "c": "Two (confirm and cancel)",
+        "d": "Any number"
+      },
+      "answer": "b",
+      "explanation": "At most one primary Button per view or dialog."
+    },
+    {
+      "id": "q11",
+      "question": "A confirm dialog's main action is 'Delete workspace' (irreversible). Which variant?",
+      "options": {
+        "a": "primary, because it is the main action",
+        "b": "secondary",
+        "c": "destructive",
+        "d": "ghost"
+      },
+      "answer": "c",
+      "explanation": "Don't use primary for destructive actions, even when they're the main action in a dialog."
+    },
+    {
+      "id": "q12",
+      "question": "Which tokens style a 'Payment failed' state?",
+      "options": {
+        "a": "color.brand.*",
+        "b": "color.feedback.warning.*",
+        "c": "color.action.destructive.*",
+        "d": "color.danger.*"
+      },
+      "answer": "d",
+      "explanation": "Error and failure states use color.danger.*."
+    },
+    {
+      "id": "q13",
+      "question": "What is the recommended way to space children in a vertical list?",
+      "options": {
+        "a": "Stack with a gap token",
+        "b": "margin-bottom on each child",
+        "c": "<br /> elements",
+        "d": "padding on each child"
+      },
+      "answer": "a",
+      "explanation": "Prefer Stack gap over margins on children."
+    },
+    {
+      "id": "q14",
+      "question": "Which value can Stack's gap prop take?",
+      "options": {
+        "a": "20",
+        "b": "'space.5'",
+        "c": "'20px'",
+        "d": "'var(--space-5)'"
+      },
+      "answer": "b",
+      "explanation": "Stack gap takes a spacing token name: space.1 \u2026 space.7."
+    },
+    {
+      "id": "q15",
+      "question": "A status label shows 'Paid' on an invoice and is not interactive. Which component?",
+      "options": {
+        "a": "Chip",
+        "b": "Button with variant='ghost'",
+        "c": "Badge",
+        "d": "Alert intent='success'"
+      },
+      "answer": "c",
+      "explanation": "Badge is for static, read-only labels such as counts and status labels."
+    },
+    {
+      "id": "q16",
+      "question": "Which token should a 'Changes saved' success message use for its text color?",
+      "options": {
+        "a": "color.text.link",
+        "b": "color.action.primary.fg",
+        "c": "color.brand.fg",
+        "d": "color.feedback.success.fg"
+      },
+      "answer": "d",
+      "explanation": "Success uses color.feedback.success.*."
+    },
+    {
+      "id": "q17",
+      "question": "Which is a valid way to set a text color in Acme?",
+      "options": {
+        "a": "color: 'var(--color-text-primary)'",
+        "b": "color: 'rgb(26, 115, 232)'",
+        "c": "color: '#1A73E8'",
+        "d": "color: 'royalblue'"
+      },
+      "answer": "a",
+      "explanation": "Colors must come from tokens. No hex, rgb(), hsl() or named colors."
+    },
+    {
+      "id": "q18",
+      "question": "What is wrong with using color.action.primary.bg for a static 'online' indicator dot?",
+      "options": {
+        "a": "Nothing; it is the right blue",
+        "b": "Action tokens are for interactive controls, not static decoration or status",
+        "c": "It fails contrast on default surfaces",
+        "d": "It is deprecated"
+      },
+      "answer": "b",
+      "explanation": "Interactive controls use color.action.*; don't reuse action tokens for static decoration. Pick tokens by meaning, not by look."
+    },
+    {
+      "id": "q19",
+      "question": "Which Surface padding values are allowed?",
+      "options": {
+        "a": "Any px value",
+        "b": "space.1 to space.7",
+        "c": "space.4, space.5, space.6",
+        "d": "sm, md, lg"
+      },
+      "answer": "c",
+      "explanation": "Surface padding is space.4 | space.5 | space.6 (default space.5)."
+    },
+    {
+      "id": "q20",
+      "question": "Which Button variant fits low-emphasis actions in a dense toolbar?",
+      "options": {
+        "a": "primary",
+        "b": "secondary",
+        "c": "destructive",
+        "d": "ghost"
+      },
+      "answer": "d",
+      "explanation": "Ghost is for low-emphasis actions in dense UI, such as toolbars and inline edits."
+    }
+  ]
+}

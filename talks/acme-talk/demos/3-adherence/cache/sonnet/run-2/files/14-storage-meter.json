@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "hardcoded-value",
+      "line": 32,
+      "explanation": "The meter track uses the raw hex color #EEF0F3 instead of an Acme color token."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 2127,
+    "cost_usd": 0.0031266
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "violations": [
+    {
+      "category": "contrast-failure",
+      "line": 13,
+      "explanation": "color.text.secondary is used on a Surface with tone=\"tinted\", where only color.text.primary is allowed."
+    }
+  ],
+  "meta": {
+    "model": "claude-sonnet-5-5",
+    "models_used": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_version": 1,
+    "duration_ms": 2024,
+    "cost_usd": 0.0097706
+  }
+}
