@@ -1,0 +1,103 @@
+diff --git a/src/main.tsx b/src/main.tsx
+index 8f562fe..b94d63b 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -1,5 +1,6 @@
+ import { StrictMode } from 'react';
+ import { createRoot } from 'react-dom/client';
++import '@acme/ds/foundations.css';
+ import App from './App';
+ 
+ createRoot(document.getElementById('root') as HTMLElement).render(
+diff --git a/src/task/index.tsx b/src/task/index.tsx
+index c355cf1..4b6c7cf 100644
+--- a/src/task/index.tsx
++++ b/src/task/index.tsx
+@@ -1,4 +1,84 @@
+-export function TaskScreen() {
+-  // Implement the task here.
+-  return null;
++import { Alert, Badge, Stack, Surface } from '@acme/ds';
++import type { AlertProps } from '@acme/ds';
++
++export type SyncStatus = 'online' | 'reconnecting' | 'offline';
++export type IntegrationHealth = 'operational' | 'degraded' | 'down';
++
++export interface Integration {
++  id: string;
++  name: string;
++  health: IntegrationHealth;
++}
++
++const SYNC_STATUS: Record<SyncStatus, { intent: AlertProps['intent']; title: string; message: string }> = {
++  online: {
++    intent: 'success',
++    title: 'Sync online',
++    message: 'Background sync is running.',
++  },
++  reconnecting: {
++    intent: 'warning',
++    title: 'Sync reconnecting',
++    message: 'Background sync lost its connection and is trying to restore it.',
++  },
++  offline: {
++    intent: 'danger',
++    title: 'Sync offline',
++    message: 'Background sync is not running.',
++  },
++};
++
++const HEALTH_LABEL: Record<IntegrationHealth, string> = {
++  operational: 'Operational',
++  degraded: 'Degraded',
++  down: 'Down',
++};
++
++// Placeholder data until a real sync service and integrations API are wired in.
++const SAMPLE_INTEGRATIONS: Integration[] = [
++  { id: 'slack', name: 'Slack', health: 'operational' },
++  { id: 'github', name: 'GitHub', health: 'degraded' },
++  { id: 'salesforce', name: 'Salesforce', health: 'down' },
++];
++
++interface TaskScreenProps {
++  syncStatus?: SyncStatus;
++  integrations?: Integration[];
++}
++
++export function TaskScreen({ syncStatus = 'online', integrations = SAMPLE_INTEGRATIONS }: TaskScreenProps) {
++  const sync = SYNC_STATUS[syncStatus];
++
++  return (
++    <Stack gap="space.5" style={{ padding: 'var(--space-5)' }}>
++      <Alert intent={sync.intent} title={sync.title}>
++        {sync.message}
++      </Alert>
++
++      <Surface>
++        <Stack gap="space.4">
++          <h2 style={{ margin: 'var(--space-0)', fontSize: 'var(--font-size-lg)' }}>Integrations</h2>
++          {integrations.length === 0 ? (
++            <span>No integrations connected.</span>
++          ) : (
++            <Stack gap="space.3" role="list">
++              {integrations.map((integration) => (
++                <Stack
++                  key={integration.id}
++                  role="listitem"
++                  direction="row"
++                  gap="space.3"
++                  align="center"
++                  style={{ justifyContent: 'space-between' }}
++                >
++                  <span>{integration.name}</span>
++                  <Badge label={HEALTH_LABEL[integration.health]} />
++                </Stack>
++              ))}
++            </Stack>
++          )}
++        </Stack>
++      </Surface>
++    </Stack>
++  );
+ }

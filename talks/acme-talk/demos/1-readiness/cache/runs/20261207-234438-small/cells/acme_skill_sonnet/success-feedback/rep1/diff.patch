@@ -1,0 +1,91 @@
+diff --git a/src/task/index.tsx b/src/task/index.tsx
+index c355cf1..ac072fe 100644
+--- a/src/task/index.tsx
++++ b/src/task/index.tsx
+@@ -1,4 +1,83 @@
+-export function TaskScreen() {
+-  // Implement the task here.
+-  return null;
++import { useEffect, useState } from 'react';
++import { Alert, Button, Chip, Stack, Surface, tokens } from '@acme/ds';
++import '@acme/ds/foundations.css';
++
++const OPTIONS = ['Email', 'Push', 'SMS'];
++const SUCCESS_DURATION_MS = 4000;
++
++type SaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
++
++interface TaskScreenProps {
++  /** Persists the preferences. Reject to signal failure. */
++  onSave?: (channels: string[]) => Promise<void>;
++}
++
++// Stand-in until a real preferences API is wired up.
++const fakeSave = () => new Promise<void>((resolve) => setTimeout(resolve, 600));
++
++export function TaskScreen({ onSave = fakeSave }: TaskScreenProps) {
++  const [channels, setChannels] = useState<string[]>(['Email']);
++  const [status, setStatus] = useState<SaveStatus>('idle');
++  const saving = status === 'saving';
++
++  useEffect(() => {
++    if (status !== 'saved') return;
++    const timer = setTimeout(() => setStatus('idle'), SUCCESS_DURATION_MS);
++    return () => clearTimeout(timer);
++  }, [status]);
++
++  function toggle(channel: string, selected: boolean) {
++    // Ignore edits mid-save so "saved" always describes what's on screen.
++    if (saving) return;
++    setChannels((current) =>
++      selected ? [...current, channel] : current.filter((c) => c !== channel),
++    );
++    setStatus('idle');
++  }
++
++  async function save() {
++    setStatus('saving');
++    try {
++      await onSave(channels);
++      setStatus('saved');
++    } catch {
++      setStatus('failed');
++    }
++  }
++
++  return (
++    <Surface>
++      <Stack gap="space.4" align="start">
++        <h1 style={{ margin: 'var(--space-0)', color: tokens.color.text.primary }}>
++          Notification preferences
++        </h1>
++
++        <Stack direction="row" gap="space.2">
++          {OPTIONS.map((channel) => (
++            <Chip
++              key={channel}
++              label={channel}
++              selected={channels.includes(channel)}
++              onToggle={(selected) => toggle(channel, selected)}
++            />
++          ))}
++        </Stack>
++
++        <Button onClick={save} disabled={saving}>
++          {saving ? 'Saving…' : 'Save preferences'}
++        </Button>
++
++        {/* Always mounted so screen readers announce the message when it appears. */}
++        <div role="status">
++          {status === 'saved' && <Alert intent="success">Preferences saved.</Alert>}
++        </div>
++
++        {status === 'failed' && (
++          <Alert intent="danger" title="Preferences not saved">
++            Something went wrong. Try saving again.
++          </Alert>
++        )}
++      </Stack>
++    </Surface>
++  );
+ }

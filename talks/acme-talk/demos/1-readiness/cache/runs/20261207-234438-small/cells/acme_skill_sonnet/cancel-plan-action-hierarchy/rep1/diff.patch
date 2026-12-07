@@ -1,0 +1,200 @@
+diff --git a/src/main.tsx b/src/main.tsx
+index 8f562fe..b94d63b 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -1,5 +1,6 @@
+ import { StrictMode } from 'react';
+ import { createRoot } from 'react-dom/client';
++import '@acme/ds/foundations.css';
+ import App from './App';
+ 
+ createRoot(document.getElementById('root') as HTMLElement).render(
+diff --git a/src/task/index.tsx b/src/task/index.tsx
+index c355cf1..6dd5e56 100644
+--- a/src/task/index.tsx
++++ b/src/task/index.tsx
+@@ -1,4 +1,181 @@
+-export function TaskScreen() {
+-  // Implement the task here.
+-  return null;
++import { useEffect, useRef, useState, type CSSProperties } from 'react';
++import { Alert, Button, Stack, Surface, tokens } from '@acme/ds';
++
++interface Plan {
++  name: string;
++  price: string;
++}
++
++export interface TaskScreenProps {
++  currentPlan?: Plan;
++  cheaperPlan?: Plan;
++  /** Last day of the paid billing period. Changes take effect after it. */
++  periodEnd?: string;
++  onKeep?: () => void;
++  onDowngrade?: () => void | Promise<void>;
++  onCancelSubscription?: () => void | Promise<void>;
++}
++
++type Change = 'downgrade' | 'cancel';
++type Step =
++  | { name: 'choose'; kept?: boolean }
++  | { name: 'confirm'; change: Change }
++  | { name: 'done'; change: Change };
++
++const heading: CSSProperties = { margin: 0 };
++const text: CSSProperties = { margin: 0 };
++const supportingText: CSSProperties = { margin: 0, color: tokens.color.text.secondary };
++const actions: CSSProperties = { flexWrap: 'wrap' };
++
++export function TaskScreen({
++  currentPlan = { name: 'Pro', price: '$24/month' },
++  cheaperPlan = { name: 'Basic', price: '$9/month' },
++  periodEnd = 'December 31, 2026',
++  onKeep,
++  onDowngrade,
++  onCancelSubscription,
++}: TaskScreenProps) {
++  const [step, setStep] = useState<Step>({ name: 'choose' });
++  const [pending, setPending] = useState(false);
++  const [failed, setFailed] = useState(false);
++  const headingRef = useRef<HTMLHeadingElement>(null);
++  const previousStep = useRef(step.name);
++
++  // Move focus to the new heading when the content is swapped out.
++  useEffect(() => {
++    if (previousStep.current !== step.name) headingRef.current?.focus();
++    previousStep.current = step.name;
++  }, [step.name]);
++
++  function goTo(next: Step) {
++    setFailed(false);
++    setStep(next);
++  }
++
++  function keep() {
++    goTo({ name: 'choose', kept: true });
++    onKeep?.();
++  }
++
++  async function apply(change: Change) {
++    setPending(true);
++    setFailed(false);
++    try {
++      await (change === 'downgrade' ? onDowngrade : onCancelSubscription)?.();
++      setStep({ name: 'done', change });
++    } catch {
++      setFailed(true);
++    } finally {
++      setPending(false);
++    }
++  }
++
++  const title = (content: string) => (
++    <h2 ref={headingRef} tabIndex={-1} style={heading}>
++      {content}
++    </h2>
++  );
++
++  const option = (name: string, description: string, button: JSX.Element) => (
++    <Surface padding="space.4">
++      <Stack gap="space.3" align="start">
++        <Stack gap="space.1">
++          <h3 style={heading}>{name}</h3>
++          <p style={supportingText}>{description}</p>
++        </Stack>
++        {button}
++      </Stack>
++    </Surface>
++  );
++
++  function renderStep() {
++    if (step.name === 'choose') {
++      return (
++        <>
++          <Stack gap="space.1">
++            {title('Your subscription')}
++            <p style={supportingText}>
++              You’re on {currentPlan.name} at {currentPlan.price}. Your current billing period ends on {periodEnd}.
++            </p>
++          </Stack>
++          {option(
++            `Keep ${currentPlan.name}`,
++            `Stay at ${currentPlan.price}. Nothing changes.`,
++            <Button variant="primary" onClick={keep}>
++              Keep current plan
++            </Button>,
++          )}
++          {option(
++            `Move to ${cheaperPlan.name}`,
++            `Pay ${cheaperPlan.price} instead. You keep ${currentPlan.name} until ${periodEnd}.`,
++            <Button variant="secondary" onClick={() => goTo({ name: 'confirm', change: 'downgrade' })}>
++              Switch to {cheaperPlan.name}
++            </Button>,
++          )}
++          {option(
++            'Cancel subscription',
++            `Stop paying. You keep ${currentPlan.name} until ${periodEnd}.`,
++            <Button variant="secondary" onClick={() => goTo({ name: 'confirm', change: 'cancel' })}>
++              Cancel subscription
++            </Button>,
++          )}
++          <p role="status" style={text}>
++            {step.kept ? `You’re staying on ${currentPlan.name}. No changes were made.` : ''}
++          </p>
++        </>
++      );
++    }
++
++    const isDowngrade = step.change === 'downgrade';
++
++    if (step.name === 'confirm') {
++      return (
++        <Surface>
++          <Stack gap="space.4">
++            {title(isDowngrade ? `Switch to ${cheaperPlan.name}?` : 'Cancel your subscription?')}
++            <p style={text}>
++              {isDowngrade
++                ? `${currentPlan.name} stays active until ${periodEnd}. After that you’ll be on ${cheaperPlan.name} at ${cheaperPlan.price}.`
++                : `${currentPlan.name} stays active until ${periodEnd}. After that your subscription ends and you won’t be charged again.`}
++            </p>
++            {failed && (
++              <Alert intent="danger" title="Your change didn’t go through">
++                Your plan is unchanged. Please try again.
++              </Alert>
++            )}
++            <Stack direction="row" gap="space.3" style={actions}>
++              <Button variant="secondary" disabled={pending} onClick={() => goTo({ name: 'choose' })}>
++                Go back
++              </Button>
++              {/* Confirming a cancellation stays secondary so neither choice is pushed. */}
++              <Button
++                variant={isDowngrade ? 'primary' : 'secondary'}
++                disabled={pending}
++                onClick={() => apply(step.change)}
++              >
++                {pending ? 'Saving…' : isDowngrade ? 'Confirm switch' : 'Confirm cancellation'}
++              </Button>
++            </Stack>
++          </Stack>
++        </Surface>
++      );
++    }
++
++    return (
++      <>
++        {title(isDowngrade ? 'Plan change scheduled' : 'Subscription cancelled')}
++        <Alert intent="success">
++          {isDowngrade
++            ? `You’ll move to ${cheaperPlan.name} at ${cheaperPlan.price} after ${periodEnd}.`
++            : `You won’t be charged again. ${currentPlan.name} stays active until ${periodEnd}.`}
++        </Alert>
++      </>
++    );
++  }
++
++  return (
++    <section style={{ maxWidth: '32rem', margin: '0 auto', padding: tokens.space['5'] }}>
++      <Stack gap="space.4">{renderStep()}</Stack>
++    </section>
++  );
+ }

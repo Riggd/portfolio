@@ -1,0 +1,127 @@
+diff --git a/src/main.tsx b/src/main.tsx
+index 8f562fe..b94d63b 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -1,5 +1,6 @@
+ import { StrictMode } from 'react';
+ import { createRoot } from 'react-dom/client';
++import '@acme/ds/foundations.css';
+ import App from './App';
+ 
+ createRoot(document.getElementById('root') as HTMLElement).render(
+diff --git a/src/task/DeleteAccountSection.tsx b/src/task/DeleteAccountSection.tsx
+new file mode 100644
+index 0000000..8b39a2a
+--- /dev/null
++++ b/src/task/DeleteAccountSection.tsx
+@@ -0,0 +1,95 @@
++import { useState } from 'react';
++import type { FormEvent } from 'react';
++import { Alert, Button, Input, Stack, Surface, tokens } from '@acme/ds';
++
++const CONFIRMATION_PHRASE = 'delete my account';
++
++type Status = 'idle' | 'confirming' | 'deleting' | 'failed' | 'deleted';
++
++export interface DeleteAccountSectionProps {
++  /** Permanently deletes the account. Reject to signal failure. */
++  onDeleteAccount: () => Promise<void>;
++}
++
++export function DeleteAccountSection({ onDeleteAccount }: DeleteAccountSectionProps) {
++  const [status, setStatus] = useState<Status>('idle');
++  const [typed, setTyped] = useState('');
++  const [cancelled, setCancelled] = useState(false);
++
++  const matches = typed.trim().toLowerCase() === CONFIRMATION_PHRASE;
++  const deleting = status === 'deleting';
++
++  function cancel() {
++    setTyped('');
++    setCancelled(true);
++    setStatus('idle');
++  }
++
++  async function confirm(event: FormEvent) {
++    event.preventDefault();
++    if (!matches || deleting) return;
++    setStatus('deleting');
++    try {
++      await onDeleteAccount();
++      setStatus('deleted');
++    } catch {
++      setStatus('failed');
++    }
++  }
++
++  if (status === 'deleted') {
++    return (
++      <Alert intent="success" title="Account deleted">
++        Your account has been permanently deleted.
++      </Alert>
++    );
++  }
++
++  return (
++    <Surface>
++      <Stack gap="space.4">
++        <h2 style={{ margin: tokens.space[0] }}>Delete account</h2>
++
++        {status === 'idle' ? (
++          <Stack gap="space.4" align="start">
++            <span>Permanently delete your account and its data.</span>
++            <Button variant="destructive" autoFocus={cancelled} onClick={() => setStatus('confirming')}>
++              Delete account
++            </Button>
++          </Stack>
++        ) : (
++          <form onSubmit={confirm}>
++            <Stack gap="space.4">
++              <Alert intent="warning" title="This can't be undone">
++                Your account and its data will be permanently deleted. You won't be able to recover them.
++              </Alert>
++              <Input
++                label={`Type "${CONFIRMATION_PHRASE}" to confirm`}
++                value={typed}
++                onChange={(event) => setTyped(event.target.value)}
++                readOnly={deleting}
++                autoFocus
++                autoComplete="off"
++                autoCapitalize="none"
++                spellCheck={false}
++              />
++              {status === 'failed' && (
++                <Alert intent="danger" title="Account not deleted">
++                  Something went wrong. Try again.
++                </Alert>
++              )}
++              <Stack direction="row" gap="space.3">
++                <Button variant="secondary" onClick={cancel} disabled={deleting}>
++                  Cancel
++                </Button>
++                <Button type="submit" variant="destructive" disabled={!matches || deleting}>
++                  {deleting ? 'Deleting…' : 'Permanently delete account'}
++                </Button>
++              </Stack>
++            </Stack>
++          </form>
++        )}
++      </Stack>
++    </Surface>
++  );
++}
+diff --git a/src/task/index.tsx b/src/task/index.tsx
+index c355cf1..523dd29 100644
+--- a/src/task/index.tsx
++++ b/src/task/index.tsx
+@@ -1,4 +1,8 @@
++import { DeleteAccountSection } from './DeleteAccountSection';
++
++// TODO: replace with the real account deletion request. This stub deletes nothing.
++async function deleteAccount(): Promise<void> {}
++
+ export function TaskScreen() {
+-  // Implement the task here.
+-  return null;
++  return <DeleteAccountSection onDeleteAccount={deleteAccount} />;
+ }
