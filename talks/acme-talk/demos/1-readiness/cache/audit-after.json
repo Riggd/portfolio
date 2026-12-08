@@ -7,7 +7,7 @@
         {
           "id": "surface",
           "title": "Enablement surface",
-          "score": 70,
+          "score": 65,
           "findings": [
             {
               "severity": "info",
@@ -53,7 +53,7 @@
             },
             {
               "severity": "info",
-              "message": "Enablement docs are as new as or newer than the newest component source change (git history)."
+              "message": "Doc freshness unmeasured (not a git checkout)."
             }
           ]
         },
@@ -198,12 +198,12 @@
       ],
       "score": {
         "surface": {
-          "score": 71.9,
+          "score": 70.9,
           "checks": [
             {
               "id": "surface",
               "title": "Enablement surface",
-              "score": 70,
+              "score": 65,
               "findings": [
                 {
                   "severity": "info",
@@ -249,7 +249,7 @@
                 },
                 {
                   "severity": "info",
-                  "message": "Enablement docs are as new as or newer than the newest component source change (git history)."
+                  "message": "Doc freshness unmeasured (not a git checkout)."
                 }
               ]
             },
@@ -409,10 +409,10 @@
           "score": null,
           "note": "TODO: pass --run <dir> to compute Vocabulary-behavioral from an actual benchmark run."
         },
-        "composite": 71.9,
+        "composite": 70.9,
         "basis": "surface-only",
         "tier": "AI-native",
-        "tierRationale": "composite 71.9 >= 70"
+        "tierRationale": "composite 70.9 >= 70"
       }
     }
   }

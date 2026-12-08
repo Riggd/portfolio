@@ -1,0 +1,110 @@
+diff --git a/src/main.tsx b/src/main.tsx
+index 8f562fe..b94d63b 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -1,5 +1,6 @@
+ import { StrictMode } from 'react';
+ import { createRoot } from 'react-dom/client';
++import '@acme/ds/foundations.css';
+ import App from './App';
+ 
+ createRoot(document.getElementById('root') as HTMLElement).render(
+diff --git a/src/task/index.tsx b/src/task/index.tsx
+index c355cf1..a9c78ca 100644
+--- a/src/task/index.tsx
++++ b/src/task/index.tsx
+@@ -1,4 +1,92 @@
++import { useId, useState } from 'react';
++import { Stack, Surface, tokens } from '@acme/ds';
++
++const SETTINGS = [
++  {
++    key: 'emailDigests',
++    label: 'Email digests',
++    description: 'A summary of your recent activity, sent by email.',
++  },
++  {
++    key: 'pushAlerts',
++    label: 'Push alerts',
++    description: 'Real-time notifications on your devices.',
++  },
++  {
++    key: 'productAnnouncements',
++    label: 'Product announcements',
++    description: 'News about new features and improvements.',
++  },
++] as const;
++
++type PreferenceKey = (typeof SETTINGS)[number]['key'];
++
++interface SettingSwitchProps {
++  label: string;
++  description: string;
++  checked: boolean;
++  onChange: (checked: boolean) => void;
++}
++
++// Acme DS has no switch component, and Input is for text entry only,
++// so this uses an unstyled native checkbox with switch semantics.
++function SettingSwitch({ label, description, checked, onChange }: SettingSwitchProps) {
++  const id = useId();
++  const descriptionId = `${id}-description`;
++
++  return (
++    <Stack direction="row" gap="space.3" align="start">
++      <input
++        id={id}
++        type="checkbox"
++        role="switch"
++        checked={checked}
++        aria-describedby={descriptionId}
++        onChange={(event) => onChange(event.target.checked)}
++      />
++      <Stack gap="space.1">
++        <label htmlFor={id} style={{ color: tokens.color.text.primary }}>
++          {label}
++        </label>
++        <span id={descriptionId} style={{ color: tokens.color.text.secondary }}>
++          {description}
++        </span>
++      </Stack>
++    </Stack>
++  );
++}
++
+ export function TaskScreen() {
+-  // Implement the task here.
+-  return null;
++  const headingId = useId();
++  const [preferences, setPreferences] = useState<Record<PreferenceKey, boolean>>({
++    emailDigests: true,
++    pushAlerts: false,
++    productAnnouncements: false,
++  });
++
++  // Each change applies on its own, with no Save step.
++  const setPreference = (key: PreferenceKey, enabled: boolean) => {
++    setPreferences((current) => ({ ...current, [key]: enabled }));
++  };
++
++  return (
++    <section aria-labelledby={headingId}>
++      <Surface>
++        <Stack gap="space.5">
++          <h2 id={headingId} style={{ margin: 'var(--space-0)',color: tokens.color.text.primary }}>
++            Notification preferences
++          </h2>
++          {SETTINGS.map(({ key, label, description }) => (
++            <SettingSwitch
++              key={key}
++              label={label}
++              description={description}
++              checked={preferences[key]}
++              onChange={(enabled) => setPreference(key, enabled)}
++            />
++          ))}
++        </Stack>
++      </Surface>
++    </section>
++  );
+ }

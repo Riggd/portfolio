@@ -26,7 +26,7 @@ export default function (eleventyConfig) {
     // (regenerate: pnpm --dir talks/acme-talk --filter @acme/docs build, copy packages/acme-docs/dist/* into it).
     eleventyConfig.addPassthroughCopy("src/talks/acme-talk/playground");
     eleventyConfig.addPassthroughCopy({
-        "talks/acme-talk/demos/1-readiness/cache/runs/20261118-062703-context-compare": "talks/acme-talk/demo-1/report",
+        "talks/acme-talk/demos/1-readiness/cache/runs/20261207-234438-small": "talks/acme-talk/demo-1/report",
     });
 
     // Shortcodes

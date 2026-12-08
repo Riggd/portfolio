@@ -9,6 +9,7 @@
       "foundationsPkg": "@acme/ds",
       "foundationsCss": ["dist/tokens.css", "src/foundations.css"],
       "catalogStrategy": "docgen",
+      "leakAllowlist": ["values"],
       "agentContext": {
         "agentsMd": ["AGENTS.md"]
       }
@@ -21,6 +22,7 @@
       "foundationsPkg": "@acme/ds",
       "foundationsCss": ["dist/tokens.css", "src/foundations.css"],
       "catalogStrategy": "docgen",
+      "leakAllowlist": ["values"],
       "agentContext": {
         "agentsMd": ["AGENTS.md"],
         "skillDirs": [".claude/skills"],

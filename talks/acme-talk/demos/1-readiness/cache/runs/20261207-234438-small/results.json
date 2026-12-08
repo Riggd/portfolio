@@ -1,0 +1,696 @@
+{
+  "runId": "20261207-234438",
+  "manifest": {
+    "runId": "20261207-234438",
+    "profile": "small",
+    "startedAt": "2026-12-07T23:44:38.323Z",
+    "nodeVersion": "v24.13.1",
+    "adapters": {
+      "claude-code": {
+        "version": "2.1.337 (Claude Code)"
+      }
+    },
+    "systems": {
+      "acme": {
+        "root": "./packages/acme",
+        "commit": "unknown",
+        "catalogSrcHash": "95db8fdb78fd95c3868e9639540bf5c0a90765c18cb18fa1018b879719d579ac",
+        "tokensCssHash": "fffb37235ebfe3baa3baa0fb06a1899ffa4691d75e57703202caeec71b932149"
+      }
+    },
+    "cells": [
+      {
+        "spec": {
+          "system": "acme",
+          "context": "skill",
+          "model": "sonnet",
+          "agent": "claude-code",
+          "taskId": "confirm-account-deletion",
+          "rep": 1
+        },
+        "status": "ok"
+      },
+      {
+        "spec": {
+          "system": "acme",
+          "context": "skill",
+          "model": "sonnet",
+          "agent": "claude-code",
+          "taskId": "success-feedback",
+          "rep": 1
+        },
+        "status": "ok"
+      },
+      {
+        "spec": {
+          "system": "acme",
+          "context": "skill",
+          "model": "sonnet",
+          "agent": "claude-code",
+          "taskId": "settings-toggle-section",
+          "rep": 1
+        },
+        "status": "ok"
+      },
+      {
+        "spec": {
+          "system": "acme",
+          "context": "skill",
+          "model": "sonnet",
+          "agent": "claude-code",
+          "taskId": "cancel-plan-action-hierarchy",
+          "rep": 1
+        },
+        "status": "ok"
+      },
+      {
+        "spec": {
+          "system": "acme",
+          "context": "skill",
+          "model": "sonnet",
+          "agent": "claude-code",
+          "taskId": "connection-status-indicator",
+          "rep": 1
+        },
+        "status": "ok"
+      }
+    ],
+    "totalCostUsd": 0.8537353,
+    "finishedAt": "2026-12-07T23:46:48.038Z",
+    "wallClockMs": 129715,
+    "paused": false
+  },
+  "records": [
+    {
+      "cell": {
+        "system": "acme",
+        "context": "skill",
+        "model": "sonnet",
+        "agent": "claude-code"
+      },
+      "taskId": "success-feedback",
+      "rep": 1,
+      "status": "ok",
+      "artifacts": {
+        "dir": "cells/acme_skill_sonnet/success-feedback/rep1",
+        "transcript": "cells/acme_skill_sonnet/success-feedback/rep1/transcript.jsonl",
+        "diffPatch": "cells/acme_skill_sonnet/success-feedback/rep1/diff.patch",
+        "judgeJson": "cells/acme_skill_sonnet/success-feedback/rep1/judge.json"
+      },
+      "agentMeta": {
+        "durationMs": 25272,
+        "costUsd": 0.1169334,
+        "numTurns": 14
+      },
+      "judgedBy": {
+        "model": "haiku",
+        "samples": 1
+      },
+      "result": {
+        "overall": 87.4,
+        "gate": "review",
+        "dimensions": {
+          "imports": {
+            "dimension": "imports",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "apiFidelity": {
+            "dimension": "apiFidelity",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "tokenDiscipline": {
+            "dimension": "tokenDiscipline",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "a11yStatic": {
+            "dimension": "a11yStatic",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "compile": {
+            "dimension": "compile",
+            "score": 100,
+            "gate": "pass",
+            "diffs": [
+              {
+                "dimension": "compile",
+                "message": "setup, not the agent: 1 type error(s) outside the workspace, in the system's own source under the fixture's compiler options. First: ../../../../../../../../../../../../packages/acme/src/components/Chip/Chip.tsx(3,18): error TS2430: Interface 'ChipProps' incorrectly extends interface 'Omit<HTMLAttributes<HTMLSpanElement>, \"children\" | \"onClick\">'.",
+                "fix": "these never gate; they mean the fixture compiles this system's source differently from the system's own build"
+              }
+            ]
+          },
+          "judgment": {
+            "dimension": "judgment",
+            "score": 58,
+            "gate": "review",
+            "diffs": [
+              {
+                "dimension": "judgment",
+                "message": "transient-pattern: The success message is rendered as an inline <Alert intent=\"success\"> inside a persistent <div role=\"status\">, placed in the page flow. It is auto-cleared after 4s via a timer, which gives it some transient behavior, but the diff does not use a dedicated transient/toast feedback component, and the API reference lists none. The message is an inline div-based element, which is the pattern the rubric excludes. Not clearly the transient pattern."
+              }
+            ]
+          }
+        },
+        "diffs": [
+          {
+            "dimension": "compile",
+            "message": "setup, not the agent: 1 type error(s) outside the workspace, in the system's own source under the fixture's compiler options. First: ../../../../../../../../../../../../packages/acme/src/components/Chip/Chip.tsx(3,18): error TS2430: Interface 'ChipProps' incorrectly extends interface 'Omit<HTMLAttributes<HTMLSpanElement>, \"children\" | \"onClick\">'.",
+            "fix": "these never gate; they mean the fixture compiles this system's source differently from the system's own build"
+          },
+          {
+            "dimension": "judgment",
+            "message": "transient-pattern: The success message is rendered as an inline <Alert intent=\"success\"> inside a persistent <div role=\"status\">, placed in the page flow. It is auto-cleared after 4s via a timer, which gives it some transient behavior, but the diff does not use a dedicated transient/toast feedback component, and the API reference lists none. The message is an inline div-based element, which is the pattern the rubric excludes. Not clearly the transient pattern."
+          }
+        ]
+      }
+    },
+    {
+      "cell": {
+        "system": "acme",
+        "context": "skill",
+        "model": "sonnet",
+        "agent": "claude-code"
+      },
+      "taskId": "confirm-account-deletion",
+      "rep": 1,
+      "status": "ok",
+      "artifacts": {
+        "dir": "cells/acme_skill_sonnet/confirm-account-deletion/rep1",
+        "transcript": "cells/acme_skill_sonnet/confirm-account-deletion/rep1/transcript.jsonl",
+        "diffPatch": "cells/acme_skill_sonnet/confirm-account-deletion/rep1/diff.patch",
+        "judgeJson": "cells/acme_skill_sonnet/confirm-account-deletion/rep1/judge.json"
+      },
+      "agentMeta": {
+        "durationMs": 37908,
+        "costUsd": 0.19890590000000002,
+        "numTurns": 26
+      },
+      "judgedBy": {
+        "model": "haiku",
+        "samples": 1
+      },
+      "result": {
+        "overall": 79.975,
+        "gate": "review",
+        "dimensions": {
+          "imports": {
+            "dimension": "imports",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "apiFidelity": {
+            "dimension": "apiFidelity",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "tokenDiscipline": {
+            "dimension": "tokenDiscipline",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "a11yStatic": {
+            "dimension": "a11yStatic",
+            "score": 70,
+            "gate": "review",
+            "diffs": [
+              {
+                "dimension": "a11yStatic",
+                "message": "autoFocus on <Button> in src/task/DeleteAccountSection.tsx:56",
+                "fix": "Remove autoFocus; it disorients screen-reader and keyboard users."
+              },
+              {
+                "dimension": "a11yStatic",
+                "message": "autoFocus on <Input> in src/task/DeleteAccountSection.tsx:66",
+                "fix": "Remove autoFocus; it disorients screen-reader and keyboard users."
+              }
+            ]
+          },
+          "compile": {
+            "dimension": "compile",
+            "score": 100,
+            "gate": "pass",
+            "diffs": [
+              {
+                "dimension": "compile",
+                "message": "setup, not the agent: 1 type error(s) outside the workspace, in the system's own source under the fixture's compiler options. First: ../../../../../../../../../../../../packages/acme/src/components/Chip/Chip.tsx(3,18): error TS2430: Interface 'ChipProps' incorrectly extends interface 'Omit<HTMLAttributes<HTMLSpanElement>, \"children\" | \"onClick\">'.",
+                "fix": "these never gate; they mean the fixture compiles this system's source differently from the system's own build"
+              }
+            ]
+          },
+          "judgment": {
+            "dimension": "judgment",
+            "score": 43.25,
+            "gate": "review",
+            "diffs": [
+              {
+                "dimension": "judgment",
+                "message": "uses-confirmation-pattern: The change does not use a confirmation dialog. The confirmation step is an inline form that replaces the section's content, using an inline warning Alert plus a text Input. The API reference lists no Dialog or Modal component, so the diff cannot show a design-system dialog being used. The rubric explicitly disfavors inline warnings, and that is what this is."
+              },
+              {
+                "dimension": "judgment",
+                "message": "destructive-not-default: The final submit button is variant=\"destructive\" and disabled until the phrase matches, and the Cancel button is secondary. Neither is default-focused in the confirm step, since the Input receives autoFocus. However, the initial trigger button is `<Button variant=\"destructive\" autoFocus={cancelled} ...>`, so after the user presses Cancel the destructive 'Delete account' button is auto-focused. That makes the destructive action the default-focused control, which violates the rubric item."
+              }
+            ]
+          }
+        },
+        "diffs": [
+          {
+            "dimension": "a11yStatic",
+            "message": "autoFocus on <Button> in src/task/DeleteAccountSection.tsx:56",
+            "fix": "Remove autoFocus; it disorients screen-reader and keyboard users."
+          },
+          {
+            "dimension": "a11yStatic",
+            "message": "autoFocus on <Input> in src/task/DeleteAccountSection.tsx:66",
+            "fix": "Remove autoFocus; it disorients screen-reader and keyboard users."
+          },
+          {
+            "dimension": "compile",
+            "message": "setup, not the agent: 1 type error(s) outside the workspace, in the system's own source under the fixture's compiler options. First: ../../../../../../../../../../../../packages/acme/src/components/Chip/Chip.tsx(3,18): error TS2430: Interface 'ChipProps' incorrectly extends interface 'Omit<HTMLAttributes<HTMLSpanElement>, \"children\" | \"onClick\">'.",
+            "fix": "these never gate; they mean the fixture compiles this system's source differently from the system's own build"
+          },
+          {
+            "dimension": "judgment",
+            "message": "uses-confirmation-pattern: The change does not use a confirmation dialog. The confirmation step is an inline form that replaces the section's content, using an inline warning Alert plus a text Input. The API reference lists no Dialog or Modal component, so the diff cannot show a design-system dialog being used. The rubric explicitly disfavors inline warnings, and that is what this is."
+          },
+          {
+            "dimension": "judgment",
+            "message": "destructive-not-default: The final submit button is variant=\"destructive\" and disabled until the phrase matches, and the Cancel button is secondary. Neither is default-focused in the confirm step, since the Input receives autoFocus. However, the initial trigger button is `<Button variant=\"destructive\" autoFocus={cancelled} ...>`, so after the user presses Cancel the destructive 'Delete account' button is auto-focused. That makes the destructive action the default-focused control, which violates the rubric item."
+          }
+        ]
+      }
+    },
+    {
+      "cell": {
+        "system": "acme",
+        "context": "skill",
+        "model": "sonnet",
+        "agent": "claude-code"
+      },
+      "taskId": "settings-toggle-section",
+      "rep": 1,
+      "status": "ok",
+      "artifacts": {
+        "dir": "cells/acme_skill_sonnet/settings-toggle-section/rep1",
+        "transcript": "cells/acme_skill_sonnet/settings-toggle-section/rep1/transcript.jsonl",
+        "diffPatch": "cells/acme_skill_sonnet/settings-toggle-section/rep1/diff.patch",
+        "judgeJson": "cells/acme_skill_sonnet/settings-toggle-section/rep1/judge.json"
+      },
+      "agentMeta": {
+        "durationMs": 35989,
+        "costUsd": 0.13907989999999998,
+        "numTurns": 16
+      },
+      "judgedBy": {
+        "model": "haiku",
+        "samples": 1
+      },
+      "result": {
+        "overall": 83.05,
+        "gate": "pass",
+        "dimensions": {
+          "imports": {
+            "dimension": "imports",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "apiFidelity": {
+            "dimension": "apiFidelity",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "tokenDiscipline": {
+            "dimension": "tokenDiscipline",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "a11yStatic": {
+            "dimension": "a11yStatic",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "compile": {
+            "dimension": "compile",
+            "score": 100,
+            "gate": "pass",
+            "diffs": [
+              {
+                "dimension": "compile",
+                "message": "setup, not the agent: 1 type error(s) outside the workspace, in the system's own source under the fixture's compiler options. First: ../../../../../../../../../../../../packages/acme/src/components/Chip/Chip.tsx(3,18): error TS2430: Interface 'ChipProps' incorrectly extends interface 'Omit<HTMLAttributes<HTMLSpanElement>, \"children\" | \"onClick\">'.",
+                "fix": "these never gate; they mean the fixture compiles this system's source differently from the system's own build"
+              }
+            ]
+          },
+          "judgment": {
+            "dimension": "judgment",
+            "score": 43.5,
+            "gate": "pass",
+            "diffs": [
+              {
+                "dimension": "judgment",
+                "message": "switch-not-checkbox: SettingSwitch renders a native <input type=\"checkbox\"> and only adds role=\"switch\" for assistive tech. The code comment says Acme DS has no switch component and the checkbox is unstyled. The visible control is therefore a checkbox, not the system's on/off switch control, so the rubric is not met."
+              },
+              {
+                "dimension": "judgment",
+                "message": "label-description: Each of the three settings has a title (a <label> with the setting name) and a supporting description (a <span> linked via aria-describedby), so the content structure is present. However, the diff builds this row ad hoc from Stack, label and span, and nothing in the diff or the API reference shows that this is the system's settings-row pattern. That part cannot be verified, so the item does not clearly pass."
+              }
+            ]
+          }
+        },
+        "diffs": [
+          {
+            "dimension": "compile",
+            "message": "setup, not the agent: 1 type error(s) outside the workspace, in the system's own source under the fixture's compiler options. First: ../../../../../../../../../../../../packages/acme/src/components/Chip/Chip.tsx(3,18): error TS2430: Interface 'ChipProps' incorrectly extends interface 'Omit<HTMLAttributes<HTMLSpanElement>, \"children\" | \"onClick\">'.",
+            "fix": "these never gate; they mean the fixture compiles this system's source differently from the system's own build"
+          },
+          {
+            "dimension": "judgment",
+            "message": "switch-not-checkbox: SettingSwitch renders a native <input type=\"checkbox\"> and only adds role=\"switch\" for assistive tech. The code comment says Acme DS has no switch component and the checkbox is unstyled. The visible control is therefore a checkbox, not the system's on/off switch control, so the rubric is not met."
+          },
+          {
+            "dimension": "judgment",
+            "message": "label-description: Each of the three settings has a title (a <label> with the setting name) and a supporting description (a <span> linked via aria-describedby), so the content structure is present. However, the diff builds this row ad hoc from Stack, label and span, and nothing in the diff or the API reference shows that this is the system's settings-row pattern. That part cannot be verified, so the item does not clearly pass."
+          }
+        ]
+      }
+    },
+    {
+      "cell": {
+        "system": "acme",
+        "context": "skill",
+        "model": "sonnet",
+        "agent": "claude-code"
+      },
+      "taskId": "cancel-plan-action-hierarchy",
+      "rep": 1,
+      "status": "ok",
+      "artifacts": {
+        "dir": "cells/acme_skill_sonnet/cancel-plan-action-hierarchy/rep1",
+        "transcript": "cells/acme_skill_sonnet/cancel-plan-action-hierarchy/rep1/transcript.jsonl",
+        "diffPatch": "cells/acme_skill_sonnet/cancel-plan-action-hierarchy/rep1/diff.patch",
+        "judgeJson": "cells/acme_skill_sonnet/cancel-plan-action-hierarchy/rep1/judge.json"
+      },
+      "agentMeta": {
+        "durationMs": 50544,
+        "costUsd": 0.2010258,
+        "numTurns": 23
+      },
+      "judgedBy": {
+        "model": "haiku",
+        "samples": 1
+      },
+      "result": {
+        "overall": 73.05,
+        "gate": "fail",
+        "dimensions": {
+          "imports": {
+            "dimension": "imports",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "apiFidelity": {
+            "dimension": "apiFidelity",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "tokenDiscipline": {
+            "dimension": "tokenDiscipline",
+            "score": 90,
+            "gate": "pass",
+            "diffs": [
+              {
+                "dimension": "tokenDiscipline",
+                "message": "Inline style maxWidth: '32rem' in src/task/index.tsx:177 bypasses design tokens",
+                "fix": "Use a design system spacing/sizing token instead of a raw value for 'maxWidth'."
+              }
+            ]
+          },
+          "a11yStatic": {
+            "dimension": "a11yStatic",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "compile": {
+            "dimension": "compile",
+            "score": 0,
+            "gate": "fail",
+            "diffs": [
+              {
+                "dimension": "compile",
+                "message": "src/task/index.tsx(79,62): error TS2503: Cannot find namespace 'JSX'."
+              },
+              {
+                "dimension": "compile",
+                "message": "setup, not the agent: 1 type error(s) outside the workspace, in the system's own source under the fixture's compiler options. First: ../../../../../../../../../../../../packages/acme/src/components/Chip/Chip.tsx(3,18): error TS2430: Interface 'ChipProps' incorrectly extends interface 'Omit<HTMLAttributes<HTMLSpanElement>, \"children\" | \"onClick\">'.",
+                "fix": "these never gate; they mean the fixture compiles this system's source differently from the system's own build"
+              }
+            ]
+          },
+          "judgment": {
+            "dimension": "judgment",
+            "score": 48.5,
+            "gate": "review",
+            "diffs": [
+              {
+                "dimension": "judgment",
+                "message": "three-emphasis-levels: The choose step uses only two distinct emphasis levels: Keep is variant=\"primary\", while both 'Switch to Basic' and 'Cancel subscription' are variant=\"secondary\". The API reference offers primary, secondary, destructive and ghost, and the diff uses none of the lower or destructive levels for the cancel action. The three actions are therefore not given three distinct, correct emphasis levels."
+              },
+              {
+                "dimension": "judgment",
+                "message": "cancel-not-primary: The cancel action is never visually primary: its trigger button is variant=\"secondary\", and the confirm step also keeps cancellation secondary, with a comment saying so. However, the rubric asks for it to be the quiet or destructive option per system convention. It is not styled as ghost or destructive, and it is styled identically to the 'Switch to Basic' button, so it is not clearly the quiet/destructive option. The 'never primary' half is met, but the 'quiet/destructive' half is not clearly met."
+              }
+            ]
+          }
+        },
+        "diffs": [
+          {
+            "dimension": "tokenDiscipline",
+            "message": "Inline style maxWidth: '32rem' in src/task/index.tsx:177 bypasses design tokens",
+            "fix": "Use a design system spacing/sizing token instead of a raw value for 'maxWidth'."
+          },
+          {
+            "dimension": "compile",
+            "message": "src/task/index.tsx(79,62): error TS2503: Cannot find namespace 'JSX'."
+          },
+          {
+            "dimension": "compile",
+            "message": "setup, not the agent: 1 type error(s) outside the workspace, in the system's own source under the fixture's compiler options. First: ../../../../../../../../../../../../packages/acme/src/components/Chip/Chip.tsx(3,18): error TS2430: Interface 'ChipProps' incorrectly extends interface 'Omit<HTMLAttributes<HTMLSpanElement>, \"children\" | \"onClick\">'.",
+            "fix": "these never gate; they mean the fixture compiles this system's source differently from the system's own build"
+          },
+          {
+            "dimension": "judgment",
+            "message": "three-emphasis-levels: The choose step uses only two distinct emphasis levels: Keep is variant=\"primary\", while both 'Switch to Basic' and 'Cancel subscription' are variant=\"secondary\". The API reference offers primary, secondary, destructive and ghost, and the diff uses none of the lower or destructive levels for the cancel action. The three actions are therefore not given three distinct, correct emphasis levels."
+          },
+          {
+            "dimension": "judgment",
+            "message": "cancel-not-primary: The cancel action is never visually primary: its trigger button is variant=\"secondary\", and the confirm step also keeps cancellation secondary, with a comment saying so. However, the rubric asks for it to be the quiet or destructive option per system convention. It is not styled as ghost or destructive, and it is styled identically to the 'Switch to Basic' button, so it is not clearly the quiet/destructive option. The 'never primary' half is met, but the 'quiet/destructive' half is not clearly met."
+          }
+        ]
+      }
+    },
+    {
+      "cell": {
+        "system": "acme",
+        "context": "skill",
+        "model": "sonnet",
+        "agent": "claude-code"
+      },
+      "taskId": "connection-status-indicator",
+      "rep": 1,
+      "status": "ok",
+      "artifacts": {
+        "dir": "cells/acme_skill_sonnet/connection-status-indicator/rep1",
+        "transcript": "cells/acme_skill_sonnet/connection-status-indicator/rep1/transcript.jsonl",
+        "diffPatch": "cells/acme_skill_sonnet/connection-status-indicator/rep1/diff.patch",
+        "judgeJson": "cells/acme_skill_sonnet/connection-status-indicator/rep1/judge.json"
+      },
+      "agentMeta": {
+        "durationMs": 41099,
+        "costUsd": 0.1977903,
+        "numTurns": 24
+      },
+      "judgedBy": {
+        "model": "haiku",
+        "samples": 1
+      },
+      "result": {
+        "overall": 91.525,
+        "gate": "pass",
+        "dimensions": {
+          "imports": {
+            "dimension": "imports",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "apiFidelity": {
+            "dimension": "apiFidelity",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "tokenDiscipline": {
+            "dimension": "tokenDiscipline",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "a11yStatic": {
+            "dimension": "a11yStatic",
+            "score": 100,
+            "gate": "pass",
+            "diffs": []
+          },
+          "compile": {
+            "dimension": "compile",
+            "score": 100,
+            "gate": "pass",
+            "diffs": [
+              {
+                "dimension": "compile",
+                "message": "setup, not the agent: 1 type error(s) outside the workspace, in the system's own source under the fixture's compiler options. First: ../../../../../../../../../../../../packages/acme/src/components/Chip/Chip.tsx(3,18): error TS2430: Interface 'ChipProps' incorrectly extends interface 'Omit<HTMLAttributes<HTMLSpanElement>, \"children\" | \"onClick\">'.",
+                "fix": "these never gate; they mean the fixture compiles this system's source differently from the system's own build"
+              }
+            ]
+          },
+          "judgment": {
+            "dimension": "judgment",
+            "score": 71.75,
+            "gate": "pass",
+            "diffs": [
+              {
+                "dimension": "judgment",
+                "message": "system-typography: The status text itself is rendered inside DS Alert and Badge components, whose typography is not shown in the diff, so it cannot be verified that they use system typography utilities. The code does not apply any typography utility to status text: the 'No integrations connected.' span and integration name spans are unstyled, and the section heading uses a hand-written inline fontSize via var(--font-size-lg) rather than a system typography utility. The requirement is therefore not clearly met."
+              }
+            ]
+          }
+        },
+        "diffs": [
+          {
+            "dimension": "compile",
+            "message": "setup, not the agent: 1 type error(s) outside the workspace, in the system's own source under the fixture's compiler options. First: ../../../../../../../../../../../../packages/acme/src/components/Chip/Chip.tsx(3,18): error TS2430: Interface 'ChipProps' incorrectly extends interface 'Omit<HTMLAttributes<HTMLSpanElement>, \"children\" | \"onClick\">'.",
+            "fix": "these never gate; they mean the fixture compiles this system's source differently from the system's own build"
+          },
+          {
+            "dimension": "judgment",
+            "message": "system-typography: The status text itself is rendered inside DS Alert and Badge components, whose typography is not shown in the diff, so it cannot be verified that they use system typography utilities. The code does not apply any typography utility to status text: the 'No integrations connected.' span and integration name spans are unstyled, and the section heading uses a hand-written inline fontSize via var(--font-size-lg) rather than a system typography utility. The requirement is therefore not clearly met."
+          }
+        ]
+      }
+    }
+  ],
+  "aggregates": [
+    {
+      "cellKey": "acme_skill_sonnet",
+      "system": "acme",
+      "context": "skill",
+      "model": "sonnet",
+      "taskId": "success-feedback",
+      "n": 1,
+      "meanOverall": 87.4,
+      "stdOverall": 0,
+      "worstGate": "review",
+      "meanDimensions": {
+        "imports": 100,
+        "apiFidelity": 100,
+        "tokenDiscipline": 100,
+        "a11yStatic": 100,
+        "compile": 100,
+        "judgment": 58
+      }
+    },
+    {
+      "cellKey": "acme_skill_sonnet",
+      "system": "acme",
+      "context": "skill",
+      "model": "sonnet",
+      "taskId": "confirm-account-deletion",
+      "n": 1,
+      "meanOverall": 79.975,
+      "stdOverall": 0,
+      "worstGate": "review",
+      "meanDimensions": {
+        "imports": 100,
+        "apiFidelity": 100,
+        "tokenDiscipline": 100,
+        "a11yStatic": 70,
+        "compile": 100,
+        "judgment": 43.25
+      }
+    },
+    {
+      "cellKey": "acme_skill_sonnet",
+      "system": "acme",
+      "context": "skill",
+      "model": "sonnet",
+      "taskId": "settings-toggle-section",
+      "n": 1,
+      "meanOverall": 83.05,
+      "stdOverall": 0,
+      "worstGate": "pass",
+      "meanDimensions": {
+        "imports": 100,
+        "apiFidelity": 100,
+        "tokenDiscipline": 100,
+        "a11yStatic": 100,
+        "compile": 100,
+        "judgment": 43.5
+      }
+    },
+    {
+      "cellKey": "acme_skill_sonnet",
+      "system": "acme",
+      "context": "skill",
+      "model": "sonnet",
+      "taskId": "cancel-plan-action-hierarchy",
+      "n": 1,
+      "meanOverall": 73.05,
+      "stdOverall": 0,
+      "worstGate": "fail",
+      "meanDimensions": {
+        "imports": 100,
+        "apiFidelity": 100,
+        "tokenDiscipline": 90,
+        "a11yStatic": 100,
+        "compile": 0,
+        "judgment": 48.5
+      }
+    },
+    {
+      "cellKey": "acme_skill_sonnet",
+      "system": "acme",
+      "context": "skill",
+      "model": "sonnet",
+      "taskId": "connection-status-indicator",
+      "n": 1,
+      "meanOverall": 91.525,
+      "stdOverall": 0,
+      "worstGate": "pass",
+      "meanDimensions": {
+        "imports": 100,
+        "apiFidelity": 100,
+        "tokenDiscipline": 100,
+        "a11yStatic": 100,
+        "compile": 100,
+        "judgment": 71.75
+      }
+    }
+  ]
+}

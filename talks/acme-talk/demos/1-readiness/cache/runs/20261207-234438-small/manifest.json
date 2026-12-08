@@ -1,0 +1,80 @@
+{
+  "runId": "20261207-234438",
+  "profile": "small",
+  "startedAt": "2026-12-07T23:44:38.323Z",
+  "nodeVersion": "v24.13.1",
+  "adapters": {
+    "claude-code": {
+      "version": "2.1.337 (Claude Code)"
+    }
+  },
+  "systems": {
+    "acme": {
+      "root": "./packages/acme",
+      "commit": "unknown",
+      "catalogSrcHash": "95db8fdb78fd95c3868e9639540bf5c0a90765c18cb18fa1018b879719d579ac",
+      "tokensCssHash": "fffb37235ebfe3baa3baa0fb06a1899ffa4691d75e57703202caeec71b932149"
+    }
+  },
+  "cells": [
+    {
+      "spec": {
+        "system": "acme",
+        "context": "skill",
+        "model": "sonnet",
+        "agent": "claude-code",
+        "taskId": "confirm-account-deletion",
+        "rep": 1
+      },
+      "status": "ok"
+    },
+    {
+      "spec": {
+        "system": "acme",
+        "context": "skill",
+        "model": "sonnet",
+        "agent": "claude-code",
+        "taskId": "success-feedback",
+        "rep": 1
+      },
+      "status": "ok"
+    },
+    {
+      "spec": {
+        "system": "acme",
+        "context": "skill",
+        "model": "sonnet",
+        "agent": "claude-code",
+        "taskId": "settings-toggle-section",
+        "rep": 1
+      },
+      "status": "ok"
+    },
+    {
+      "spec": {
+        "system": "acme",
+        "context": "skill",
+        "model": "sonnet",
+        "agent": "claude-code",
+        "taskId": "cancel-plan-action-hierarchy",
+        "rep": 1
+      },
+      "status": "ok"
+    },
+    {
+      "spec": {
+        "system": "acme",
+        "context": "skill",
+        "model": "sonnet",
+        "agent": "claude-code",
+        "taskId": "connection-status-indicator",
+        "rep": 1
+      },
+      "status": "ok"
+    }
+  ],
+  "totalCostUsd": 0.8537353,
+  "finishedAt": "2026-12-07T23:46:48.038Z",
+  "wallClockMs": 129715,
+  "paused": false
+}

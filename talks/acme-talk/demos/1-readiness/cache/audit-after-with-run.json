@@ -1,13 +1,13 @@
 {
   "systemsConfigPath": "./demos/1-readiness/systems.config.json",
-  "run": "cache/runs/20261118-062703-context-compare",
+  "run": "cache/runs/20261207-234438-small",
   "systems": {
     "acme": {
       "checks": [
         {
           "id": "surface",
           "title": "Enablement surface",
-          "score": 70,
+          "score": 65,
           "findings": [
             {
               "severity": "info",
@@ -53,7 +53,7 @@
             },
             {
               "severity": "info",
-              "message": "Enablement docs are as new as or newer than the newest component source change (git history)."
+              "message": "Doc freshness unmeasured (not a git checkout)."
             }
           ]
         },
@@ -198,12 +198,12 @@
       ],
       "score": {
         "surface": {
-          "score": 71.9,
+          "score": 70.9,
           "checks": [
             {
               "id": "surface",
               "title": "Enablement surface",
-              "score": 70,
+              "score": 65,
               "findings": [
                 {
                   "severity": "info",
@@ -249,7 +249,7 @@
                 },
                 {
                   "severity": "info",
-                  "message": "Enablement docs are as new as or newer than the newest component source change (git history)."
+                  "message": "Doc freshness unmeasured (not a git checkout)."
                 }
               ]
             },
@@ -394,26 +394,25 @@
           ]
         },
         "lift": {
-          "score": 50.2,
-          "raw": 0.2,
-          "note": "paired over 2 system/model/task pair(s): mean guided-minus-bare +0.2 points; 0 guided and 0 bare cell(s) without a partner left out."
+          "score": null,
+          "note": "No bare and guided cells share a system, model and task (system: acme); Lift needs matched pairs (5 guided and 0 bare cell(s) without a partner left out)."
         },
         "ceiling": {
-          "score": 92,
-          "note": "guided mean 84, guided non-fail rate 100% (2/2)."
+          "score": 81.5,
+          "note": "guided mean 83, guided non-fail rate 80% (4/5)."
         },
         "engagement": {
           "score": 100,
-          "note": "0/3 ok cells ignored the design system entirely."
+          "note": "0/5 ok cells ignored the design system entirely."
         },
         "vocabularyBehavioral": {
           "score": 100,
           "note": "No hallucinated components/invented props in this run. Nothing to attribute."
         },
-        "composite": 82.8,
-        "basis": "full-behavioral",
+        "composite": 88.1,
+        "basis": "partial-behavioral",
         "tier": "AI-native",
-        "tierRationale": "composite 82.8 >= 70"
+        "tierRationale": "composite 88.1 >= 70"
       }
     }
   }
