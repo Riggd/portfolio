@@ -29,9 +29,9 @@ Outputs land in `out/` (gitignored): `diff.json`, `classification.json`, `CHANGE
 ## The demo (about 5 min)
 
 1. In the Figma file, rename `color.danger` to `color.feedback.error`, change `space.3` from 12 to 14, add `color.feedback.info` (`figma/demo-changes.js` does all three through the Figma MCP).
-2. Export the variables (`figma/export-snippet.js`) to `figma/export.json`.
-3. `pnpm sync`. Show the classification, then the changelog.
-4. Reset: run `figma/reset-changes.js` in Figma, then `git checkout -- packages && pnpm sync:init` from `talks/acme-talk`.
+2. Run the `sync-figma-tokens` skill (`.agents/skills/sync-figma-tokens/SKILL.md`) to export the variables to `figma/export.json` via Figma MCP and run the sync (instead of running `figma/export-snippet.js` and `pnpm sync` manually).
+3. Show the classification, then the changelog (and optionally confirm the PR preview).
+4. Reset: run the `reset-demo-2` skill (`.agents/skills/reset-demo-2/SKILL.md`) to reset Figma and the local repo in parallel (or run `figma/reset-changes.js` in Figma and `pnpm sync:reset` from `talks/acme-talk`).
 
 Starting state must stay as committed: `color.danger`, `space.3` = 12, no `color.feedback.info`.
 

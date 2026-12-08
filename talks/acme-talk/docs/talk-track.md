@@ -91,3 +91,44 @@ pnpm --filter demo-1-readiness run odsb audit --system acme --config systems.con
 
 - If anything fails: play the recording in `demos/1-readiness/cache/`.
 - If running long: skip step 4 and say "the run report is in the repo."
+
+---
+
+## Demo 2: Token sync + change classifier
+
+**Slot:** 12:00–17:00 (5 min) · **Run from:** live via `sync-figma-tokens` skill, or `pnpm sync:replay` from cache
+
+**Point to land:** Keep the sync deterministic in a script; use AI only at the judgment calls a script can't settle (rename vs. delete+add, breaking change, semver, and release notes).
+
+### 1. Make the Figma changes (1:00)
+
+**In Figma (`Acme DS Tokens`):**
+- Rename `color.danger` → `color.feedback.error`
+- Change `space.3` from `12` → `14`
+- Add `color.feedback.info`
+- *(Or run `demos/2-token-sync/figma/demo-changes.js` via Figma MCP.)*
+
+> "A designer makes three routine token changes in Figma: a rename, a spacing tweak, and a new semantic color."
+
+### 2. Export and sync with the skill (2:00)
+
+**Run:** Invoke the `sync-figma-tokens` skill (`.agents/skills/sync-figma-tokens/SKILL.md`) instead of running `figma/export-snippet.js` and `pnpm sync` manually.
+
+> "Rather than running the export script by hand, we use our `sync-figma-tokens` skill. It pulls the variables from Figma via MCP into `figma/export.json`, runs the deterministic diff, and hands only the ambiguous questions to Claude Code (`claude -p` with `classify-token-diff`)."
+
+*(Offline fallback: `pnpm sync:replay -- --figma fixtures/export-after.json`.)*
+
+### 3. Show the classification and changelog (1:30)
+
+**Show:** the skill's preview summary — `demos/2-token-sync/out/classification.json` and `demos/2-token-sync/out/CHANGELOG.md` (plus the `pr -- --dry-run` output).
+
+> "The script already computed the diff. The model settles whether `color.danger` → `color.feedback.error` is a rename or a remove-plus-add, flags breaking changes and semver, and writes the changelog and migration notes."
+
+### 4. Takeaway (0:30)
+
+> "For PMs: this saves release-management time, not design time."
+
+### Backup / Reset
+
+- If live Figma or `claude -p` fails: run `pnpm sync:replay -- --figma fixtures/export-after.json` (or play the recording).
+- Reset after demo: run the `reset-demo-2` skill (`.agents/skills/reset-demo-2/SKILL.md`) to reset Figma and the local repo in parallel, or run `demos/2-token-sync/figma/reset-changes.js` in Figma and `pnpm sync:reset` from `talks/acme-talk`.
