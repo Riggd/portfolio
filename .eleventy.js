@@ -28,6 +28,7 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({
         "talks/acme-talk/demos/1-readiness/cache/runs/20261207-234438-small": "talks/acme-talk/demo-1/report",
         "talks/acme-talk/demos/3-adherence/cache/scoreboard.html": "talks/acme-talk/demo-3/scoreboard.html",
+        "talks/acme-talk/docs/one-pager.html": "talks/acme-talk/one-pager/index.html",
     });
 
     // Shortcodes
