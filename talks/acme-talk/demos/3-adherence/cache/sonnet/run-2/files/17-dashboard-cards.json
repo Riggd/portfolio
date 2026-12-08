@@ -3,12 +3,12 @@
     {
       "category": "deprecated-component",
       "line": 1,
-      "explanation": "Imports the deprecated Card component (aliased as Panel) instead of Surface."
+      "explanation": "The file imports the deprecated Card component (aliased as Panel); use Surface instead."
     },
     {
       "category": "deprecated-component",
       "line": 28,
-      "explanation": "Renders the deprecated Card (as Panel); use Surface instead."
+      "explanation": "Panel is an alias for the deprecated Card, so this renders Card for each metric; use Surface instead."
     }
   ],
   "meta": {
@@ -17,7 +17,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1224,
-    "cost_usd": 0.001999
+    "duration_ms": 3000,
+    "cost_usd": 0.0038866
   }
 }

@@ -3,7 +3,7 @@
     {
       "category": "contrast-failure",
       "line": 13,
-      "explanation": "color.text.secondary is used on a Surface with tone=\"tinted\", where color.text.primary is required."
+      "explanation": "The paragraph uses color.text.secondary inside a Surface with tone=\"tinted\"; secondary text is only allowed on color.surface.default, so use color.text.primary."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1693,
-    "cost_usd": 0.0024852
+    "duration_ms": 1127,
+    "cost_usd": 0.0017928000000000002
   }
 }

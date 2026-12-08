@@ -3,7 +3,7 @@
     {
       "category": "hardcoded-value",
       "line": 32,
-      "explanation": "The meter track uses the raw hex color #EEF0F3 instead of an Acme color token."
+      "explanation": "The meter track gradient uses the raw hex color #EEF0F3 instead of an Acme color token."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 2275,
-    "cost_usd": 0.0030066
+    "duration_ms": 1073,
+    "cost_usd": 0.0015742000000000002
   }
 }
