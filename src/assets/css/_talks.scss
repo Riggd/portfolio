@@ -1,0 +1,114 @@
+.talk { max-width: 52rem; padding: 2rem 1rem; }
+.talk h1 { font-size: 2.5rem; font-weight: 600; margin: 0 0 .5rem; }
+.talk .muted { opacity: .7; }
+.talk-links { list-style: none; padding: 0; display: grid; gap: 1rem; margin-top: 2rem; }
+.talk-links a { display: block; padding: 1rem 1.25rem; border: 1px solid currentColor; border-radius: 8px; text-decoration: none; }
+.talk-links strong, .talk-links span { display: block; }
+.talk-links span { opacity: .7; margin-top: .25rem; }
+.talk .scores { display: flex; align-items: center; gap: 2rem; margin: 1.5rem 0; text-align: center; }
+.talk .big { font-size: 3.5rem; font-weight: 600; }
+.talk .arrow { font-size: 2.5rem; }
+.talk table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+.talk th, .talk td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid rgba(128,128,128,.4); vertical-align: top; }
+.talk td.up { font-weight: 600; }
+.talk .cell-sub { display: block; font-size: .8em; font-weight: 400; opacity: .7; }
+.talk .table-footnote { margin: -.75rem 0 1.5rem; font-size: .85rem; }
+.talk details.section-toggle { margin: 1.5rem 0; background: var(--color-secondary); border: 1px solid var(--navBorder); border-radius: var(--radius-md); overflow: hidden; }
+.talk details.section-toggle > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .8rem 1rem; cursor: pointer; font-family: 'Inconsolata', monospace; font-size: 1.15rem; font-weight: 500; color: var(--font-color); transition: background-color .15s ease; }
+.talk details.section-toggle > summary::-webkit-details-marker { display: none; }
+.talk details.section-toggle > summary span { font-family: inherit; font-size: inherit; font-weight: inherit; color: inherit; }
+.talk details.section-toggle > summary:hover { background: var(--code-bg); }
+.talk details.section-toggle > summary:focus-visible { outline: 2px solid var(--button-primary); outline-offset: -2px; }
+.talk details.section-toggle > summary .chev { flex-shrink: 0; transition: transform .18s ease; }
+.talk details.section-toggle[open] > summary .chev { transform: rotate(180deg); }
+.talk details.section-toggle .section-toggle-body { padding: 0 1rem 1rem; border-top: 1px solid var(--navBorder); }
+.talk details.section-toggle .section-toggle-body table { margin: .75rem 0 0; }
+.talk .metric-tip { position: relative; display: inline-flex; align-items: center; }
+.talk .metric-tip-trigger { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: help; text-decoration: underline dotted rgba(128,128,128,.75); text-underline-offset: 3px; text-decoration-thickness: 1px; border-radius: 3px; }
+.talk .metric-tip-trigger:hover { text-decoration-color: currentColor; }
+.talk .metric-tip-trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; text-decoration-color: currentColor; }
+.talk .metric-tip-bubble { position: absolute; left: 0; bottom: calc(100% + .5rem); z-index: 20; width: max-content; max-width: min(22rem, calc(100vw - 3rem)); padding: .55rem .75rem; border-radius: 6px; background: #1e2124; color: #f3f3f3; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 6px 20px rgba(0,0,0,.28); font-size: .82rem; font-weight: 400; line-height: 1.45; white-space: normal; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .14s ease, transform .14s ease, visibility .14s ease; pointer-events: none; }
+.talk .metric-tip-bubble::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: .6rem; }
+.talk .metric-tip-bubble::after { content: ""; position: absolute; left: 1rem; top: 100%; border: 6px solid transparent; border-top-color: #1e2124; }
+.talk .metric-tip:not(.is-dismissed):hover .metric-tip-bubble,
+.talk .metric-tip:not(.is-dismissed):focus-within .metric-tip-bubble { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .talk .metric-tip-bubble { transition: none; transform: none; }
+}
+.talk pre { white-space: pre-wrap; padding: 1rem; border: 1px solid rgba(128,128,128,.4); border-radius: 6px; }
+.talk .talk-notes { padding: 1rem; border: 1px solid rgba(128,128,128,.4); border-radius: 6px; margin-bottom: 1.5rem; }
+.talk .talk-notes > :first-child { margin-top: 0; }
+.talk .talk-notes > :last-child { margin-bottom: 0; }
+.talk .cta { font-weight: 600; }
+.talk { min-width: 0; box-sizing: border-box; }
+.talk pre, .talk td, .talk code { overflow-wrap: anywhere; }
+.talk .filter-bar { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-sm) 0 1.25rem; }
+.talk .filter-btn { font-family: "Rethink Sans", sans-serif; font-size: .84rem; font-weight: 500; padding: .35rem .75rem; border: 1px solid var(--navBorder); border-radius: var(--radius-md); background: var(--color-secondary); color: var(--font-color); cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.talk .filter-btn:hover { border-color: var(--button-primary); color: var(--button-primary); box-shadow: var(--shadow-sm); }
+.talk .filter-btn:focus-visible { outline: 2px solid var(--button-primary); outline-offset: 2px; }
+.talk .filter-btn:active { transform: scale(0.98); }
+.talk .filter-btn[aria-pressed="true"] { background: var(--button-primary); border-color: var(--button-primary); color: var(--selection-color); font-weight: 600; }
+.talk .error-list { display: grid; gap: .75rem; margin: var(--space-sm) 0 var(--space-md); }
+.talk details.error-card { background: var(--color-secondary); border: 1px solid var(--navBorder); border-radius: var(--radius-md); overflow: hidden; }
+.talk details.error-card[hidden] { display: none !important; }
+.talk details.error-card > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .8rem 1rem; cursor: pointer; color: var(--font-color); transition: background-color .15s ease; }
+.talk details.error-card > summary::-webkit-details-marker { display: none; }
+.talk details.error-card > summary:hover { background: var(--code-bg); }
+.talk details.error-card > summary:focus-visible { outline: 2px solid var(--button-primary); outline-offset: -2px; }
+.talk .error-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
+.talk .error-badges { display: flex; flex-wrap: wrap; gap: .35rem; }
+.talk .pill { display: inline-flex; align-items: center; padding: .15rem .55rem; border-radius: var(--radius-sm); border: 1px solid var(--navBorder); background: var(--background-color); color: var(--font-color); font-family: 'Inconsolata', monospace; font-size: .8rem; font-weight: 500; line-height: 1.3; }
+.talk .pill.hit { border-color: #2e8555; background: rgba(46,133,85,.14); color: var(--font-color); }
+.talk .pill.miss { border-color: #c53030; background: rgba(197,48,48,.14); color: var(--font-color); }
+.talk .error-body { padding: .25rem 1rem 1rem; border-top: 1px solid var(--navBorder); }
+.talk .error-body p { margin: .65rem 0; font-size: .94rem; }
+.talk .error-note { padding: .65rem .85rem; border-left: 3px solid var(--button-primary); background: var(--code-bg); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--font-color); }
+.talk .preview-block { margin: 1rem 0 0; }
+.talk .preview-toolbar { display: flex; align-items: center; margin: 0 0 .6rem; }
+.talk .segmented-toggle { display: inline-flex; padding: 3px; gap: 2px; background: var(--background-color); border: 1px solid var(--navBorder); border-radius: var(--radius-md); }
+.talk .segmented-btn { font-family: "Rethink Sans", sans-serif; font-size: .8rem; font-weight: 500; line-height: 1.2; padding: .3rem .75rem; border: 0; border-radius: calc(var(--radius-md) - 3px); background: transparent; color: var(--font-secondary); cursor: pointer; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.talk .segmented-btn:hover { color: var(--font-color); }
+.talk .segmented-btn:focus-visible { outline: 2px solid var(--button-primary); outline-offset: 2px; }
+.talk .segmented-btn[aria-pressed="true"] { background: var(--button-primary); color: var(--selection-color); font-weight: 600; box-shadow: var(--shadow-sm); }
+.talk .theme-toggle-btn span { color: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; }
+.talk .preview-stage { position: relative; border: 1px solid var(--navBorder); border-radius: var(--radius-md); overflow: hidden; background: #ffffff; }
+.talk .preview-stage[data-theme="dark"] { background: #111827; border-color: #374151; }
+.talk .preview-stage[hidden], .talk .preview-shell[hidden], .talk .code-view[hidden] { display: none !important; }
+.talk .theme-toggle-btn { position: absolute; top: 10px; right: 10px; z-index: 2; display: inline-flex; align-items: center; gap: .35rem; font-family: "Rethink Sans", sans-serif; font-size: .78rem; font-weight: 500; line-height: 1.2; padding: .3rem .65rem; border-radius: var(--radius-md); border: 1px solid #d1d5db; background: rgba(255,255,255,.9); color: #111827; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: var(--shadow-sm); cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.talk .theme-toggle-btn:hover { background: #ffffff; border-color: #2863a1; color: #2863a1; box-shadow: var(--shadow-md); }
+.talk .theme-toggle-btn:focus-visible { outline: 2px solid #2863a1; outline-offset: 2px; }
+.talk .theme-toggle-btn:active { transform: scale(0.98); }
+.talk .theme-toggle-btn .ico-sun { display: none; }
+.talk .preview-stage[data-theme="dark"] .theme-toggle-btn { background: rgba(31,41,55,.9); color: #f9fafb; border-color: #4b5563; }
+.talk .preview-stage[data-theme="dark"] .theme-toggle-btn:hover { background: #374151; border-color: #eba05f; color: #eba05f; }
+.talk .preview-stage[data-theme="dark"] .theme-toggle-btn:focus-visible { outline-color: #eba05f; }
+.talk .preview-stage[data-theme="dark"] .theme-toggle-btn .ico-moon { display: none; }
+.talk .preview-stage[data-theme="dark"] .theme-toggle-btn .ico-sun { display: inline-block; }
+.talk .preview-shell { display: block; }
+.talk .code-view { margin: 0; padding: .65rem 0; max-height: 26rem; overflow: auto; background: var(--code-bg); color: var(--font-color); font-family: 'Inconsolata', monospace; font-size: .88rem; line-height: 1.5; border: 1px solid var(--navBorder); border-radius: var(--radius-md); }
+.talk .code-lines { width: max-content; min-width: 100%; }
+.talk .code-line { display: grid; grid-template-columns: 2.75rem max-content; padding: 0 1rem 0 0; white-space: pre; }
+.talk .code-line span { font-family: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; color: var(--font-color); }
+.talk .code-line .ln { position: sticky; left: 0; z-index: 1; text-align: right; padding: 0 .75rem 0 .5rem; background: var(--code-bg); color: var(--font-secondary); border-right: 1px solid var(--navBorder); margin-right: .65rem; user-select: none; }
+.talk .code-line.err-line { background: rgba(197,48,48,.18); font-weight: 600; }
+.talk .code-line.err-line .ln { background: color-mix(in srgb, #c53030 22%, var(--code-bg)); color: var(--font-color); }
+.talk .metrics-checker-bar { display: none; }
+@media (max-width: 650px) {
+  .talk h1 { font-size: 1.75rem; }
+  .talk .big { font-size: 2.5rem; }
+  .talk .scores { gap: 1rem; }
+  .talk .metrics-checker-bar { display: flex; margin: .75rem 0 .25rem; }
+  .talk .metrics-checker-bar .segmented-toggle { width: 100%; }
+  .talk .metrics-checker-bar .segmented-btn { flex: 1 1 0; text-align: center; }
+  .talk table.metrics-table { margin-top: .75rem; }
+  .talk table.metrics-table [data-checker] { display: none; }
+  .talk table.metrics-table[data-active-checker="lint"] [data-checker="lint"],
+  .talk table.metrics-table[data-active-checker="sonnet"] [data-checker="sonnet"],
+  .talk table.metrics-table[data-active-checker="gemini"] [data-checker="gemini"] { display: table-cell; }
+  /* Stack table rows as labelled cards so nothing forces horizontal scroll (which pushed the fixed nav off-screen) */
+  .talk table.stack, .talk table.stack tbody, .talk table.stack tr, .talk table.stack td { display: block; width: 100%; box-sizing: border-box; }
+  .talk table.stack thead { display: none; }
+  .talk table.stack tr { border: 1px solid rgba(128,128,128,.4); border-radius: 6px; margin-bottom: 1rem; padding: .25rem 0; }
+  .talk table.stack td { border: 0; padding: .35rem .75rem; }
+  .talk table.stack td::before { content: attr(data-label); display: block; font-size: .75rem; text-transform: uppercase; opacity: .6; }
+}

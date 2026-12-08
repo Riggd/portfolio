@@ -2,8 +2,13 @@
   "violations": [
     {
       "category": "deprecated-component",
+      "line": 2,
+      "explanation": "The file imports Card, which has been deprecated since 0.1.0; use Surface instead."
+    },
+    {
+      "category": "deprecated-component",
       "line": 18,
-      "explanation": "Card is deprecated (since 0.1.0, replaced by Surface) but is imported on line 2 and rendered here when legacy is true."
+      "explanation": "Shell renders the deprecated Card when `legacy` is true; use Surface for both layouts."
     }
   ],
   "meta": {
@@ -12,7 +17,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 3034,
-    "cost_usd": 0.0044938
+    "duration_ms": 4371,
+    "cost_usd": 0.0055314
   }
 }

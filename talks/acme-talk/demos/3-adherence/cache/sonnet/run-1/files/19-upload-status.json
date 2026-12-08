@@ -3,7 +3,7 @@
     {
       "category": "semantic-misuse",
       "line": 21,
-      "explanation": "The failed upload state uses color.brand.primary, a brand token, for an error/failure status instead of color.danger.*."
+      "explanation": "The \"Upload failed\" status uses color.brand.primary, but brand tokens must never be used for errors or status; failure states use color.danger.*."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1148,
-    "cost_usd": 0.009952599999999999
+    "duration_ms": 1162,
+    "cost_usd": 0.0079605
   }
 }

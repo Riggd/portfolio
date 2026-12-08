@@ -85,7 +85,7 @@ if (want('sonnet')) {
   results.checkers.sonnet = summarize('Claude Sonnet judge', SONNET_MODEL, runs);
 }
 
-// 3. Gemini Decision 1.
+// 3. Gemini Decision 1 (per-file with import-scoped rules for maximum accuracy & confidence).
 if (want('gemini')) {
   if (!REPLAY) {
     if (!process.env.GEMINI_API_KEY) {

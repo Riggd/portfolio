@@ -3,7 +3,7 @@
     {
       "category": "hardcoded-value",
       "line": 8,
-      "explanation": "The raw hex color '#0842A0' is used for the button hover background instead of an Acme color token."
+      "explanation": "The hover background override `--button-primary-bg-hover` is set to the raw hex color #0842A0 instead of an Acme color token."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1597,
-    "cost_usd": 0.0096866
+    "duration_ms": 1231,
+    "cost_usd": 0.0067945
   }
 }

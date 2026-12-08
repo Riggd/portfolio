@@ -3,7 +3,7 @@
     {
       "category": "off-scale-spacing",
       "line": 24,
-      "explanation": "Inline style gap: 20 overrides the Stack gap with a value (20px) that is not on the spacing scale (4, 8, 12, 16, 24, 32, 48)."
+      "explanation": "The inline style `gap: 20` overrides the Stack's `space.4` gap with 20px, which is not on the Acme spacing scale."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1202,
-    "cost_usd": 0.0018769000000000004
+    "duration_ms": 1167,
+    "cost_usd": 0.0016945000000000003
   }
 }

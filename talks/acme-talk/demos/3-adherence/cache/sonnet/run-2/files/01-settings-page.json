@@ -3,7 +3,7 @@
     {
       "category": "wrong-variant",
       "line": 62,
-      "explanation": "Removing a member is an irreversible, access-revoking action, so the Button should use variant=\"destructive\" rather than \"primary\"."
+      "explanation": "\"Remove member\" immediately revokes access to every project, so it must use the destructive Button variant, not primary."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 2161,
-    "cost_usd": 0.0031501
+    "duration_ms": 2324,
+    "cost_usd": 0.0032977
   }
 }

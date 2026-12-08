@@ -3,3 +3,7 @@ packages:
   - "demos/1-readiness"
   - "demos/2-token-sync"
   - "demos/3-adherence"
+allowBuilds:
+  "@bundled-es-modules/glob": set this to true or false
+  esbuild: set this to true or false
+  style-dictionary: set this to true or false

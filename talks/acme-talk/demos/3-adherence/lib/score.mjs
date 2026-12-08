@@ -23,6 +23,7 @@ export function scoreRun(perFile) {
   const caught = (list) => list.filter((a) => flags[a.file].has(a.category)).length;
   const metas = Object.values(perFile).map((r) => r.meta ?? {});
   const costs = metas.map((m) => m.cost_usd).filter((x) => typeof x === 'number');
+  const inputTokens = metas.map((m) => m.usage?.total_input_tokens).filter((x) => typeof x === 'number');
   return {
     byCategory,
     overall: {
@@ -34,6 +35,7 @@ export function scoreRun(perFile) {
     },
     latency_ms_p50: r3(p50(metas.map((m) => m.duration_ms))),
     cost_usd_total: costs.length === metas.length && costs.length ? r3(costs.reduce((a, b) => a + b, 0)) : null,
+    input_tokens_total: inputTokens.length === metas.length && inputTokens.length ? inputTokens.reduce((a, b) => a + b, 0) : null,
     files: Object.keys(perFile).length,
   };
 }

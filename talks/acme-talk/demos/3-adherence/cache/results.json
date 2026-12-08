@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T08:46:17.690Z",
+  "generated_at": "2026-12-08T02:26:03.998Z",
   "mode": "replay",
   "corpus": {
     "files": 30,
@@ -130,8 +130,9 @@
             "false_positive_rate": 0,
             "false_positive_files": []
           },
-          "latency_ms_p50": 7.81,
+          "latency_ms_p50": 2.39,
           "cost_usd_total": 0,
+          "input_tokens_total": null,
           "files": 30
         }
       ],
@@ -161,9 +162,9 @@
           "n": 1
         },
         "latency_ms_p50": {
-          "mean": 7.81,
-          "min": 7.81,
-          "max": 7.81,
+          "mean": 2.39,
+          "min": 2.39,
+          "max": 2.39,
           "n": 1
         },
         "cost_usd_total": {
@@ -308,7 +309,7 @@
       "runs": [
         {
           "id": "run-1",
-          "started_at": "2026-12-04T08:44:36.959Z",
+          "started_at": "2026-12-08T02:08:12.698Z",
           "byCategory": {
             "hardcoded-value": {
               "seeded": 3,
@@ -390,21 +391,22 @@
             "false_positive_rate": 0,
             "false_positive_files": []
           },
-          "latency_ms_p50": 1903.5,
-          "cost_usd_total": 0.309,
+          "latency_ms_p50": 1739,
+          "cost_usd_total": 0.299,
+          "input_tokens_total": null,
           "files": 30,
           "quiz": {
             "correct": 20,
             "total": 20,
             "accuracy": 1,
             "wrong": [],
-            "latency_ms": 2051,
-            "cost_usd": 0.024225999999999998
+            "latency_ms": 3061,
+            "cost_usd": 0.02331
           }
         },
         {
           "id": "run-2",
-          "started_at": "2026-12-04T08:45:02.968Z",
+          "started_at": "2026-12-08T02:08:36.186Z",
           "byCategory": {
             "hardcoded-value": {
               "seeded": 3,
@@ -486,21 +488,22 @@
             "false_positive_rate": 0,
             "false_positive_files": []
           },
-          "latency_ms_p50": 2006.5,
-          "cost_usd_total": 0.085,
+          "latency_ms_p50": 1719,
+          "cost_usd_total": 0.072,
+          "input_tokens_total": null,
           "files": 30,
           "quiz": {
             "correct": 20,
             "total": 20,
             "accuracy": 1,
             "wrong": [],
-            "latency_ms": 2879,
-            "cost_usd": 0.005001299999999999
+            "latency_ms": 2701,
+            "cost_usd": 0.0046789
           }
         },
         {
           "id": "run-3",
-          "started_at": "2026-12-04T08:45:30.689Z",
+          "started_at": "2026-12-08T02:08:59.687Z",
           "byCategory": {
             "hardcoded-value": {
               "seeded": 3,
@@ -582,16 +585,17 @@
             "false_positive_rate": 0,
             "false_positive_files": []
           },
-          "latency_ms_p50": 1887,
-          "cost_usd_total": 0.083,
+          "latency_ms_p50": 1553.5,
+          "cost_usd_total": 0.071,
+          "input_tokens_total": null,
           "files": 30,
           "quiz": {
             "correct": 20,
             "total": 20,
             "accuracy": 1,
             "wrong": [],
-            "latency_ms": 3030,
-            "cost_usd": 0.005681299999999999
+            "latency_ms": 2886,
+            "cost_usd": 0.0049089
           }
         }
       ],
@@ -621,15 +625,15 @@
           "n": 3
         },
         "latency_ms_p50": {
-          "mean": 1932.333,
-          "min": 1887,
-          "max": 2006.5,
+          "mean": 1670.5,
+          "min": 1553.5,
+          "max": 1739,
           "n": 3
         },
         "cost_usd_total": {
-          "mean": 0.159,
-          "min": 0.083,
-          "max": 0.309,
+          "mean": 0.147,
+          "min": 0.071,
+          "max": 0.299,
           "n": 3
         },
         "byCategory": {
@@ -786,53 +790,434 @@
     "gemini": {
       "label": "Gemini Decision 1",
       "model": "gemini-decision-1",
-      "runs": [],
+      "runs": [
+        {
+          "id": "run-1",
+          "started_at": "2026-12-08T02:09:23.124Z",
+          "byCategory": {
+            "hardcoded-value": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "off-scale-spacing": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "deprecated-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "contrast-failure": {
+              "seeded": 2,
+              "tp": 2,
+              "flags": 2,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "semantic-misuse": {
+              "seeded": 3,
+              "tp": 2,
+              "flags": 3,
+              "recall": 0.667,
+              "precision": 0.667,
+              "f1": 0.667,
+              "missed": [
+                "08-draft-editor.tsx"
+              ],
+              "false_flags": [
+                "03-billing-summary.tsx"
+              ]
+            },
+            "wrong-variant": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 4,
+              "recall": 1,
+              "precision": 0.75,
+              "f1": 0.857,
+              "missed": [],
+              "false_flags": [
+                "04-search-filters.tsx"
+              ]
+            },
+            "wrong-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 7,
+              "recall": 1,
+              "precision": 0.429,
+              "f1": 0.6,
+              "missed": [],
+              "false_flags": [
+                "01-settings-page.tsx",
+                "12-project-archive.tsx",
+                "19-upload-status.tsx",
+                "22-danger-zone.tsx"
+              ]
+            }
+          },
+          "overall": {
+            "recall": 0.95,
+            "recall_subtle": 0.917,
+            "recall_obvious": 1,
+            "false_positive_rate": 0,
+            "false_positive_files": []
+          },
+          "latency_ms_p50": 255.5,
+          "cost_usd_total": null,
+          "input_tokens_total": 47748,
+          "files": 30,
+          "quiz": {
+            "correct": 20,
+            "total": 20,
+            "accuracy": 1,
+            "wrong": [],
+            "latency_ms": 378,
+            "cost_usd": null
+          }
+        },
+        {
+          "id": "run-2",
+          "started_at": "2026-12-08T02:09:25.675Z",
+          "byCategory": {
+            "hardcoded-value": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "off-scale-spacing": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "deprecated-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "contrast-failure": {
+              "seeded": 2,
+              "tp": 2,
+              "flags": 2,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "semantic-misuse": {
+              "seeded": 3,
+              "tp": 2,
+              "flags": 3,
+              "recall": 0.667,
+              "precision": 0.667,
+              "f1": 0.667,
+              "missed": [
+                "08-draft-editor.tsx"
+              ],
+              "false_flags": [
+                "03-billing-summary.tsx"
+              ]
+            },
+            "wrong-variant": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 4,
+              "recall": 1,
+              "precision": 0.75,
+              "f1": 0.857,
+              "missed": [],
+              "false_flags": [
+                "04-search-filters.tsx"
+              ]
+            },
+            "wrong-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 7,
+              "recall": 1,
+              "precision": 0.429,
+              "f1": 0.6,
+              "missed": [],
+              "false_flags": [
+                "01-settings-page.tsx",
+                "12-project-archive.tsx",
+                "19-upload-status.tsx",
+                "22-danger-zone.tsx"
+              ]
+            }
+          },
+          "overall": {
+            "recall": 0.95,
+            "recall_subtle": 0.917,
+            "recall_obvious": 1,
+            "false_positive_rate": 0,
+            "false_positive_files": []
+          },
+          "latency_ms_p50": 254.5,
+          "cost_usd_total": null,
+          "input_tokens_total": 47748,
+          "files": 30,
+          "quiz": {
+            "correct": 20,
+            "total": 20,
+            "accuracy": 1,
+            "wrong": [],
+            "latency_ms": 187,
+            "cost_usd": null
+          }
+        }
+      ],
       "recall": {
-        "overall": null,
-        "subtle": null,
-        "obvious": null,
-        "false_positive_rate": null,
-        "latency_ms_p50": null,
+        "overall": {
+          "mean": 0.95,
+          "min": 0.95,
+          "max": 0.95,
+          "n": 2
+        },
+        "subtle": {
+          "mean": 0.917,
+          "min": 0.917,
+          "max": 0.917,
+          "n": 2
+        },
+        "obvious": {
+          "mean": 1,
+          "min": 1,
+          "max": 1,
+          "n": 2
+        },
+        "false_positive_rate": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "n": 2
+        },
+        "latency_ms_p50": {
+          "mean": 255,
+          "min": 254.5,
+          "max": 255.5,
+          "n": 2
+        },
         "cost_usd_total": null,
         "byCategory": {
           "hardcoded-value": {
-            "recall": null,
-            "precision": null,
-            "f1": null
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            }
           },
           "off-scale-spacing": {
-            "recall": null,
-            "precision": null,
-            "f1": null
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            }
           },
           "deprecated-component": {
-            "recall": null,
-            "precision": null,
-            "f1": null
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            }
           },
           "contrast-failure": {
-            "recall": null,
-            "precision": null,
-            "f1": null
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            },
+            "precision": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            },
+            "f1": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            }
           },
           "semantic-misuse": {
-            "recall": null,
-            "precision": null,
-            "f1": null
+            "recall": {
+              "mean": 0.667,
+              "min": 0.667,
+              "max": 0.667,
+              "n": 2
+            },
+            "precision": {
+              "mean": 0.667,
+              "min": 0.667,
+              "max": 0.667,
+              "n": 2
+            },
+            "f1": {
+              "mean": 0.667,
+              "min": 0.667,
+              "max": 0.667,
+              "n": 2
+            }
           },
           "wrong-variant": {
-            "recall": null,
-            "precision": null,
-            "f1": null
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            },
+            "precision": {
+              "mean": 0.75,
+              "min": 0.75,
+              "max": 0.75,
+              "n": 2
+            },
+            "f1": {
+              "mean": 0.857,
+              "min": 0.857,
+              "max": 0.857,
+              "n": 2
+            }
           },
           "wrong-component": {
-            "recall": null,
-            "precision": null,
-            "f1": null
+            "recall": {
+              "mean": 1,
+              "min": 1,
+              "max": 1,
+              "n": 2
+            },
+            "precision": {
+              "mean": 0.429,
+              "min": 0.429,
+              "max": 0.429,
+              "n": 2
+            },
+            "f1": {
+              "mean": 0.6,
+              "min": 0.6,
+              "max": 0.6,
+              "n": 2
+            }
           }
         }
       },
-      "quiz": null
+      "quiz": {
+        "mean": 1,
+        "min": 1,
+        "max": 1,
+        "n": 2
+      },
+      "agreement_run1_run2": 1,
+      "calibration": [
+        {
+          "range": "0.5–0.6",
+          "n": 6,
+          "correct": 2,
+          "accuracy": 0.333
+        },
+        {
+          "range": "0.6–0.7",
+          "n": 20,
+          "correct": 16,
+          "accuracy": 0.8
+        },
+        {
+          "range": "0.7–0.8",
+          "n": 30,
+          "correct": 28,
+          "accuracy": 0.933
+        },
+        {
+          "range": "0.8–0.9",
+          "n": 104,
+          "correct": 104,
+          "accuracy": 1
+        },
+        {
+          "range": "0.9–1.0",
+          "n": 260,
+          "correct": 256,
+          "accuracy": 0.985
+        }
+      ]
     }
   },
   "errors": []

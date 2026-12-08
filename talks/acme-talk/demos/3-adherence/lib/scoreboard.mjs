@@ -29,6 +29,13 @@ export function renderScoreboard(results) {
   const sp = (s, f = pct) => (s == null ? '—' : `${f(s.mean)}${s.n > 1 && s.min !== s.max ? ` <span class="range">${f(s.min)}–${f(s.max)}</span>` : ''}`);
 
   const gem = results.checkers.gemini;
+  const gemTokens = gem?.runs?.map((r) => r.input_tokens_total).filter((x) => typeof x === 'number') ?? [];
+  const gemMeanTokens = gemTokens.length ? Math.round(gemTokens.reduce((a, b) => a + b, 0) / gemTokens.length) : null;
+  const gemEstCost = gemMeanTokens != null ? (gemMeanTokens / 1_000_000) * 0.1 : null;
+  const costNote =
+    gemEstCost != null
+      ? `<p class="note">* Estimated from ${gemMeanTokens.toLocaleString()} measured input tokens/run × $0.10/1M published paid-tier rate (0 output tokens; free tier is $0).</p>`
+      : '';
   const calib = gem?.calibration
     ? `<section><h2>Decision 1: confidence vs. accuracy</h2><p class="note">Every (file, category) yes/no answer across ${gem.runs.length} run(s).</p>
       <table class="calib"><thead><tr><th>Confidence</th><th>Answers</th><th>Accuracy</th></tr></thead><tbody>${gem.calibration
@@ -50,7 +57,6 @@ export function renderScoreboard(results) {
   thead th { font-size: 15px; } thead th .sub { font-weight: 400; }
   th[scope=row] { text-align: left; font-weight: 600; }
   .sub, .prec, .range { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
-  .range { display: inline; margin-left: 6px; }
   .big { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
   td.h0 { background: var(--h0); } td.h1 { background: var(--h1); } td.h2 { background: var(--h2); } td.h3 { background: var(--h3); } td.h4 { background: var(--h4); }
   td.na { color: var(--muted); font-style: italic; }
@@ -62,7 +68,7 @@ export function renderScoreboard(results) {
 </style></head>
 <body><main>
 <h1>Adherence bench</h1>
-<p class="lede">${results.corpus.files} files, ${results.corpus.seeded} with exactly one seeded error, ${results.corpus.files - results.corpus.seeded} clean. Recall per category; precision underneath. Ranges show the spread across runs.</p>
+<p class="lede">${results.corpus.files} files, ${results.corpus.seeded} with exactly one seeded error, ${results.corpus.files - results.corpus.seeded} clean. Each row is an error category grouping rules from Acme DS's previously written guidance (<code>acme.rules.json</code>) so all three checkers are scored apples-to-apples. Recall per category; precision underneath. Ranges show the spread across runs.</p>
 <table>
 <thead><tr><th scope="col" style="text-align:left">Category</th>${cols.map((c) => `<th scope="col">${esc(c.label)}<span class="sub">${esc(c.model ?? 'deterministic')} · ${runsNote(c)}</span></th>`).join('')}</tr></thead>
 <tbody>
@@ -72,8 +78,9 @@ ${plain('Recall, subtle cases', (c) => c.recall.subtle, sp)}
 ${plain('False positives (clean files flagged)', (c) => c.recall.false_positive_rate, sp)}
 ${plain('Comprehension quiz (20 questions)', (c) => c.quiz, (s) => (s == null ? 'n/a' : sp(s)))}
 ${plain('p50 latency per file', (c) => c.recall.latency_ms_p50, (s) => sp(s, ms))}
-${plain('Total cost per run', (c) => c.recall.cost_usd_total, (s) => (s == null ? 'not reported' : sp(s, usd)))}
+${plain('Total cost per run', (c) => c, (c) => (c.recall.cost_usd_total != null ? sp(c.recall.cost_usd_total, usd) : c.k === 'gemini' && gemEstCost != null ? `~$${gemEstCost.toFixed(3)}*` : 'not reported'))}
 </tbody></table>
+${costNote}
 ${calib}
 <footer>
 <p>Mode: ${esc(results.mode)} · generated ${esc(results.generated_at)}. Ground truth: <code>corpus/answers.json</code>. Latency and cost are measured from our own calls; cost is shown only where the tool reports it.</p>

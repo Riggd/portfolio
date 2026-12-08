@@ -3,7 +3,7 @@
     {
       "category": "semantic-misuse",
       "line": 25,
-      "explanation": "StatusDot uses the color.action.primary token as static decoration to signal connected status, but action tokens are for interactive controls and status should use color.feedback.success.*."
+      "explanation": "The static connection status dot uses color.action.primary.bg, but action tokens are only for interactive controls; a connected status should use color.feedback.success.*."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 2533,
-    "cost_usd": 0.0034558
+    "duration_ms": 2122,
+    "cost_usd": 0.0029634
   }
 }

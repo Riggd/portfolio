@@ -3,7 +3,7 @@
     {
       "category": "wrong-component",
       "line": 15,
-      "explanation": "A hand-built div with role=\"alert\" and danger colors recreates the Acme Alert component; use <Alert intent=\"danger\" title=\"Your card was declined\"> instead."
+      "explanation": "The decline message is a hand-built alert box using a custom div with danger colors; use Alert with intent=\"danger\" and a title instead."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1391,
-    "cost_usd": 0.0018914000000000001
+    "duration_ms": 1113,
+    "cost_usd": 0.001659
   }
 }

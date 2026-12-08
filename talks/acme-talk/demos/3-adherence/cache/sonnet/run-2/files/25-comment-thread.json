@@ -3,7 +3,12 @@
     {
       "category": "deprecated-component",
       "line": 2,
-      "explanation": "Card is deprecated since 0.1.0 (removed in 1.0) and is imported and rendered via the legacy branch (line 18); use Surface instead."
+      "explanation": "Card is imported from @acme/ds, but it has been deprecated since 0.1.0 and should be replaced with Surface."
+    },
+    {
+      "category": "deprecated-component",
+      "line": 18,
+      "explanation": "Shell renders the deprecated Card through the Container alias when legacy is true; use Surface instead."
     }
   ],
   "meta": {
@@ -12,7 +17,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 3185,
-    "cost_usd": 0.0045438
+    "duration_ms": 3265,
+    "cost_usd": 0.0043314
   }
 }

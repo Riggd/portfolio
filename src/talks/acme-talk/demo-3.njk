@@ -1,0 +1,221 @@
+---
+title: "Demo 3: Adherence bench"
+layout: "base.njk"
+templateEngineOverride: njk
+description: Comparing a deterministic linter against LLM judges on Acme DS adherence
+permalink: /talks/acme-talk/demo-3/
+---
+<div class="fade-in talk">
+    <p><a href="/talks/acme-talk/">← Talk hub</a></p>
+    <h1>Demo 3: Adherence bench</h1>
+    <p class="muted">
+        Evaluates {{ acmeTalk.adherence.corpus.files }} React files ({{ acmeTalk.adherence.corpus.seeded }} seeded violations across {{ acmeTalk.adherence.corpus.categoriesCount }} categories, {{ acmeTalk.adherence.corpus.clean }} clean files) across
+        {% for c in acmeTalk.adherence.checkers %}{{ c.label }}{% if c.hasRuns %} ({{ c.runsCount }} {{ "run" if c.runsCount == 1 else "runs" }}){% else %} (pending){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}.
+        All three checkers grade against Acme DS's previously written usage guidance (<code>acme.rules.json</code> — principles, token rules, component guidance, and deprecations), grouped into {{ acmeTalk.adherence.corpus.categoriesCount }} pass/fail categories so each checker is scored apples-to-apples.
+    </p>
+
+    <details class="section-toggle">
+        <summary>
+            <span>Recall by category ({{ acmeTalk.adherence.corpus.categoriesCount }})</span>
+            <svg class="chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6 8 9.5 11.5 6"/></svg>
+        </summary>
+        <div class="section-toggle-body">
+            <table class="stack">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Seeded</th>
+                        {% for c in acmeTalk.adherence.checkers %}
+                        <th>{{ c.label }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                {% for cat in acmeTalk.adherence.categories %}
+                    <tr>
+                        <td data-label="Category"><code>{{ cat.id }}</code></td>
+                        <td data-label="Seeded">{{ cat.seeded }}</td>
+                        {% for cell in cat.cells %}
+                        <td data-label="{{ cell.label }}" class="{{ 'up' if cell.up }}">{{ cell.value }}{% if cell.sub %}<span class="cell-sub">{{ cell.sub }}</span>{% endif %}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </details>
+
+    <h2>Overall metrics</h2>
+    <div class="metrics-checker-bar" role="group" aria-label="Select checker">
+        <div class="segmented-toggle">
+            {% for c in acmeTalk.adherence.checkers %}
+            <button type="button" class="segmented-btn" data-checker-toggle="{{ c.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ c.shortLabel }}</button>
+            {% endfor %}
+        </div>
+    </div>
+    <table class="metrics-table" data-active-checker="{{ acmeTalk.adherence.checkers[0].key }}">
+        <thead>
+            <tr>
+                <th>Metric</th>
+                {% for c in acmeTalk.adherence.checkers %}
+                <th data-checker="{{ c.key }}">{{ c.label }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+        {% for row in acmeTalk.adherence.metrics %}
+            <tr>
+                <td data-label="Metric">
+                    {% if row.definition %}
+                    <span class="metric-tip">
+                        <button type="button" class="metric-tip-trigger" aria-describedby="metric-tip-{{ loop.index }}">{{ row.label }}</button>
+                        <span class="metric-tip-bubble" id="metric-tip-{{ loop.index }}" role="tooltip">{{ row.definition }}</span>
+                    </span>
+                    {% else %}
+                    {{ row.label }}
+                    {% endif %}
+                </td>
+                {% for cell in row.values %}
+                <td data-label="{{ cell.label }}" data-checker="{{ cell.key }}">{{ cell.value }}{% if cell.sub %}<span class="cell-sub">{{ cell.sub }}</span>{% endif %}</td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% if acmeTalk.adherence.costFootnote %}<p class="muted table-footnote">{{ acmeTalk.adherence.costFootnote }}</p>{% endif %}
+
+    <h2>Browse errored files (<span id="errored-count">{{ acmeTalk.adherence.erroredFiles.length }}</span>)</h2>
+    <p class="muted">Click any file to inspect the planted violation, expected fix, checker verdicts, and highlighted source line.</p>
+    <div class="filter-bar" role="group" aria-label="Filter errored files">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All ({{ acmeTalk.adherence.erroredFiles.length }})</button>
+        <button type="button" class="filter-btn" data-filter="lint-missed" aria-pressed="false">Missed by linter</button>
+        {% for cat in acmeTalk.adherence.categories %}
+        <button type="button" class="filter-btn" data-filter="{{ cat.id }}" aria-pressed="false">{{ cat.id }} ({{ cat.seeded }})</button>
+        {% endfor %}
+    </div>
+    <div class="error-list" id="error-list">
+        {% for item in acmeTalk.adherence.erroredFiles %}
+        <details class="error-card" data-category="{{ item.category }}" data-lint-missed="{{ 'true' if not item.lintCaught else 'false' }}">
+            <summary>
+                <span class="error-meta">
+                    <strong><code>{{ item.file }}</code></strong>
+                    <span class="pill">{{ item.category }}</span>
+                    <span class="muted">{{ "subtle" if item.subtle else "obvious" }} · L{{ item.line }}</span>
+                </span>
+                <span class="error-badges">
+                    <span class="pill {{ 'hit' if item.lintCaught else 'miss' }}">Linter {{ "✓" if item.lintCaught else "✗" }}</span>
+                    {% if item.sonnetCaught !== null %}<span class="pill {{ 'hit' if item.sonnetCaught else 'miss' }}">Sonnet {{ "✓" if item.sonnetCaught else "✗" }}</span>{% endif %}
+                    {% if item.geminiCaught !== null %}<span class="pill {{ 'hit' if item.geminiCaught else 'miss' }}">Decision 1 {{ "✓" if item.geminiCaught else "✗" }}{% if item.geminiConf !== null %} {{ item.geminiConf }}%{% endif %}</span>{% endif %}
+                </span>
+            </summary>
+            <div class="error-body">
+                <p><strong>Seeded error (line {{ item.line }}):</strong> {{ item.description }}</p>
+                {% if item.fix %}<p><strong>Expected fix:</strong> <code>{{ item.fix }}</code></p>{% endif %}
+                {% if item.sonnetExplanation %}<p class="muted"><strong>Sonnet judge:</strong> {{ item.sonnetExplanation }}</p>{% endif %}
+                {% if item.geminiProb !== null %}<p class="muted"><strong>Decision 1:</strong> p(violation) = {{ item.geminiProb }}% · confidence in {{ "violation" if item.geminiCaught else "no violation" }} = {{ item.geminiConf }}%</p>{% endif %}
+                {% if item.note %}<p class="error-note"><strong>Why both models missed this:</strong> {{ item.note }}</p>{% endif %}
+                <div class="preview-block">
+                    <div class="preview-toolbar">
+                        <div class="segmented-toggle" role="group" aria-label="View mode">
+                            <button type="button" class="segmented-btn" data-view-mode="preview" aria-pressed="true">Preview</button>
+                            <button type="button" class="segmented-btn" data-view-mode="code" aria-pressed="false">Code</button>
+                        </div>
+                    </div>
+                    <div class="preview-stage" data-preview-stage data-theme="light">
+                        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode">
+                            <svg class="ico-moon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z"/></svg>
+                            <svg class="ico-sun" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.25M8 13.25v1.25M1.5 8h1.25M13.25 8h1.25M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg>
+                            <span data-theme-toggle-text>Dark</span>
+                        </button>
+                        <div class="preview-shell" data-preview-file="{{ item.file }}" data-theme="light"></div>
+                    </div>
+                    <div class="code-view" role="region" aria-label="{{ item.file }} source code" hidden><div class="code-lines">{% for line in item.lines %}<div class="code-line{{ ' err-line' if line.isError }}"><span class="ln">{{ line.num }}</span><span>{{ line.text }}</span></div>{% endfor %}</div></div>
+                </div>
+            </div>
+        </details>
+        {% endfor %}
+    </div>
+    <script>
+    (function () {
+        var buttons = document.querySelectorAll('.filter-btn');
+        var cards = document.querySelectorAll('#error-list .error-card');
+        var count = document.getElementById('errored-count');
+        buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var f = btn.dataset.filter;
+                buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+                var visible = 0;
+                cards.forEach(function (card) {
+                    var show = f === 'all' || (f === 'lint-missed' ? card.dataset.lintMissed === 'true' : card.dataset.category === f);
+                    card.hidden = !show;
+                    if (show) visible++;
+                });
+                if (count) count.textContent = String(visible);
+            });
+        });
+
+        cards.forEach(function (card) {
+            var stage = card.querySelector('[data-preview-stage]');
+            var shell = card.querySelector('.preview-shell');
+            var code = card.querySelector('.code-view');
+            var viewBtns = card.querySelectorAll('[data-view-mode]');
+            var themeBtn = card.querySelector('[data-theme-toggle]');
+            var themeText = card.querySelector('[data-theme-toggle-text]');
+
+            if (viewBtns.length && stage && code) {
+                viewBtns.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var mode = btn.dataset.viewMode;
+                        var showCode = mode === 'code';
+                        code.hidden = !showCode;
+                        stage.hidden = showCode;
+                        viewBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+                    });
+                });
+            }
+
+            if (themeBtn && shell && stage) {
+                themeBtn.addEventListener('click', function () {
+                    var isDark = shell.getAttribute('data-theme') === 'dark';
+                    var next = isDark ? 'light' : 'dark';
+                    shell.setAttribute('data-theme', next);
+                    stage.setAttribute('data-theme', next);
+                    themeBtn.setAttribute('aria-pressed', String(!isDark));
+                    if (themeText) themeText.textContent = isDark ? 'Dark' : 'Light';
+                });
+            }
+        });
+
+        var tips = document.querySelectorAll('.metric-tip');
+        tips.forEach(function (tip) {
+            tip.addEventListener('pointerleave', function () {
+                tip.classList.remove('is-dismissed');
+            });
+        });
+
+        var metricsTable = document.querySelector('.metrics-table');
+        var checkerBtns = document.querySelectorAll('[data-checker-toggle]');
+        if (metricsTable && checkerBtns.length) {
+            checkerBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var key = btn.dataset.checkerToggle;
+                    metricsTable.setAttribute('data-active-checker', key);
+                    checkerBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+                });
+            });
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            tips.forEach(function (tip) {
+                if (tip.matches(':hover') || tip.matches(':focus-within')) {
+                    tip.classList.add('is-dismissed');
+                    var trigger = tip.querySelector('.metric-tip-trigger');
+                    if (trigger && document.activeElement === trigger) trigger.blur();
+                }
+            });
+        });
+    })();
+    </script>
+
+</div>
+<script type="module" src="/talks/acme-talk/demo-3/previews.js"></script>

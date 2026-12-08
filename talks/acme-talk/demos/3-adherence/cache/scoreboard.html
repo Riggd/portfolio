@@ -13,7 +13,6 @@
   thead th { font-size: 15px; } thead th .sub { font-weight: 400; }
   th[scope=row] { text-align: left; font-weight: 600; }
   .sub, .prec, .range { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
-  .range { display: inline; margin-left: 6px; }
   .big { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
   td.h0 { background: var(--h0); } td.h1 { background: var(--h1); } td.h2 { background: var(--h2); } td.h3 { background: var(--h3); } td.h4 { background: var(--h4); }
   td.na { color: var(--muted); font-style: italic; }
@@ -25,27 +24,29 @@
 </style></head>
 <body><main>
 <h1>Adherence bench</h1>
-<p class="lede">30 files, 20 with exactly one seeded error, 10 clean. Recall per category; precision underneath. Ranges show the spread across runs.</p>
+<p class="lede">30 files, 20 with exactly one seeded error, 10 clean. Each row is an error category grouping rules from Acme DS's previously written guidance (<code>acme.rules.json</code>) so all three checkers are scored apples-to-apples. Recall per category; precision underneath. Ranges show the spread across runs.</p>
 <table>
-<thead><tr><th scope="col" style="text-align:left">Category</th><th scope="col">Linter (ESLint)<span class="sub">deterministic · 1 run</span></th><th scope="col">Claude Sonnet judge<span class="sub">claude-sonnet-5-5 · 3 runs</span></th><th scope="col">Gemini Decision 1<span class="sub">gemini-decision-1 · not run</span></th></tr></thead>
+<thead><tr><th scope="col" style="text-align:left">Category</th><th scope="col">Linter (ESLint)<span class="sub">deterministic · 1 run</span></th><th scope="col">Claude Sonnet judge<span class="sub">claude-sonnet-5-5 · 3 runs</span></th><th scope="col">Gemini Decision 1<span class="sub">gemini-decision-1 · 2 runs</span></th></tr></thead>
 <tbody>
-<tr><th scope="row">Hardcoded value<span class="sub">3 seeded · linter: yes</span></th><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="na">not run</td></tr>
-<tr><th scope="row">Off-scale spacing<span class="sub">3 seeded · linter: yes</span></th><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="na">not run</td></tr>
-<tr><th scope="row">Deprecated component<span class="sub">3 seeded · linter: yes</span></th><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="na">not run</td></tr>
-<tr><th scope="row">Contrast failure<span class="sub">2 seeded · linter: partly</span></th><td class="h2"><span class="big">50%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="na">not run</td></tr>
-<tr><th scope="row">Semantic misuse<span class="sub">3 seeded · linter: no</span></th><td class="h0"><span class="big">0%</span><span class="prec">precision —</span></td><td class="h2"><span class="big">67%</span><span class="prec">precision 100%</span></td><td class="na">not run</td></tr>
-<tr><th scope="row">Wrong variant<span class="sub">3 seeded · linter: no</span></th><td class="h0"><span class="big">0%</span><span class="prec">precision —</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="na">not run</td></tr>
-<tr><th scope="row">Wrong component<span class="sub">3 seeded · linter: no</span></th><td class="h0"><span class="big">0%</span><span class="prec">precision —</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="na">not run</td></tr>
-<tr class="sep"><th scope="row">Overall recall</th><td>50%</td><td>95%</td><td class="na">—</td></tr>
-<tr class=""><th scope="row">Recall, subtle cases</th><td>42%</td><td>92%</td><td class="na">—</td></tr>
-<tr class=""><th scope="row">False positives (clean files flagged)</th><td>0%</td><td>0%</td><td class="na">—</td></tr>
-<tr class=""><th scope="row">Comprehension quiz (20 questions)</th><td>n/a</td><td>100%</td><td class="na">—</td></tr>
-<tr class=""><th scope="row">p50 latency per file</th><td>7.8 ms</td><td>1.9 s <span class="range">1.9 s–2.0 s</span></td><td class="na">—</td></tr>
-<tr class=""><th scope="row">Total cost per run</th><td>$0</td><td>$0.16 <span class="range">$0.08–$0.31</span></td><td class="na">—</td></tr>
+<tr><th scope="row">Hardcoded value<span class="sub">3 seeded · linter: yes</span></th><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td></tr>
+<tr><th scope="row">Off-scale spacing<span class="sub">3 seeded · linter: yes</span></th><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td></tr>
+<tr><th scope="row">Deprecated component<span class="sub">3 seeded · linter: yes</span></th><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td></tr>
+<tr><th scope="row">Contrast failure<span class="sub">2 seeded · linter: partly</span></th><td class="h2"><span class="big">50%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td></tr>
+<tr><th scope="row">Semantic misuse<span class="sub">3 seeded · linter: no</span></th><td class="h0"><span class="big">0%</span><span class="prec">precision —</span></td><td class="h2"><span class="big">67%</span><span class="prec">precision 100%</span></td><td class="h2"><span class="big">67%</span><span class="prec">precision 67%</span></td></tr>
+<tr><th scope="row">Wrong variant<span class="sub">3 seeded · linter: no</span></th><td class="h0"><span class="big">0%</span><span class="prec">precision —</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 75%</span></td></tr>
+<tr><th scope="row">Wrong component<span class="sub">3 seeded · linter: no</span></th><td class="h0"><span class="big">0%</span><span class="prec">precision —</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 100%</span></td><td class="h4"><span class="big">100%</span><span class="prec">precision 43%</span></td></tr>
+<tr class="sep"><th scope="row">Overall recall</th><td>50%</td><td>95%</td><td>95%</td></tr>
+<tr class=""><th scope="row">Recall, subtle cases</th><td>42%</td><td>92%</td><td>92%</td></tr>
+<tr class=""><th scope="row">False positives (clean files flagged)</th><td>0%</td><td>0%</td><td>0%</td></tr>
+<tr class=""><th scope="row">Comprehension quiz (20 questions)</th><td>n/a</td><td>100%</td><td>100%</td></tr>
+<tr class=""><th scope="row">p50 latency per file</th><td>2.4 ms</td><td>1.7 s <span class="range">1.6 s–1.7 s</span></td><td>255 ms <span class="range">255 ms–256 ms</span></td></tr>
+<tr class=""><th scope="row">Total cost per run</th><td>$0</td><td>$0.15 <span class="range">$0.07–$0.30</span></td><td>~$0.005*</td></tr>
 </tbody></table>
-
+<p class="note">* Estimated from 47,748 measured input tokens/run × $0.10/1M published paid-tier rate (0 output tokens; free tier is $0).</p>
+<section><h2>Decision 1: confidence vs. accuracy</h2><p class="note">Every (file, category) yes/no answer across 2 run(s).</p>
+      <table class="calib"><thead><tr><th>Confidence</th><th>Answers</th><th>Accuracy</th></tr></thead><tbody><tr><td>0.5–0.6</td><td>6</td><td>33%</td></tr><tr><td>0.6–0.7</td><td>20</td><td>80%</td></tr><tr><td>0.7–0.8</td><td>30</td><td>93%</td></tr><tr><td>0.8–0.9</td><td>104</td><td>100%</td></tr><tr><td>0.9–1.0</td><td>260</td><td>99%</td></tr></tbody></table></section>
 <footer>
-<p>Mode: replay · generated 2026-12-04T08:46:17.690Z. Ground truth: <code>corpus/answers.json</code>. Latency and cost are measured from our own calls; cost is shown only where the tool reports it.</p>
+<p>Mode: replay · generated 2026-12-08T02:26:03.998Z. Ground truth: <code>corpus/answers.json</code>. Latency and cost are measured from our own calls; cost is shown only where the tool reports it.</p>
 
 </footer>
 </main></body></html>

@@ -3,7 +3,7 @@
     {
       "category": "wrong-variant",
       "line": 37,
-      "explanation": "Archive is a reversible action (the file itself says nothing is deleted and it can be restored), so it must not use the destructive variant; use primary or secondary instead."
+      "explanation": "Archiving is reversible and deletes nothing, so the Button must not use the destructive variant, which is reserved for irreversible or data-losing actions."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1254,
-    "cost_usd": 0.0088566
+    "duration_ms": 1145,
+    "cost_usd": 0.0067345
   }
 }
