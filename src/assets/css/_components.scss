@@ -3,18 +3,47 @@
 THEME TOGGLE
 ========
 */
-html[data-theme='light'] #theme-toggle::before {
-    content: "•";
-    padding-right: .25rem;
-}
-
-html[data-theme='dark'] #theme-toggle::before {
-    content: "•";
-    padding-right: .25rem;
-}
-
 #theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .25rem;
+    margin: 0;
+    border: 0;
+    background: none;
+    color: var(--font-color);
+    opacity: .75;
     cursor: pointer;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+    transition: color .15s ease, opacity .15s ease, transform .15s ease;
+}
+
+#theme-toggle:hover {
+    color: var(--button-primary);
+    opacity: 1;
+}
+
+#theme-toggle:focus-visible {
+    outline: 2px solid var(--button-primary);
+    outline-offset: 2px;
+    opacity: 1;
+}
+
+#theme-toggle:active {
+    transform: scale(0.92);
+}
+
+#theme-toggle .ico-sun {
+    display: none;
+}
+
+html[data-theme='dark'] #theme-toggle .ico-moon {
+    display: none;
+}
+
+html[data-theme='dark'] #theme-toggle .ico-sun {
+    display: block;
 }
 
 /* 

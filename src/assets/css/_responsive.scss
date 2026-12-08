@@ -54,20 +54,13 @@
     }
 
     /* Bullet marker costs too much width on mobile; underline the active item instead */
-    .nav .active::before,
-    #theme-toggle::before {
+    .nav .active::before {
         content: none !important;
     }
 
     .nav .active {
         text-decoration: underline;
         text-underline-offset: 4px;
-    }
-
-    #theme-toggle {
-        font-size: .75rem;
-        padding: .25rem .5rem;
-        white-space: nowrap;
     }
 
     /* Keep the floating nav inside the viewport; scroll as a last resort on very small screens */
