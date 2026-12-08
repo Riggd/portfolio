@@ -106,7 +106,7 @@ pnpm --filter demo-1-readiness run odsb audit --system acme --config systems.con
 - Rename `color.danger` → `color.feedback.error`
 - Change `space.3` from `12` → `14`
 - Add `color.feedback.info`
-- *(Or run `demos/2-token-sync/figma/demo-changes.js` via Figma MCP.)*
+- *(Or run `demos/2-token-sync/figma/demo-changes.js` via Figma MCP / `agy`, which updates both the variables and the canvas documentation.)*
 
 > "A designer makes three routine token changes in Figma: a rename, a spacing tweak, and a new semantic color."
 
@@ -114,13 +114,13 @@ pnpm --filter demo-1-readiness run odsb audit --system acme --config systems.con
 
 **Run:** Invoke the `sync-figma-tokens` skill (`.agents/skills/sync-figma-tokens/SKILL.md`) instead of running `figma/export-snippet.js` and `pnpm sync` manually.
 
-> "Rather than running the export script by hand, we use our `sync-figma-tokens` skill. It pulls the variables from Figma via MCP into `figma/export.json`, runs the deterministic diff, and hands only the ambiguous questions to Claude Code (`claude -p` with `classify-token-diff`)."
+> "Rather than running the export script by hand, we use our `sync-figma-tokens` skill. It pulls the variables from Figma via MCP into `figma/export.json`, runs the deterministic diff, and hands only the ambiguous questions to Claude Code (`claude -p` with the `classify-token-diff` skill)."
 
 *(Offline fallback: `pnpm sync:replay -- --figma fixtures/export-after.json`.)*
 
 ### 3. Show the classification and changelog (1:30)
 
-**Show:** the skill's preview summary — `demos/2-token-sync/out/classification.json` and `demos/2-token-sync/out/CHANGELOG.md` (plus the `pr -- --dry-run` output).
+**Show:** the `sync-figma-tokens` skill's preview summary — `demos/2-token-sync/out/classification.json` and `demos/2-token-sync/out/CHANGELOG.md` (plus the `pr -- --dry-run` output).
 
 > "The script already computed the diff. The model settles whether `color.danger` → `color.feedback.error` is a rename or a remove-plus-add, flags breaking changes and semver, and writes the changelog and migration notes."
 
@@ -131,4 +131,4 @@ pnpm --filter demo-1-readiness run odsb audit --system acme --config systems.con
 ### Backup / Reset
 
 - If live Figma or `claude -p` fails: run `pnpm sync:replay -- --figma fixtures/export-after.json` (or play the recording).
-- Reset after demo: run the `reset-demo-2` skill (`.agents/skills/reset-demo-2/SKILL.md`) to reset Figma and the local repo in parallel, or run `demos/2-token-sync/figma/reset-changes.js` in Figma and `pnpm sync:reset` from `talks/acme-talk`.
+- Reset after demo: invoke the `reset-demo-2` skill (`.agents/skills/reset-demo-2/SKILL.md`) to reset Figma (`demos/2-token-sync/figma/reset-changes.js` via `use_figma`) and the local repo (`pnpm sync:reset`) in parallel.
