@@ -3,7 +3,7 @@
     {
       "category": "wrong-component",
       "line": 15,
-      "explanation": "This hand-builds a danger alert box from a styled div (role=\"alert\", danger border, background and text) when Acme provides <Alert intent=\"danger\" title=\"Your card was declined\">."
+      "explanation": "The card-declined message is a hand-built alert box (a div with role=\"alert\" and custom danger styling) instead of the Acme Alert component with intent=\"danger\" and a title."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1333,
-    "cost_usd": 0.0074365
+    "duration_ms": 1243,
+    "cost_usd": 0.0073805
   }
 }

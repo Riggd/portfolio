@@ -3,7 +3,7 @@
     {
       "category": "wrong-variant",
       "line": 37,
-      "explanation": "Archiving is reversible and deletes nothing, so the Button must not use the destructive variant, which is reserved for irreversible or data-losing actions."
+      "explanation": "Archiving is reversible (the project can be restored at any time), so it must not use the destructive Button variant."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1145,
-    "cost_usd": 0.0067345
+    "duration_ms": 1061,
+    "cost_usd": 0.006588500000000001
   }
 }

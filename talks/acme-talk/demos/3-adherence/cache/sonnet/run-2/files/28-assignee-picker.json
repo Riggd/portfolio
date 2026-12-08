@@ -3,7 +3,7 @@
     {
       "category": "wrong-component",
       "line": 18,
-      "explanation": "The removable assignee pills are hand-built from a styled span and a raw button, but Acme's Chip (with label and onRemove) already provides removable multi-select values."
+      "explanation": "The removable assignee pills are hand-built from a styled span and a raw button, but Acme's Chip (with label and onRemove) is the component for removable multi-select values."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 2355,
-    "cost_usd": 0.003174
+    "duration_ms": 2033,
+    "cost_usd": 0.0030941
   }
 }

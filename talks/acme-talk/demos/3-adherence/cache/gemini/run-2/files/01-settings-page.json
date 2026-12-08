@@ -6,9 +6,19 @@
         "noul": 0.12002225175509118,
         "type": "noul"
       },
-      "off-scale-spacing": {
-        "confidence": 0.8843789845704324,
-        "noul": 0.11562101542956757,
+      "deprecated-component": {
+        "confidence": 0.980094963907299,
+        "noul": 0.019905036092701008,
+        "type": "noul"
+      },
+      "wrong-variant": {
+        "confidence": 0.9541943525180966,
+        "noul": 0.9541943525180966,
+        "type": "noul"
+      },
+      "semantic-misuse": {
+        "confidence": 0.8483042086502952,
+        "noul": 0.15169579134970482,
         "type": "noul"
       },
       "wrong-component": {
@@ -21,19 +31,9 @@
         "noul": 0.04014195067730349,
         "type": "noul"
       },
-      "wrong-variant": {
-        "confidence": 0.9541943525180966,
-        "noul": 0.9541943525180966,
-        "type": "noul"
-      },
-      "deprecated-component": {
-        "confidence": 0.980094963907299,
-        "noul": 0.019905036092701008,
-        "type": "noul"
-      },
-      "semantic-misuse": {
-        "confidence": 0.8483042086502952,
-        "noul": 0.15169579134970482,
+      "off-scale-spacing": {
+        "confidence": 0.8843789845704324,
+        "noul": 0.11562101542956757,
         "type": "noul"
       }
     },
@@ -51,7 +51,7 @@
   },
   "meta": {
     "model": "gemini-decision-1",
-    "duration_ms": 313,
+    "duration_ms": 285,
     "cost_usd": null,
     "usage": {
       "total_tokens": 1783,

@@ -8,7 +8,7 @@
     {
       "category": "deprecated-component",
       "line": 28,
-      "explanation": "Panel is an alias for the deprecated Card, so this renders Card for each metric; use Surface instead."
+      "explanation": "Panel is an alias for the deprecated Card, so each metric renders a Card where Surface should be used."
     }
   ],
   "meta": {
@@ -17,7 +17,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 3000,
-    "cost_usd": 0.0038866
+    "duration_ms": 3437,
+    "cost_usd": 0.0042967000000000005
   }
 }

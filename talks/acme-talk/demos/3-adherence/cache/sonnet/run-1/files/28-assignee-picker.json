@@ -3,7 +3,7 @@
     {
       "category": "wrong-component",
       "line": 18,
-      "explanation": "The removable assignee pills are hand-built from a styled span and raw button; use Chip with `label` and `onRemove`."
+      "explanation": "The removable assignee pill is hand-built from a styled span and raw button; use Acme Chip with `label` and `onRemove`."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 2227,
-    "cost_usd": 0.0096065
+    "duration_ms": 2229,
+    "cost_usd": 0.0095405
   }
 }

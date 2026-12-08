@@ -3,7 +3,7 @@
     {
       "category": "wrong-component",
       "line": 21,
-      "explanation": "Badge is static and read-only but is used here as a clickable, removable filter; use Chip with onRemove instead."
+      "explanation": "Badge is static and read-only, but here it is made into a clickable, removable filter; use Chip with onRemove instead."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1578,
-    "cost_usd": 0.0021946000000000005
+    "duration_ms": 1716,
+    "cost_usd": 0.0022447
   }
 }

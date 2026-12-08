@@ -3,7 +3,7 @@
     {
       "category": "wrong-component",
       "line": 18,
-      "explanation": "This hand-built pill-shaped span with a remove button duplicates Chip; use `<Chip label={name} onRemove={...} />` instead."
+      "explanation": "The selected assignees are hand-built as removable pill-shaped spans with a custom remove button, but Chip (with label and onRemove) already provides this."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1941,
-    "cost_usd": 0.002804
+    "duration_ms": 1934,
+    "cost_usd": 0.0027641000000000002
   }
 }

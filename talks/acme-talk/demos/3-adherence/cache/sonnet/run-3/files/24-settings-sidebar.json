@@ -3,7 +3,7 @@
     {
       "category": "off-scale-spacing",
       "line": 32,
-      "explanation": "The section's `margin: '10px 0'` uses 10px, which is not on the Acme spacing scale (4, 8, 12, 16, 24, 32, 48 px)."
+      "explanation": "The section margin `10px 0` uses 10px, which is not on the Acme spacing scale; use a space.* token such as var(--space-2) or var(--space-3)."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 2285,
-    "cost_usd": 0.0031482000000000003
+    "duration_ms": 2232,
+    "cost_usd": 0.0031483
   }
 }

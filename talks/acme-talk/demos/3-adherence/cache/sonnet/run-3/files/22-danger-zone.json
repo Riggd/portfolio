@@ -3,7 +3,7 @@
     {
       "category": "wrong-variant",
       "line": 44,
-      "explanation": "The confirm button permanently deletes the project, so it must use variant=\"destructive\", not \"primary\"."
+      "explanation": "The confirm button permanently deletes the project but uses variant=\"primary\"; irreversible actions must use variant=\"destructive\", even when they are the main action."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 2129,
-    "cost_usd": 0.002803
+    "duration_ms": 1996,
+    "cost_usd": 0.0029531
   }
 }
