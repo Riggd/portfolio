@@ -17,7 +17,8 @@
     "bench:replay": "pnpm --filter demo-3-adherence run bench:replay",
     "sync": "pnpm --filter demo-2-token-sync run sync",
     "sync:replay": "pnpm --filter demo-2-token-sync run sync:replay",
-    "sync:init": "pnpm --filter demo-2-token-sync run sync:init"
+    "sync:init": "pnpm --filter demo-2-token-sync run sync:init",
+    "sync:reset": "git checkout -- packages demos/2-token-sync/sync-state.json && rm -rf demos/2-token-sync/figma/export.json demos/2-token-sync/out && node demos/2-token-sync/scripts/sync.mjs --init"
   },
   "pnpm": {
     "peerDependencyRules": {

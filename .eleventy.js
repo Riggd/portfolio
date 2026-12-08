@@ -45,6 +45,7 @@ export default function (eleventyConfig) {
 
     const markdownLib = markdownIt(markdownItOptions).use(markdownItAttrs);
     eleventyConfig.setLibrary('md', markdownLib);
+    eleventyConfig.addFilter('markdown', (str) => markdownLib.render(str || ''));
 
     // Plugins
     eleventyConfig.addPlugin(UpgradeHelper);
