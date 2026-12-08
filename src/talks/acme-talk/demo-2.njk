@@ -9,7 +9,23 @@ permalink: /talks/acme-talk/demo-2/
 <div class="fade-in talk">
     <p><a href="/talks/acme-talk/">← Talk hub</a></p>
     <h1>Demo 2: Token sync</h1>
-    <p class="muted">A scripted sync diffs the Figma export; Claude Code classifies each change. Overall bump: <strong>{{ acmeTalk.sync.overall_semver }}</strong>.</p>
+    <p class="muted">The <code>sync-figma-tokens</code> skill exports Figma variables via MCP, runs a deterministic DTCG diff, and hands only the judgment calls to <code>claude -p</code> (with <code>classify-token-diff</code>).</p>
+    {% if acmeTalk.sync.source == "empty" %}
+    <div class="talk-notes">
+        <h2>In sync — no pending token changes</h2>
+        <p>Figma variables and code are currently in sync. Once you edit tokens in Figma and run <code>sync-figma-tokens</code>, this page will populate with:</p>
+        <ul>
+            <li><strong>Classified changes:</strong> each diff grouped and typed (<code>rename</code>, <code>add</code>, <code>value_change</code>, <code>remove</code>, or <code>alias_retarget</code>) with its <code>semver</code> bump, breaking flag, and rationale.</li>
+            <li><strong>Overall bump &amp; run metrics:</strong> the resulting package version bump plus classifier model, latency, and cost.</li>
+            <li><strong>Generated changelog &amp; migration notes:</strong> Keep-a-Changelog release notes and before/after migration guidance for any breaking changes.</li>
+        </ul>
+    </div>
+    {% else %}
+    <p class="muted">
+        Overall bump: <strong>{{ acmeTalk.sync.overall_semver }}</strong>{% if acmeTalk.sync.overall_semver == "major" %} (0.1.0 → 0.2.0 pre-1.0){% endif %}
+        · Run: <strong>{{ acmeTalk.sync.source }}</strong>
+        {% if acmeTalk.sync.meta.duration_s %}· Classifier: <code>{{ acmeTalk.sync.meta.model }}</code> · {{ acmeTalk.sync.meta.duration_s }}s · ${{ acmeTalk.sync.meta.cost_usd }}{% endif %}
+    </p>
     <table class="stack">
         <thead><tr><th>Change</th><th>Tokens</th><th>Semver</th><th>Breaking</th><th>Rationale</th></tr></thead>
         <tbody>
@@ -25,7 +41,8 @@ permalink: /talks/acme-talk/demo-2/
         </tbody>
     </table>
     <h2>Generated changelog</h2>
-    <pre>{{ acmeTalk.sync.changelog_md }}</pre>
+    <div class="talk-notes">{{ acmeTalk.sync.changelog_md | markdown | safe }}</div>
     <h2>Migration notes</h2>
-    <pre>{{ acmeTalk.sync.migration_notes_md }}</pre>
+    <div class="talk-notes">{{ acmeTalk.sync.migration_notes_md | markdown | safe }}</div>
+    {% endif %}
 </div>

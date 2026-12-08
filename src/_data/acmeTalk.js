@@ -12,7 +12,35 @@ export default function () {
         before: before.surface.checks.find((b) => b.id === c.id)?.score,
         after: c.score,
     }));
-    const { classification } = read("2-token-sync/cache/classification.json");
+    const liveSyncPath = path.join(root, "2-token-sync/out/classification.json");
+    const hasLiveSync = fs.existsSync(liveSyncPath);
+    const isServe = process.env.ELEVENTY_RUN_MODE === "serve";
+
+    let sync;
+    if (hasLiveSync || !isServe) {
+        const syncData = hasLiveSync
+            ? JSON.parse(fs.readFileSync(liveSyncPath, "utf8"))
+            : read("2-token-sync/cache/classification.json");
+        const { classification, meta = {} } = syncData;
+        sync = {
+            ...classification,
+            source: hasLiveSync ? "live" : "cached",
+            meta: {
+                model: meta.model ?? "sonnet",
+                duration_s: typeof meta.duration_ms === "number" ? (meta.duration_ms / 1000).toFixed(1) : null,
+                cost_usd: typeof meta.cost_usd === "number" ? meta.cost_usd.toFixed(3) : null,
+            },
+        };
+    } else {
+        sync = {
+            source: "empty",
+            changes: [],
+            overall_semver: null,
+            changelog_md: "",
+            migration_notes_md: "",
+            meta: {},
+        };
+    }
 
     return {
         readiness: {
@@ -21,6 +49,6 @@ export default function () {
             tier: after.tier,
             checks,
         },
-        sync: classification,
+        sync,
     };
 }
