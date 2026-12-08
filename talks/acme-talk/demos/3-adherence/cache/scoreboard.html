@@ -39,14 +39,14 @@
 <tr class=""><th scope="row">Recall, subtle cases</th><td>42%</td><td>92%</td><td>92%</td></tr>
 <tr class=""><th scope="row">False positives (clean files flagged)</th><td>0%</td><td>0%</td><td>0%</td></tr>
 <tr class=""><th scope="row">Comprehension quiz (20 questions)</th><td>n/a</td><td>100%</td><td>100%</td></tr>
-<tr class=""><th scope="row">p50 latency per file</th><td>2.4 ms</td><td>1.7 s <span class="range">1.6 s–1.7 s</span></td><td>255 ms <span class="range">255 ms–256 ms</span></td></tr>
-<tr class=""><th scope="row">Total cost per run</th><td>$0</td><td>$0.15 <span class="range">$0.07–$0.30</span></td><td>~$0.005*</td></tr>
+<tr class=""><th scope="row">p50 latency per file</th><td>2.6 ms</td><td>1.6 s <span class="range">1.5 s–1.7 s</span></td><td>252 ms <span class="range">232 ms–272 ms</span></td></tr>
+<tr class=""><th scope="row">Total cost per run</th><td>$0</td><td>$0.14 <span class="range">$0.07–$0.29</span></td><td>~$0.005*</td></tr>
 </tbody></table>
 <p class="note">* Estimated from 47,748 measured input tokens/run × $0.10/1M published paid-tier rate (0 output tokens; free tier is $0).</p>
 <section><h2>Decision 1: confidence vs. accuracy</h2><p class="note">Every (file, category) yes/no answer across 2 run(s).</p>
       <table class="calib"><thead><tr><th>Confidence</th><th>Answers</th><th>Accuracy</th></tr></thead><tbody><tr><td>0.5–0.6</td><td>6</td><td>33%</td></tr><tr><td>0.6–0.7</td><td>20</td><td>80%</td></tr><tr><td>0.7–0.8</td><td>30</td><td>93%</td></tr><tr><td>0.8–0.9</td><td>104</td><td>100%</td></tr><tr><td>0.9–1.0</td><td>260</td><td>99%</td></tr></tbody></table></section>
 <footer>
-<p>Mode: replay · generated 2026-12-08T02:26:03.998Z. Ground truth: <code>corpus/answers.json</code>. Latency and cost are measured from our own calls; cost is shown only where the tool reports it.</p>
+<p>Mode: live · generated 2026-12-08T04:00:37.452Z. Ground truth: <code>corpus/answers.json</code>. Latency and cost are measured from our own calls; cost is shown only where the tool reports it.</p>
 
 </footer>
 </main></body></html>

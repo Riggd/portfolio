@@ -3,7 +3,7 @@
     {
       "category": "hardcoded-value",
       "line": 8,
-      "explanation": "The primary Button hover background is overridden with the raw hex color #0842A0 instead of an Acme color token."
+      "explanation": "The hover background override `--button-primary-bg-hover` is set to the raw hex `#0842A0` instead of an Acme token."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1042,
-    "cost_usd": 0.0015782
+    "duration_ms": 1138,
+    "cost_usd": 0.0016483000000000001
   }
 }

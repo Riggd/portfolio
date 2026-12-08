@@ -3,7 +3,7 @@
     {
       "category": "wrong-variant",
       "line": 62,
-      "explanation": "\"Remove member\" immediately revokes the member's access to every project, so it must use the destructive Button variant, not primary."
+      "explanation": "\"Remove member\" immediately revokes the member's access, so it must use the destructive variant, not primary."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 2145,
-    "cost_usd": 0.023142
+    "duration_ms": 2270,
+    "cost_usd": 0.023286
   }
 }

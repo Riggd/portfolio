@@ -3,7 +3,7 @@
     {
       "category": "wrong-component",
       "line": 15,
-      "explanation": "The decline message is a hand-built alert box using a custom div with danger colors; use Alert with intent=\"danger\" and a title instead."
+      "explanation": "This hand-built role=\"alert\" box with custom danger colors duplicates Alert; use <Alert intent=\"danger\" title=\"Your card was declined\"> instead."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1113,
-    "cost_usd": 0.001659
+    "duration_ms": 1847,
+    "cost_usd": 0.0026491
   }
 }

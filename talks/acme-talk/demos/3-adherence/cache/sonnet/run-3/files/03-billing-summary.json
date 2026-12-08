@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1078,
-    "cost_usd": 0.0015465000000000001
+    "duration_ms": 1024,
+    "cost_usd": 0.0015466000000000002
   }
 }

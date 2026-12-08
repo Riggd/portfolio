@@ -2,8 +2,13 @@
   "violations": [
     {
       "category": "deprecated-component",
+      "line": 1,
+      "explanation": "Card is imported from @acme/ds but is deprecated since 0.1.0; use Surface instead."
+    },
+    {
+      "category": "deprecated-component",
       "line": 30,
-      "explanation": "Card (imported on line 1 and rendered here) is deprecated since 0.1.0; use Surface instead."
+      "explanation": "The deprecated Card component is rendered as the invoice container; replace it with Surface."
     }
   ],
   "meta": {
@@ -12,7 +17,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 3550,
-    "cost_usd": 0.0041942
+    "duration_ms": 1328,
+    "cost_usd": 0.0020943
   }
 }

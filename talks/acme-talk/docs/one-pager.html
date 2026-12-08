@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where AI Fits in the Design System Lifecycle — One-Pager</title>
+  <style>
+    /* Built using Acme DS design tokens (packages/acme/tokens) */
+    :root {
+      --neutral-0: #FFFFFF;
+      --neutral-50: #F9FAFB;
+      --neutral-100: #F3F4F6;
+      --neutral-200: #E5E7EB;
+      --neutral-300: #D1D5DB;
+      --neutral-500: #6B7280;
+      --neutral-700: #374151;
+      --neutral-900: #111827;
+
+      --blue-50: #EFF6FF;
+      --blue-100: #DBEAFE;
+      --blue-500: #3B82F6;
+      --blue-600: #2563EB;
+      --blue-700: #1D4ED8;
+
+      --violet-50: #F5F3FF;
+      --violet-600: #7C3AED;
+      --violet-700: #6D28D9;
+
+      --green-50: #F0FDF4;
+      --green-500: #22C55E;
+      --green-700: #15803D;
+
+      --amber-50: #FFFBEB;
+      --amber-500: #F59E0B;
+      --amber-700: #B45309;
+
+      --red-50: #FEF2F2;
+      --red-600: #DC2626;
+      --red-700: #B91C1C;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--neutral-100);
+      color: var(--neutral-900);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 920px;
+      margin: var(--space-4) auto 0;
+      padding: 0 var(--space-4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      color: var(--neutral-700);
+      font-size: 12px;
+    }
+
+    .print-btn {
+      appearance: none;
+      border: 1px solid var(--neutral-300);
+      background: var(--neutral-0);
+      color: var(--neutral-900);
+      font: 500 12px/1 var(--font-sans);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    .print-btn:hover {
+      background: var(--neutral-50);
+      border-color: var(--blue-500);
+    }
+
+    .sheet {
+      max-width: 920px;
+      margin: var(--space-3) auto var(--space-7);
+      background: var(--neutral-0);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6) var(--space-6) var(--space-5);
+      box-shadow: 0 1px 3px rgb(17 24 39 / 0.05), 0 12px 32px rgb(17 24 39 / 0.06);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid var(--neutral-200);
+    }
+
+    .eyebrow-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--violet-700);
+      background: var(--violet-50);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-full);
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--neutral-500);
+      font-weight: 500;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .thesis {
+      margin: 0;
+      padding: var(--space-3) var(--space-4);
+      background: var(--neutral-50);
+      border-left: 3px solid var(--violet-600);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      color: var(--neutral-700);
+      font-size: 14px;
+    }
+
+    .thesis strong {
+      color: var(--neutral-900);
+    }
+
+    /* Section headings */
+    section {
+      margin-top: var(--space-5);
+    }
+
+    .section-label {
+      margin: 0 0 var(--space-3);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--neutral-500);
+    }
+
+    /* Lifecycle bar */
+    .lifecycle {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .stage {
+      font-size: 12px;
+      font-weight: 600;
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-full);
+      border: 1px solid var(--neutral-200);
+      background: var(--neutral-50);
+      color: var(--neutral-700);
+    }
+
+    .stage.active {
+      background: var(--blue-50);
+      border-color: var(--blue-100);
+      color: var(--blue-700);
+    }
+
+    .arrow {
+      color: var(--neutral-300);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    /* 3-way split cards */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+    }
+
+    .split-card {
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      background: var(--neutral-0);
+    }
+
+    .split-card h3 {
+      margin: 0 0 var(--space-1);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px var(--space-2);
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+
+    .pill-neutral { background: var(--neutral-100); color: var(--neutral-700); }
+    .pill-blue { background: var(--blue-50); color: var(--blue-700); }
+    .pill-violet { background: var(--violet-50); color: var(--violet-700); }
+    .pill-green { background: var(--green-50); color: var(--green-700); }
+
+    .split-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--neutral-700);
+    }
+
+    .rule-bar {
+      margin-top: var(--space-3);
+      padding: var(--space-2) var(--space-3);
+      background: var(--neutral-900);
+      color: var(--neutral-0);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .rule-bar span.tag {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgb(255 255 255 / 0.14);
+      padding: 2px var(--space-2);
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    /* Phase blocks */
+    .phases {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .phase {
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      background: var(--neutral-0);
+    }
+
+    .phase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-3);
+      margin-bottom: var(--space-2);
+    }
+
+    .phase-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .phase-num {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-full);
+      background: var(--blue-600);
+      color: var(--neutral-0);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .phase h2 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    .principle {
+      margin: 0 0 var(--space-3);
+      font-size: 13px;
+      color: var(--neutral-700);
+      font-weight: 500;
+    }
+
+    .phase-body {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .phase-body.full {
+      grid-template-columns: 1fr;
+    }
+
+    .phase ul {
+      margin: 0;
+      padding-left: var(--space-4);
+      color: var(--neutral-700);
+      font-size: 13px;
+    }
+
+    .phase li + li {
+      margin-top: var(--space-1);
+    }
+
+    .phase li strong {
+      color: var(--neutral-900);
+    }
+
+    /* KPI box */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-2);
+    }
+
+    .kpi {
+      background: var(--neutral-50);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      padding: var(--space-2) var(--space-3);
+    }
+
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--neutral-900);
+      line-height: 1.2;
+    }
+
+    .kpi-val .accent {
+      color: var(--green-700);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--neutral-700);
+      margin-top: 2px;
+    }
+
+    /* Flow diagram for Phase 2 */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .flow-step {
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      padding: var(--space-2) var(--space-3);
+      background: var(--neutral-50);
+      font-size: 12px;
+    }
+
+    .flow-step.ai {
+      background: var(--violet-50);
+      border-color: #DDD6FE;
+    }
+
+    .flow-step .step-kind {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--neutral-700);
+      margin-bottom: 2px;
+    }
+
+    .flow-step.ai .step-kind {
+      color: var(--violet-700);
+    }
+
+    .flow-step strong {
+      display: block;
+      color: var(--neutral-900);
+      font-size: 12.5px;
+    }
+
+    /* Takeaway strip */
+    .takeaway {
+      margin-top: var(--space-3);
+      padding: var(--space-2) var(--space-3);
+      background: var(--blue-50);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: var(--blue-700);
+    }
+
+    .takeaway strong {
+      color: var(--neutral-900);
+    }
+
+    /* Adherence table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: var(--space-2);
+    }
+
+    th, td {
+      padding: var(--space-2) var(--space-3);
+      border-bottom: 1px solid var(--neutral-200);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+
+    thead th {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--neutral-500);
+      background: var(--neutral-50);
+    }
+
+    .checker-name {
+      font-weight: 600;
+      color: var(--neutral-900);
+    }
+
+    .checker-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--neutral-500);
+    }
+
+    .badge-good {
+      display: inline-block;
+      background: var(--green-50);
+      color: var(--green-700);
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+    }
+
+    .badge-zero {
+      display: inline-block;
+      background: var(--red-50);
+      color: var(--red-700);
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+    }
+
+    .badge-mid {
+      display: inline-block;
+      background: var(--amber-50);
+      color: var(--amber-700);
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+    }
+
+    .calib-strip {
+      margin-top: var(--space-3);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+      font-size: 12.5px;
+    }
+
+    .calib-box {
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--neutral-200);
+      background: var(--neutral-50);
+      color: var(--neutral-700);
+    }
+
+    .calib-box strong {
+      color: var(--neutral-900);
+    }
+
+    .footnote {
+      margin: var(--space-2) 0 0;
+      font-size: 11px;
+      color: var(--neutral-500);
+    }
+
+    /* Monday actions */
+    .monday-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+    }
+
+    .monday-card {
+      display: flex;
+      gap: var(--space-3);
+      align-items: flex-start;
+      padding: var(--space-3);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      background: var(--neutral-50);
+    }
+
+    .monday-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--violet-700);
+      background: var(--violet-50);
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .monday-card h3 {
+      margin: 0 0 2px;
+      font-size: 13px;
+      color: var(--neutral-900);
+    }
+
+    .monday-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--neutral-700);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--neutral-100);
+      color: var(--neutral-900);
+      padding: 1px 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    footer {
+      margin-top: var(--space-5);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--neutral-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      font-size: 11.5px;
+      color: var(--neutral-500);
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .sheet {
+        margin: var(--space-2);
+        padding: var(--space-4);
+      }
+      .split-grid,
+      .phase-body,
+      .flow,
+      .calib-strip,
+      .monday-grid {
+        grid-template-columns: 1fr;
+      }
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+
+    /* Print / Save as PDF */
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.45in;
+      }
+      body {
+        background: #FFFFFF;
+        font-size: 11.5px;
+        line-height: 1.4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar {
+        display: none;
+      }
+      .sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .header {
+        padding-bottom: 12px;
+        gap: 8px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      section {
+        margin-top: 14px;
+      }
+      .phase {
+        padding: 12px;
+        break-inside: avoid;
+      }
+      .phases {
+        gap: 10px;
+      }
+      .monday-card {
+        padding: 8px 10px;
+        break-inside: avoid;
+      }
+      footer {
+        margin-top: 14px;
+        padding-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Shareable talk handout · Acme DS</span>
+    <button class="print-btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header class="header">
+      <div class="eyebrow-row">
+        <span class="eyebrow">AI × Design Systems · Takeaway One-Pager</span>
+        <span class="meta">Dec 8, 2026</span>
+      </div>
+      <h1>Where AI Fits in the Design System Lifecycle</h1>
+      <p class="thesis">
+        <strong>Core thesis:</strong> Generation is cheap. Judging whether output actually follows your design system is the hard part. Use <strong>scripts</strong> for deterministic work, <strong>LLMs and agents</strong> for generation, and <strong>decision models</strong> for bounded judgment calls.
+      </p>
+    </header>
+
+    <section>
+      <h2 class="section-label">The Mental Model · Split the Work Three Ways</h2>
+      <div class="lifecycle" aria-label="Design system lifecycle">
+        <span class="stage">Define</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="stage active">Build</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="stage active">Distribute</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="stage active">Adopt</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="stage active">Govern</span>
+      </div>
+
+      <div class="split-grid">
+        <article class="split-card">
+          <h3>Deterministic <span class="pill pill-neutral">Scripts &amp; Linters</span></h3>
+          <p>Token builds, diffs, hardcoded hex checks, off-scale spacing, deprecated imports. Fast, free, 100% repeatable.</p>
+        </article>
+        <article class="split-card">
+          <h3>Generative <span class="pill pill-blue">LLMs &amp; Agents</span></h3>
+          <p>Scaffolding UI, drafting changelogs, writing migration guides, explaining trade-offs in plain language.</p>
+        </article>
+        <article class="split-card">
+          <h3>Judgment <span class="pill pill-violet">Decision Models</span></h3>
+          <p>Bounded yes/no and closed-set calls: semantic token misuse, wrong variant, wrong component, rename vs. delete+add.</p>
+        </article>
+      </div>
+
+      <div class="rule-bar">
+        <span class="tag">Rule of thumb</span>
+        <span>Deterministic where you can, AI at the judgment points, and a human on low-confidence calls.</span>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-label">The Three Phases Where We Applied AI</h2>
+      <div class="phases">
+
+        <!-- Phase 1 -->
+        <article class="phase">
+          <div class="phase-header">
+            <div class="phase-title">
+              <span class="phase-num">1</span>
+              <h2>Measure Readiness</h2>
+            </div>
+            <span class="pill pill-blue">Adopt · Baseline</span>
+          </div>
+          <p class="principle">Before you add AI to your design system, measure how well coding agents already use it.</p>
+          <div class="phase-body">
+            <ul>
+              <li><strong>What ODSB is:</strong> <code>open-design-system-bench</code> is an open-source harness that pairs a static audit of agent-readable files with behavioral coding tasks—best for baselining AI readiness, verifying before/after context changes, and separating docs gaps from missing components.</li>
+              <li>Audited <strong>Acme DS</strong> before and after adding agent context (<code>AGENTS.md</code>, <code>llms.txt</code>, <code>CHANGELOG.md</code>, and a skill)—with <strong>zero component changes</strong>.</li>
+              <li>Context fixed token discipline and cut runtime and cost, while behavioral runs exposed a <strong>missing component</strong> (<code>Dialog</code>) rather than a docs gap.</li>
+            </ul>
+            <div class="kpi-grid" aria-label="Demo 1 measured results">
+              <div class="kpi">
+                <div class="kpi-val">47.9 → <span class="accent">71.9</span></div>
+                <div class="kpi-label">Static audit (82.8 w/ run)</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-val">60% → <span class="accent">100%</span></div>
+                <div class="kpi-label">Token discipline</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-val">49 s → <span class="accent">20 s</span></div>
+                <div class="kpi-label">Task completion time</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-val">$0.21 → <span class="accent">$0.06</span></div>
+                <div class="kpi-label">Cost per task run</div>
+              </div>
+            </div>
+          </div>
+          <div class="takeaway"><strong>PM takeaway:</strong> Treat AI readiness like test coverage—record a baseline and track it every quarter.</div>
+        </article>
+
+        <!-- Phase 2 -->
+        <article class="phase">
+          <div class="phase-header">
+            <div class="phase-title">
+              <span class="phase-num">2</span>
+              <h2>Automate Release Judgment</h2>
+            </div>
+            <span class="pill pill-blue">Build → Distribute</span>
+          </div>
+          <p class="principle">Keep the sync pipeline deterministic; put AI only at the ambiguous judgment points a script can't settle.</p>
+          <div class="flow" aria-label="Token sync pipeline">
+            <div class="flow-step">
+              <span class="step-kind">Deterministic</span>
+              <strong>1. Export Figma</strong>
+              Variables pulled via MCP to JSON
+            </div>
+            <div class="flow-step">
+              <span class="step-kind">Deterministic</span>
+              <strong>2. Normalize &amp; Diff</strong>
+              DTCG diff against <code>main</code>
+            </div>
+            <div class="flow-step ai">
+              <span class="step-kind">AI Judgment</span>
+              <strong>3. Classify Diff</strong>
+              Rename vs. delete+add, breaking, semver
+            </div>
+            <div class="flow-step ai">
+              <span class="step-kind">AI Generative</span>
+              <strong>4. Release Notes</strong>
+              Changelog + migration guide for PR
+            </div>
+          </div>
+          <div class="takeaway"><strong>PM takeaway:</strong> Don't replace your build pipe with an LLM. This saves <strong>release-management time</strong>, not design time.</div>
+        </article>
+
+        <!-- Phase 3 -->
+        <article class="phase">
+          <div class="phase-header">
+            <div class="phase-title">
+              <span class="phase-num">3</span>
+              <h2>Verify Adherence at Scale</h2>
+            </div>
+            <span class="pill pill-violet">Govern · Adherence Bench</span>
+          </div>
+          <p class="principle">Linters catch syntax; only models catch misuse of meaning. Decision models deliver bounded judgment with calibrated confidence.</p>
+          <div class="phase-body full">
+            <table>
+              <thead>
+                <tr>
+                  <th>Checker (30 TSX files · 20 seeded errors · 10 clean)</th>
+                  <th>Syntax</th>
+                  <th>Semantic</th>
+                  <th>Overall</th>
+                  <th>False pos.</th>
+                  <th>p50 / file</th>
+                  <th>Cost / run</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="checker-name">ESLint linter</span><span class="checker-sub">Deterministic · 1 run</span></td>
+                  <td><span class="badge-good">100%</span></td>
+                  <td><span class="badge-zero">0%</span></td>
+                  <td><span class="badge-mid">50%</span></td>
+                  <td>0%</td>
+                  <td>2.4 ms</td>
+                  <td>$0</td>
+                </tr>
+                <tr>
+                  <td><span class="checker-name">Claude Sonnet judge</span><span class="checker-sub">LLM agent · 3 runs</span></td>
+                  <td><span class="badge-good">100%</span></td>
+                  <td><span class="badge-good">89%</span></td>
+                  <td><span class="badge-good">95%</span></td>
+                  <td>0%</td>
+                  <td>1.7 s</td>
+                  <td>$0.15</td>
+                </tr>
+                <tr>
+                  <td><span class="checker-name">Gemini Decision 1</span><span class="checker-sub">Decision model · 2 runs</span></td>
+                  <td><span class="badge-good">100%</span></td>
+                  <td><span class="badge-good">89%</span></td>
+                  <td><span class="badge-good">95%</span></td>
+                  <td>0%</td>
+                  <td><strong>255 ms</strong></td>
+                  <td><strong>~$0.005*</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="footnote">*Estimated from 47,748 measured input tokens/run at published paid-tier rates (0 output tokens). All checkers read from the same <code>acme.rules.json</code>.</p>
+
+            <div class="calib-strip">
+              <div class="calib-box">
+                <strong>Calibrated confidence:</strong> Decision 1 hit <strong>99–100% accuracy</strong> at 0.8–1.0 confidence (364/366 answers), dropping to <strong>33%</strong> at 0.5–0.6—giving a clean threshold to route edge cases to humans.
+              </div>
+              <div class="calib-box">
+                <strong>Layered governance:</strong> Run linters for free syntax checks, decision models for fast/cheap semantic gating (~6.7× faster than an LLM judge), and humans on low-confidence calls.
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-label">What to Try Monday</h2>
+      <div class="monday-grid">
+        <div class="monday-card">
+          <span class="monday-num">01</span>
+          <div>
+            <h3>Baseline your system</h3>
+            <p>Run an AI-readiness audit on your design system and record the starting score.</p>
+          </div>
+        </div>
+        <div class="monday-card">
+          <span class="monday-num">02</span>
+          <div>
+            <h3>List your closed-set rules</h3>
+            <p>Every yes/no design-system rule ("Is this variant right for a destructive action?") is a candidate check.</p>
+          </div>
+        </div>
+        <div class="monday-card">
+          <span class="monday-num">03</span>
+          <div>
+            <h3>Seed 20 known errors</h3>
+            <p>Build a small ground-truth corpus in your own system and measure what your current checks actually catch.</p>
+          </div>
+        </div>
+        <div class="monday-card">
+          <span class="monday-num">04</span>
+          <div>
+            <h3>Pin your model versions</h3>
+            <p>Confidence thresholds drift silently when the model behind an alias changes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>All latency, recall, and audit scores are measured from cached Acme DS runs.</span>
+      <span>Built with Acme DS tokens · <code>acme-talk</code></span>
+    </footer>
+  </main>
+</body>
+</html>

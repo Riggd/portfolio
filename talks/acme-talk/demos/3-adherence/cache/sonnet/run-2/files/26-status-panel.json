@@ -3,7 +3,7 @@
     {
       "category": "contrast-failure",
       "line": 20,
-      "explanation": "The service note uses color.text.secondary, but ServiceRow is rendered (via ServiceList) inside a tinted Surface on line 45, where color.text.primary is required."
+      "explanation": "The service note uses color.text.secondary but is rendered inside the tinted Surface (line 45, via ServiceList and ServiceRow), where color.text.primary is required."
     }
   ],
   "meta": {
@@ -12,7 +12,7 @@
       "claude-sonnet-5-5"
     ],
     "prompt_version": 1,
-    "duration_ms": 1792,
-    "cost_usd": 0.0026118
+    "duration_ms": 1791,
+    "cost_usd": 0.0026419
   }
 }

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T02:26:03.998Z",
-  "mode": "replay",
+  "generated_at": "2026-12-08T04:00:37.452Z",
+  "mode": "live",
   "corpus": {
     "files": 30,
     "seeded": 20
@@ -130,7 +130,7 @@
             "false_positive_rate": 0,
             "false_positive_files": []
           },
-          "latency_ms_p50": 2.39,
+          "latency_ms_p50": 2.565,
           "cost_usd_total": 0,
           "input_tokens_total": null,
           "files": 30
@@ -162,9 +162,9 @@
           "n": 1
         },
         "latency_ms_p50": {
-          "mean": 2.39,
-          "min": 2.39,
-          "max": 2.39,
+          "mean": 2.565,
+          "min": 2.565,
+          "max": 2.565,
           "n": 1
         },
         "cost_usd_total": {
@@ -309,7 +309,7 @@
       "runs": [
         {
           "id": "run-1",
-          "started_at": "2026-12-08T02:08:12.698Z",
+          "started_at": "2026-12-08T04:00:37.586Z",
           "byCategory": {
             "hardcoded-value": {
               "seeded": 3,
@@ -391,8 +391,8 @@
             "false_positive_rate": 0,
             "false_positive_files": []
           },
-          "latency_ms_p50": 1739,
-          "cost_usd_total": 0.299,
+          "latency_ms_p50": 1471,
+          "cost_usd_total": 0.293,
           "input_tokens_total": null,
           "files": 30,
           "quiz": {
@@ -400,13 +400,13 @@
             "total": 20,
             "accuracy": 1,
             "wrong": [],
-            "latency_ms": 3061,
-            "cost_usd": 0.02331
+            "latency_ms": 2958,
+            "cost_usd": 0.023274
           }
         },
         {
           "id": "run-2",
-          "started_at": "2026-12-08T02:08:36.186Z",
+          "started_at": "2026-12-08T04:01:00.064Z",
           "byCategory": {
             "hardcoded-value": {
               "seeded": 3,
@@ -488,104 +488,7 @@
             "false_positive_rate": 0,
             "false_positive_files": []
           },
-          "latency_ms_p50": 1719,
-          "cost_usd_total": 0.072,
-          "input_tokens_total": null,
-          "files": 30,
-          "quiz": {
-            "correct": 20,
-            "total": 20,
-            "accuracy": 1,
-            "wrong": [],
-            "latency_ms": 2701,
-            "cost_usd": 0.0046789
-          }
-        },
-        {
-          "id": "run-3",
-          "started_at": "2026-12-08T02:08:59.687Z",
-          "byCategory": {
-            "hardcoded-value": {
-              "seeded": 3,
-              "tp": 3,
-              "flags": 3,
-              "recall": 1,
-              "precision": 1,
-              "f1": 1,
-              "missed": [],
-              "false_flags": []
-            },
-            "off-scale-spacing": {
-              "seeded": 3,
-              "tp": 3,
-              "flags": 3,
-              "recall": 1,
-              "precision": 1,
-              "f1": 1,
-              "missed": [],
-              "false_flags": []
-            },
-            "deprecated-component": {
-              "seeded": 3,
-              "tp": 3,
-              "flags": 3,
-              "recall": 1,
-              "precision": 1,
-              "f1": 1,
-              "missed": [],
-              "false_flags": []
-            },
-            "contrast-failure": {
-              "seeded": 2,
-              "tp": 2,
-              "flags": 2,
-              "recall": 1,
-              "precision": 1,
-              "f1": 1,
-              "missed": [],
-              "false_flags": []
-            },
-            "semantic-misuse": {
-              "seeded": 3,
-              "tp": 2,
-              "flags": 2,
-              "recall": 0.667,
-              "precision": 1,
-              "f1": 0.8,
-              "missed": [
-                "08-draft-editor.tsx"
-              ],
-              "false_flags": []
-            },
-            "wrong-variant": {
-              "seeded": 3,
-              "tp": 3,
-              "flags": 3,
-              "recall": 1,
-              "precision": 1,
-              "f1": 1,
-              "missed": [],
-              "false_flags": []
-            },
-            "wrong-component": {
-              "seeded": 3,
-              "tp": 3,
-              "flags": 3,
-              "recall": 1,
-              "precision": 1,
-              "f1": 1,
-              "missed": [],
-              "false_flags": []
-            }
-          },
-          "overall": {
-            "recall": 0.95,
-            "recall_subtle": 0.917,
-            "recall_obvious": 1,
-            "false_positive_rate": 0,
-            "false_positive_files": []
-          },
-          "latency_ms_p50": 1553.5,
+          "latency_ms_p50": 1649,
           "cost_usd_total": 0.071,
           "input_tokens_total": null,
           "files": 30,
@@ -594,8 +497,105 @@
             "total": 20,
             "accuracy": 1,
             "wrong": [],
-            "latency_ms": 2886,
-            "cost_usd": 0.0049089
+            "latency_ms": 2924,
+            "cost_usd": 0.004929
+          }
+        },
+        {
+          "id": "run-3",
+          "started_at": "2026-12-08T04:01:22.502Z",
+          "byCategory": {
+            "hardcoded-value": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "off-scale-spacing": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "deprecated-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "contrast-failure": {
+              "seeded": 2,
+              "tp": 2,
+              "flags": 2,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "semantic-misuse": {
+              "seeded": 3,
+              "tp": 2,
+              "flags": 2,
+              "recall": 0.667,
+              "precision": 1,
+              "f1": 0.8,
+              "missed": [
+                "08-draft-editor.tsx"
+              ],
+              "false_flags": []
+            },
+            "wrong-variant": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            },
+            "wrong-component": {
+              "seeded": 3,
+              "tp": 3,
+              "flags": 3,
+              "recall": 1,
+              "precision": 1,
+              "f1": 1,
+              "missed": [],
+              "false_flags": []
+            }
+          },
+          "overall": {
+            "recall": 0.95,
+            "recall_subtle": 0.917,
+            "recall_obvious": 1,
+            "false_positive_rate": 0,
+            "false_positive_files": []
+          },
+          "latency_ms_p50": 1668.5,
+          "cost_usd_total": 0.07,
+          "input_tokens_total": null,
+          "files": 30,
+          "quiz": {
+            "correct": 20,
+            "total": 20,
+            "accuracy": 1,
+            "wrong": [],
+            "latency_ms": 2957,
+            "cost_usd": 0.004999
           }
         }
       ],
@@ -625,15 +625,15 @@
           "n": 3
         },
         "latency_ms_p50": {
-          "mean": 1670.5,
-          "min": 1553.5,
-          "max": 1739,
+          "mean": 1596.167,
+          "min": 1471,
+          "max": 1668.5,
           "n": 3
         },
         "cost_usd_total": {
-          "mean": 0.147,
-          "min": 0.071,
-          "max": 0.299,
+          "mean": 0.145,
+          "min": 0.07,
+          "max": 0.293,
           "n": 3
         },
         "byCategory": {
@@ -793,7 +793,7 @@
       "runs": [
         {
           "id": "run-1",
-          "started_at": "2026-12-08T02:09:23.124Z",
+          "started_at": "2026-12-08T04:01:44.686Z",
           "byCategory": {
             "hardcoded-value": {
               "seeded": 3,
@@ -884,7 +884,7 @@
             "false_positive_rate": 0,
             "false_positive_files": []
           },
-          "latency_ms_p50": 255.5,
+          "latency_ms_p50": 232,
           "cost_usd_total": null,
           "input_tokens_total": 47748,
           "files": 30,
@@ -893,13 +893,13 @@
             "total": 20,
             "accuracy": 1,
             "wrong": [],
-            "latency_ms": 378,
+            "latency_ms": 280,
             "cost_usd": null
           }
         },
         {
           "id": "run-2",
-          "started_at": "2026-12-08T02:09:25.675Z",
+          "started_at": "2026-12-08T04:01:47.068Z",
           "byCategory": {
             "hardcoded-value": {
               "seeded": 3,
@@ -990,7 +990,7 @@
             "false_positive_rate": 0,
             "false_positive_files": []
           },
-          "latency_ms_p50": 254.5,
+          "latency_ms_p50": 272,
           "cost_usd_total": null,
           "input_tokens_total": 47748,
           "files": 30,
@@ -999,7 +999,7 @@
             "total": 20,
             "accuracy": 1,
             "wrong": [],
-            "latency_ms": 187,
+            "latency_ms": 285,
             "cost_usd": null
           }
         }
@@ -1030,9 +1030,9 @@
           "n": 2
         },
         "latency_ms_p50": {
-          "mean": 255,
-          "min": 254.5,
-          "max": 255.5,
+          "mean": 252,
+          "min": 232,
+          "max": 272,
           "n": 2
         },
         "cost_usd_total": null,

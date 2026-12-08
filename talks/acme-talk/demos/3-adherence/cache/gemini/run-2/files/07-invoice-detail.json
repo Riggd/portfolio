@@ -1,14 +1,29 @@
 {
   "raw": {
     "answers": {
-      "off-scale-spacing": {
-        "confidence": 0.9318209767278184,
-        "noul": 0.0681790232721816,
-        "type": "noul"
-      },
       "hardcoded-value": {
         "confidence": 0.9696792523272852,
         "noul": 0.030320747672714733,
+        "type": "noul"
+      },
+      "contrast-failure": {
+        "confidence": 0.9103341978673468,
+        "noul": 0.08966580213265316,
+        "type": "noul"
+      },
+      "semantic-misuse": {
+        "confidence": 0.8872898444872412,
+        "noul": 0.11271015551275881,
+        "type": "noul"
+      },
+      "wrong-component": {
+        "confidence": 0.8724569999727025,
+        "noul": 0.12754300002729746,
+        "type": "noul"
+      },
+      "off-scale-spacing": {
+        "confidence": 0.9318209767278184,
+        "noul": 0.0681790232721816,
         "type": "noul"
       },
       "wrong-variant": {
@@ -19,21 +34,6 @@
       "deprecated-component": {
         "confidence": 0.9830699191637037,
         "noul": 0.9830699191637037,
-        "type": "noul"
-      },
-      "contrast-failure": {
-        "confidence": 0.9103341978673468,
-        "noul": 0.08966580213265316,
-        "type": "noul"
-      },
-      "wrong-component": {
-        "confidence": 0.8724569999727025,
-        "noul": 0.12754300002729746,
-        "type": "noul"
-      },
-      "semantic-misuse": {
-        "confidence": 0.8872898444872412,
-        "noul": 0.11271015551275881,
         "type": "noul"
       }
     },
@@ -51,7 +51,7 @@
   },
   "meta": {
     "model": "gemini-decision-1",
-    "duration_ms": 194,
+    "duration_ms": 321,
     "cost_usd": null,
     "usage": {
       "total_tokens": 1703,
