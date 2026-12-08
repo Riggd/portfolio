@@ -1,9 +1,22 @@
+import { execFileSync } from 'node:child_process';
 import esbuild from 'esbuild';
 import fs from "fs";
 import path from "path";
 import * as sass from "sass";
 
+const ensureAcmeTokens = () => {
+    const distDir = path.resolve('talks/acme-talk/packages/acme/dist');
+    const tokensCss = path.join(distDir, 'tokens.css');
+    const tokensTs = path.join(distDir, 'tokens.ts');
+    if (fs.existsSync(tokensCss) && fs.existsSync(tokensTs)) {
+        return;
+    }
+    const buildTokensScript = path.resolve('talks/acme-talk/packages/acme/scripts/build-tokens.mjs');
+    execFileSync(process.execPath, [buildTokensScript], { stdio: 'inherit' });
+};
+
 export const buildDemo3Previews = async () => {
+    ensureAcmeTokens();
     const isProd = process.env.ELEVENTY_RUN_MODE !== 'serve';
     await esbuild.build({
         entryPoints: ['src/_11ty/demo3-previews-entry.tsx'],
@@ -17,6 +30,7 @@ export const buildDemo3Previews = async () => {
             '@acme/ds': path.resolve('talks/acme-talk/packages/acme/src/index.ts'),
         },
         nodePaths: [
+            path.resolve('node_modules'),
             path.resolve('talks/acme-talk/packages/acme/node_modules'),
             path.resolve('talks/acme-talk/demos/3-adherence/node_modules'),
             path.resolve('talks/acme-talk/node_modules'),
