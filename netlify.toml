@@ -5,12 +5,13 @@
     publish = "public"
 
     # Default build command, then copy the Bricks-DS site (site/ in its own
-    # public repo) to /bricks-ds/.
+    # public repo) to /projects/bricks-ds/.
     command = """
     npm run build &&
     dir="$(mktemp -d)" &&
     git clone --depth 1 https://github.com/Riggd/bricks-ds "$dir" &&
-    cp -r "$dir/site" public/bricks-ds
+    mkdir -p public/projects &&
+    cp -r "$dir/site" public/projects/bricks-ds
     """
 
 [functions]
