@@ -4,8 +4,14 @@
     # been specified, include it in the publish directory path.
     publish = "public"
 
-    # Default build command.
-    command = "npm run build"
+    # Default build command, then copy the Bricks-DS site (site/ in its own
+    # public repo) to /bricks-ds/.
+    command = """
+    npm run build &&
+    dir="$(mktemp -d)" &&
+    git clone --depth 1 https://github.com/Riggd/bricks-ds "$dir" &&
+    cp -r "$dir/site" public/bricks-ds
+    """
 
 [functions]
     directory = "netlify/functions"
