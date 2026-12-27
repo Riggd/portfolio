@@ -11,7 +11,8 @@
     dir="$(mktemp -d)" &&
     git clone --depth 1 https://github.com/Riggd/bricks-ds "$dir" &&
     mkdir -p public/projects &&
-    cp -r "$dir/site" public/projects/bricks-ds
+    cp -r "$dir/site" public/projects/bricks-ds &&
+    rm -f public/projects/bricks-ds/README.md
     """
 
 [functions]
